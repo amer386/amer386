@@ -457,6 +457,9 @@ main { position: relative; }
 .faq summary::after { content: "+"; font-size: 1.5rem; color: var(--teal); transition: transform .4s var(--ease); }
 .faq details[open] summary::after { transform: rotate(45deg); }
 .faq details p { padding-bottom: 20px; color: var(--ink-2); }
+.faq-more { margin-top: 20px; text-align: center; }
+.faq-more a { color: var(--teal); font-weight: 600; text-decoration: none; border-bottom: 1px solid currentColor; }
+.foot-links a { color: inherit; }
 
 /* التواصل */
 .cta { padding: 120px 0; background: linear-gradient(180deg, transparent, var(--aqua-1)); }
