@@ -6,15 +6,17 @@
   var bas = hero.querySelectorAll('[data-ba]'), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var small = matchMedia('(max-width: 760px)');
   /* مكان اللوحة والحوض جوّا الصورة (نِسَب من الرندر) */
-  var MAP = { d: { w: 1920, h: 1080, p: [.13371, .13413, .47724, .56469], s: [.1737, .4372, .0115, .69], b: [.838, .905, .02, .59], o: [.30, .90], ax: 0, ay: .42 }, m: { w: 1000, h: 1160, p: [.12574, .14901, .87426, .60394], s: [.2156, .7844, .024, .73], b: [.895, 1.02, 0, 1], o: [.5, .95], ax: .5, ay: .35 } };
+  var MAP = { d: { w: 1920, h: 1080, p: [.13371, .13413, .47724, .56469], s: [.1737, .4372, .0115, .69], b: [.838, .905, .02, .59], o: [.30, .90], ax: 0, ay: .14 }, m: { w: 1000, h: 1160, p: [.12574, .14901, .87426, .60394], s: [.2156, .7844, .024, .73], b: [.895, 1.02, 0, 1], o: [.5, .95], ax: .5, ay: .35 } };
   var M, box = {}, G = 0, goal = 0, hold = null, vis = true, raf = 0, last = 0, parts = [];
 
   function layout() {
     M = small.matches ? MAP.m : MAP.d;
     var w = stage.clientWidth, h = stage.clientHeight, s = Math.max(w / M.w, h / M.h), x = (w - M.w * s) * M.ax, y = (h - M.h * s) * M.ay;
+    /* الشاشات الأضيق: بنزيح المشهد حتى ما تلمس اللوحة عمود الكلام */
+    if (M === MAP.d && innerWidth > 960) x = Math.max(w - M.w * s, Math.min(0, $('.d-in').offsetLeft - 28 - M.p[2] * M.w * s, 0));
     box = { w: w, h: h, x: x, y: y, W: M.w * s, H: M.h * s };
     pl.style.cssText = 'left:' + (x + M.p[0] * box.W) + 'px;top:' + (y + M.p[1] * box.H) + 'px;width:' + (M.p[2] - M.p[0]) * box.W + 'px;height:' + (M.p[3] - M.p[1]) * box.H + 'px';
-    [dry, wet].forEach(function (e) { e.style.objectPosition = M.ax * 100 + '% ' + M.ay * 100 + '%'; });
+    [dry, wet].forEach(function (e) { e.style.objectPosition = (M.w * s > w + 1 ? x / (w - M.w * s) * 100 : 0) + '% ' + M.ay * 100 + '%'; });
     dust.width = pl.clientWidth; dust.height = pl.clientHeight * 1.5;
     if (gl) gl.size(); wake();
   }
