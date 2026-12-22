@@ -106,7 +106,7 @@
   /* ما بنسمح بأي تعليق: إذا الجهاز بطيء بنخفّف الدقة، وإذا ضل بطيء المي بتوقف وبيضل التحوّل */
   var lag = 0, Q = 1, slow = 0, n = 0, still = calm, idle = 0;
   function watch(ms) {
-    if (ms > 250) return; n++; if (ms > 26) slow++;
+    if (ms > 1500) return; n++; if (ms > 26) slow++;
     if (n < 40) return;
     if (slow > 14) { if (Q > .5) { Q -= .25; if (gl) gl.size(); } else still = true; }
     n = slow = 0;
@@ -116,8 +116,8 @@
     var busy = (hold === null ? goal : hold) !== G || parts.length;
     if (!busy && now - last < 30) { wake(); return; }   /* المي لحالها: 30 لقطة بالثانية بتكفي */
     if (busy && idle === 0) watch(now - last); idle = busy ? 0 : 1;
-    if (!busy && now - last > 60 && now - last < 250 && ++lag > 25) { lag = 0; if (Q > .5) { Q -= .25; if (gl) gl.size(); } else still = true; }
-    var dt = Math.min(.05, (now - last) / 1000 || .016); last = now;
+    if (!busy && now - last > 60 && now - last < 1500 && ++lag > 25) { lag = 0; if (Q > .5) { Q -= .25; if (gl) gl.size(); } else still = true; }
+    var dt = Math.min(.6, (now - last) / 1000 || .016); last = now;
     var t = hold === null ? goal : hold, dG = t - G;
     if (calm) G = t; else if (dG > 0) G = Math.min(t, G + dt * .36); else if (dG < 0) G = Math.max(t, G - dt * .62);
     if (gl) gl.draw(now / 1000); else { wet.style.opacity = G; }
@@ -127,7 +127,7 @@
     }
     if (vis && (G !== t || parts.length || pc.dirty || (gl && !still && G > 0))) wake();
   }
-  function wake() { if (!raf) raf = requestAnimationFrame(frame); }
+  function wake() { if (raf) return; if (performance.now() - last > 1500) last = performance.now(); raf = requestAnimationFrame(frame); }
   function seen(v) { vis = v; if (v) wake(); }
 
   var ready = 0, go = function () { if (++ready !== 2) return; try { boot(); } catch (e) { gl = null; } layout(); };
