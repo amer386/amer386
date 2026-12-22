@@ -223,36 +223,36 @@
 
   <main id="top">
 
-    <!-- ===== الافتتاحية: مشاهد سينمائية وتعريف بالشركة. بدون أسعار ===== -->
+    <!-- ===== الافتتاحية: الزبون بيكتب الاسم على الرخام فبتخضرّ القرية. بدون أسعار ===== -->
     <section class="hero" id="story" aria-label="ثبات الخير">
-      <div class="h-media">
-        <picture><source media="(max-width: 760px)" srcset="assets/img/hero/s1-m.webp"><img class="is-on" src="assets/img/hero/s1.webp" data-video="assets/video/hero-s1" width="1920" height="1080" alt="أطفال يضحكون حول مضخة ماء عند الغروب" fetchpriority="high"></picture>
-        <picture><source media="(max-width: 760px)" srcset="assets/img/hero/s2-m.webp"><img src="assets/img/hero/s2.webp" data-video="assets/video/hero-s2" width="1920" height="1080" alt="طفل يضحك والماء يتدفق على يديه" loading="lazy"></picture>
-        <picture><source media="(max-width: 760px)" srcset="assets/img/hero/s3-m.webp"><img src="assets/img/hero/s3.webp" width="1920" height="1080" alt="مسجد نفّذته ثبات الخير" loading="lazy"></picture>
+      <div class="d-stage">
+        <picture><source media="(max-width: 760px)" srcset="assets/img/hero/dry-m.webp"><img class="d-dry" src="assets/img/hero/dry-d.webp" width="1920" height="1080" alt="تصميم توضيحي لبئر عليه لوحة رخامية في قرية جافة تتحول إلى خضراء" fetchpriority="high"></picture>
+        <picture><source media="(max-width: 760px)" srcset="assets/img/hero/wet-m.webp"><img class="d-wet" src="assets/img/hero/wet-d.webp" width="1920" height="1080" alt=""></picture>
+        <canvas class="d-gl" aria-hidden="true"></canvas>
+        <div class="d-shade"></div>
+        <div class="d-plaque" aria-hidden="true">
+          <span class="pl pl-title" data-b="title">بئر سطحي</span>
+          <span class="pl pl-name"><span class="d-name is-empty">اسم من تحب</span></span>
+          <span class="pl pl-dua">نسأل الله أن يكتب لهم الأجر وأن يسقيهم من أنهار الجنة</span>
+          <canvas class="d-dust"></canvas>
+        </div>
+        <div class="d-ba" role="group" aria-label="القرية قبل البئر وبعده">
+          <button type="button" data-ba="0" aria-pressed="true">قبل</button><button type="button" data-ba="1" aria-pressed="false">بعد</button><span class="d-note">تصميم توضيحي</span>
+        </div>
       </div>
-      <canvas class="h-gl" aria-hidden="true"></canvas>
-      <div class="h-shade"></div>
-      <div class="h-in">
-        <div class="h-titles">
-          <h1 class="h-t is-on"><span><i>من قطرة…</i></span><span><i>إلى بئر يسقي قرية</i></span></h1>
-          <p class="h-t" aria-hidden="true"><span><i>ماءٌ نقي…</i></span><span><i>على بُعد خطوات</i></span></p>
-          <p class="h-t" aria-hidden="true"><span><i>ومسجدٌ…</i></span><span><i>يجمع أهل القرية</i></span></p>
-        </div>
-        <p class="h-lede">ثبات الخير شركة تحفر الآبار وتبني المساجد في الهند والنيبال وباكستان، وتوثّق لك مشروعك من أول ضربة حفر حتى يوم الافتتاح.</p>
-        <div class="h-act"><a class="btn-lime" href="#real">شاهد مشاريعنا</a><a class="h-ghost" href="#book">احجز بئرك</a></div>
-        <div class="h-foot">
-          <dl class="h-nums">
-            <div><dt>شخص وصلهم الماء</dt><dd>+<span class="count" data-to="80000">80,000</span></dd></div>
-            <div><dt>بئر حفرناه</dt><dd>+<span class="count" data-to="4500">4,500</span></dd></div>
-            <div><dt>دول ننفّذ فيها</dt><dd><span class="count" data-to="3">3</span></dd></div>
-          </dl>
-          <div class="h-scenes">
-            <button class="h-pick" type="button" aria-pressed="true" aria-label="مشهد البئر"><img src="assets/img/hero/t1.webp" alt="" width="208" height="124"><i></i></button>
-            <button class="h-pick" type="button" aria-pressed="false" aria-label="مشهد الماء"><img src="assets/img/hero/t2.webp" alt="" width="208" height="124"><i></i></button>
-            <button class="h-pick" type="button" aria-pressed="false" aria-label="مشهد المسجد"><img src="assets/img/hero/t3.webp" alt="" width="208" height="124"><i></i></button>
-            <button class="h-pause" type="button" aria-label="إيقاف تبديل الصور"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="p-stop" d="M3 2h3.5v12H3zM9.500 2H13v12H9.500z"/><path class="p-play" d="M4 2l10 6-10 6z"/></svg></button>
-          </div>
-        </div>
+      <div class="d-in">
+        <h1>اسمُ من تحب… <b>يسقي العطشى</b></h1>
+        <p class="d-lede">ثبات الخير شركة تحفر الآبار وتبني المساجد في الهند والنيبال وباكستان، وتوثّق لك مشروعك خطوة بخطوة.</p>
+        <form class="d-form">
+          <label for="heroName">اكتب الاسم، وشاهد القرية ترتوي</label>
+          <input id="heroName" type="text" maxlength="60" autocomplete="off" enterkeyhint="done" placeholder="مثال: والدي الغالي">
+          <div class="d-act"><button class="btn-lime" type="submit">احجز بئرك بهذا الاسم</button><a class="h-ghost" href="#real">مشاريعنا</a></div>
+        </form>
+        <dl class="h-nums">
+          <div><dt>شخص وصلهم الماء</dt><dd>+<span class="count" data-to="80000">80,000</span></dd></div>
+          <div><dt>بئر حفرناه</dt><dd>+<span class="count" data-to="4500">4,500</span></dd></div>
+          <div><dt>دول ننفّذ فيها</dt><dd><span class="count" data-to="3">3</span></dd></div>
+        </dl>
       </div>
     </section>
 
@@ -271,6 +271,12 @@
         <figure class="reveal"><img src="assets/img/kids-cup.webp" alt="طفلة تبتسم وبيدها كأس ماء" width="900" height="1117" loading="lazy"></figure>
       </div>
     </section>
+
+    <div class="scenes">
+      <figure><img src="assets/img/scenes/s1.webp" alt="أطفال يضحكون حول مضخة ماء عند الغروب" width="1920" height="1080" loading="lazy"><figcaption>من قطرة إلى بئر</figcaption></figure>
+      <figure><img src="assets/img/scenes/s2.webp" alt="طفل يضحك والماء يتدفق على يديه" width="1920" height="1080" loading="lazy" style="object-position: 22% 50%"><figcaption>ماء نقي على بُعد خطوات</figcaption></figure>
+      <figure><img src="assets/img/scenes/s3.webp" alt="مسجد نفّذته ثبات الخير" width="1920" height="1080" loading="lazy"><figcaption>ومسجد يجمع أهل القرية</figcaption></figure>
+    </div>
 
     <!-- ===== من أرض الواقع: صور وفيديوهات حقيقية ===== -->
     <section class="real" id="real">
