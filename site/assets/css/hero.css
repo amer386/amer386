@@ -1,6 +1,9 @@
 /* الافتتاحية: مشاهد سينمائية بتتبدّل بموجة ماء */
 .hero { position: relative; height: 100vh; height: 100svh; min-height: 620px; overflow: hidden; background: #10201F; color: #fff; }
 .h-media, .h-media img, .h-gl { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* الفيديو فوق الصورة إذا ما في WebGL */
+.h-media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1s; }
+.h-media video.is-on { opacity: 1; }
 .h-media img { object-fit: cover; opacity: 0; transition: opacity 1.4s ease; }
 .h-media img.is-on { opacity: 1; }
 .h-gl { opacity: 0; transition: opacity .5s; }
