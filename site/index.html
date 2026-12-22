@@ -192,15 +192,12 @@
   <link rel="stylesheet" href="assets/css/booking.css">
   <link rel="stylesheet" href="assets/css/hero.css">
 </head>
-<body>
+<body class="hero-dark">
 
   <!-- خلفية ثابتة: خامة ماء ناعمة + ورقة باهتة -->
   <div class="env" aria-hidden="true">
     <img class="env-leaf" src="assets/img/thabat-leaf.png" alt="" width="360" height="829">
   </div>
-
-  <!-- زينة بتمشي مع السكرول: خط ماء بيتعبّى وقطرة بتنزل معك -->
-  <div class="trail" aria-hidden="true"><i class="trail-fill"></i><i class="trail-drop"></i></div>
 
   <!-- شريط التنقل -->
   <header class="nav" id="nav">
@@ -208,10 +205,11 @@
       <img class="brand-logo" src="assets/img/thabat-logo.png" alt="ثبات لإدارة المشاريع" width="520" height="321">
     </a>
     <nav class="nav-links" id="navLinks">
-      <a href="#wells">الآبار</a>
-      <a href="#mosques">المساجد</a>
+      <a href="#real">مشاريعنا</a>
       <a href="#how">كيف نعمل</a>
       <a href="#where">أين نحفر</a>
+      <a href="#wells">الآبار</a>
+      <a href="#mosques">المساجد</a>
       <a href="/faq.html">الأسئلة الشائعة</a>
       <!-- روابط زيادة بتظهر بس بقائمة التلفون -->
       <a class="m-only" href="#offices">مواقعنا</a>
@@ -225,81 +223,150 @@
 
   <main id="top">
 
-    <!-- ===== الافتتاحية: قطرة بتنزل، وبيطلع البئر من الماء. السكرول بيبدّل بين الآبار الثلاثة ===== -->
+    <!-- ===== الافتتاحية: مشاهد سينمائية وتعريف بالشركة. بدون أسعار ===== -->
     <section class="hero" id="story" aria-label="ثبات الخير">
-      <div class="h-stage" id="heroStage">
-        <canvas class="h-water" id="heroWater" aria-hidden="true"></canvas>
-        <i class="h-drop" aria-hidden="true"></i>
-        <div class="h-wells" id="heroWells">
-          <div class="h-well h-surface is-on"><img src="assets/img/hero/surface.webp" srcset="assets/img/hero/surface-m.webp 780w, assets/img/hero/surface.webp 1300w" sizes="(max-width: 760px) 92vw, 54vw" width="1300" height="805" alt="بئر سطحي بمضخة يدوية ولوحة رخامية" fetchpriority="high"></div>
-          <div class="h-well h-deep"><img src="assets/img/hero/deep.webp" srcset="assets/img/hero/deep-m.webp 780w, assets/img/hero/deep.webp 1300w" sizes="(max-width: 760px) 92vw, 54vw" width="1300" height="1160" alt="بئر عميق بحنفيتين ومضخة يدوية ومضخة كهربائية"></div>
-          <div class="h-well h-artesian"><img src="assets/img/hero/artesian.webp" srcset="assets/img/hero/artesian-m.webp 780w, assets/img/hero/artesian.webp 1300w" sizes="(max-width: 760px) 92vw, 54vw" width="1300" height="885" alt="بئر ارتوازي بخزان ماء وست حنفيات"></div>
+      <div class="h-media">
+        <picture><source media="(max-width: 760px)" srcset="assets/img/hero/s1-m.webp"><img class="is-on" src="assets/img/hero/s1.webp" width="1920" height="1080" alt="أطفال يضحكون حول مضخة ماء عند الغروب" fetchpriority="high"></picture>
+        <picture><source media="(max-width: 760px)" srcset="assets/img/hero/s2-m.webp"><img src="assets/img/hero/s2.webp" width="1920" height="1080" alt="طفل يضحك والماء يتدفق على يديه" loading="lazy"></picture>
+        <picture><source media="(max-width: 760px)" srcset="assets/img/hero/s3-m.webp"><img src="assets/img/hero/s3.webp" width="1920" height="1080" alt="مسجد نفّذته ثبات الخير" loading="lazy"></picture>
+      </div>
+      <canvas class="h-gl" aria-hidden="true"></canvas>
+      <div class="h-shade"></div>
+      <div class="h-in">
+        <div class="h-titles">
+          <h1 class="h-t is-on"><span><i>من قطرة…</i></span><span><i>إلى بئر يسقي قرية</i></span></h1>
+          <p class="h-t" aria-hidden="true"><span><i>ماءٌ نقي…</i></span><span><i>على بُعد خطوات</i></span></p>
+          <p class="h-t" aria-hidden="true"><span><i>ومسجدٌ…</i></span><span><i>يجمع أهل القرية</i></span></p>
         </div>
-        <div class="h-caps">
-          <div class="h-cap h-main is-on" data-step="0">
-            <h1>من قطرة… <span>إلى بئر يسقي قرية</span></h1>
-            <p class="h-lede">نحفر الآبار ونبني المساجد، ونوافيك بكل خطوة بالصوت والصورة.</p>
-            <div class="h-act"><a class="btn-lime" href="#book">احجز بئرك</a><a class="h-link" href="#wells">تعرّف على آبارنا</a></div>
-          </div>
-          <div class="h-cap" data-step="1">
-            <p class="h-kicker">قريب من البيوت</p>
-            <h2>البئر السطحي</h2>
-            <dl><div><dt>العمق</dt><dd>10 إلى 15 م</dd></div><div><dt>يخدم يوميًا</dt><dd>10 إلى 15 شخصًا</dd></div></dl>
-            <p class="h-price"><b data-price="0">220</b> <span data-b="cur">دولار</span></p>
-            <a class="btn-lime" href="#book" data-book="0">احجز هذا البئر</a>
-          </div>
-          <div class="h-cap" data-step="2">
-            <p class="h-kicker">ماء أغزر بحنفيتين</p>
-            <h2>البئر العميق</h2>
-            <dl><div><dt>العمق</dt><dd>20 إلى 25 م</dd></div><div><dt>يخدم يوميًا</dt><dd>20 إلى 25 شخصًا</dd></div></dl>
-            <p class="h-price"><b data-price="1">375</b> <span data-b="cur">دولار</span></p>
-            <a class="btn-lime" href="#book" data-book="1">احجز هذا البئر</a>
-          </div>
-          <div class="h-cap" data-step="3">
-            <p class="h-kicker">عند مسجد أو مدرسة</p>
-            <h2>البئر الارتوازي</h2>
-            <dl><div><dt>العمق</dt><dd>50 إلى 60 م</dd></div><div><dt>يخدم يوميًا</dt><dd>100 إلى 120 شخصًا</dd></div></dl>
-            <p class="h-price"><b data-price="2">775</b> <span data-b="cur">دولار</span></p>
-            <a class="btn-lime" href="#book" data-book="2">احجز هذا البئر</a>
+        <p class="h-lede">ثبات الخير شركة تحفر الآبار وتبني المساجد في الهند والنيبال وباكستان، وتوثّق لك مشروعك من أول ضربة حفر حتى يوم الافتتاح.</p>
+        <div class="h-act"><a class="btn-lime" href="#real">شاهد مشاريعنا</a><a class="h-ghost" href="#book">احجز بئرك</a></div>
+        <div class="h-foot">
+          <dl class="h-nums">
+            <div><dt>شخص وصلهم الماء</dt><dd>+<span class="count" data-to="80000">80,000</span></dd></div>
+            <div><dt>بئر حفرناه</dt><dd>+<span class="count" data-to="4500">4,500</span></dd></div>
+            <div><dt>دول ننفّذ فيها</dt><dd><span class="count" data-to="3">3</span></dd></div>
+          </dl>
+          <div class="h-scenes">
+            <button class="h-pick" type="button" aria-pressed="true" aria-label="مشهد البئر"><img src="assets/img/hero/t1.webp" alt="" width="208" height="124"><i></i></button>
+            <button class="h-pick" type="button" aria-pressed="false" aria-label="مشهد الماء"><img src="assets/img/hero/t2.webp" alt="" width="208" height="124"><i></i></button>
+            <button class="h-pick" type="button" aria-pressed="false" aria-label="مشهد المسجد"><img src="assets/img/hero/t3.webp" alt="" width="208" height="124"><i></i></button>
+            <button class="h-pause" type="button" aria-label="إيقاف تبديل الصور"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="p-stop" d="M3 2h3.5v12H3zM9.500 2H13v12H9.500z"/><path class="p-play" d="M4 2l10 6-10 6z"/></svg></button>
           </div>
         </div>
-        <div class="h-dots" aria-hidden="true"><i class="is-on"></i><i></i><i></i><i></i></div>
       </div>
     </section>
 
-    <!-- أوراق طايرة بسرعات مختلفة مع السكرول -->
-    <div class="floaters" aria-hidden="true">
-      <img class="floater" src="assets/img/thabat-leaf.png" alt="" style="--top:9%;--x:2%;--w:54px;--speed:.18;--rot:-24deg">
-      <img class="floater" src="assets/img/thabat-leaf.png" alt="" style="--top:21%;--x:94%;--w:38px;--speed:-.12;--rot:18deg">
-      <img class="floater" src="assets/img/thabat-leaf.png" alt="" style="--top:36%;--x:3%;--w:30px;--speed:.26;--rot:30deg">
-      <img class="floater" src="assets/img/thabat-leaf.png" alt="" style="--top:52%;--x:95%;--w:58px;--speed:.14;--rot:-12deg">
-      <img class="floater" src="assets/img/thabat-leaf.png" alt="" style="--top:68%;--x:1.5%;--w:44px;--speed:-.2;--rot:14deg">
-      <img class="floater" src="assets/img/thabat-leaf.png" alt="" style="--top:84%;--x:93%;--w:34px;--speed:.22;--rot:-30deg">
-    </div>
-
-    <!-- ===== أرقام ===== -->
-    <section class="stats">
-      <div class="wrap stats-grid">
-        <div class="stat reveal"><b>+<span class="count" data-to="80000">0</span></b><span>شخص وصلهم الماء</span></div>
-        <div class="stat reveal"><b>+<span class="count" data-to="4500">0</span></b><span>بئر حفرناه حتى الآن</span></div>
-        <div class="stat reveal"><b><span class="count" data-to="12">0</span></b><span>دولة نعمل فيها تقريبًا</span></div>
-        <div class="stat reveal"><b><span class="count" data-to="3">0</span></b><span>مكاتب: الأردن، الإمارات، عُمان</span></div>
+    <!-- ===== من نحن ===== -->
+    <section class="about" id="about">
+      <div class="wrap about-grid">
+        <div class="reveal">
+          <h2>أنت تختار الأثر، ونحن نبنيه على الأرض</h2>
+          <p class="about-p">نحن من يحفر ويبني ويصوّر. لا وسيط بينك وبين مشروعك، وتراه يكبر أمامك وأنت في بيتك.</p>
+          <dl>
+            <div><dt>ضمان 5 سنوات</dt><dd>وصيانة دورية للبئر كل 6 أشهر.</dd></div>
+            <div><dt>توثيق كامل</dt><dd>صور وفيديو من الموقع، وموقع المشروع على الخريطة.</dd></div>
+            <div><dt>عقد وسند قبض</dt><dd>النوع والمبلغ والمدة مكتوبة قبل أن نبدأ.</dd></div>
+          </dl>
+        </div>
+        <figure class="reveal"><img src="assets/img/kids-cup.webp" alt="طفلة تبتسم وبيدها كأس ماء" width="900" height="1117" loading="lazy"></figure>
       </div>
     </section>
 
-    <!-- ===== اللحظة ===== -->
-    <section class="moment" id="moment">
-      <div class="wrap moment-grid">
-        <figure class="m-card m-wide reveal">
-          <img src="assets/img/kids-pump.webp" alt="أطفال يضحكون وهم يشربون من مضخة ماء في القرية" width="1600" height="893" loading="lazy">
-          <figcaption>
-            <p class="eyebrow">لماذا نعمل</p>
-            <h2>من أجل هذه <em>الضحكة</em></h2>
-            <p>كأس ماء نقي تغيّر يومًا كاملًا، وبئر واحد يغيّر حياة قرية.</p>
-          </figcaption>
-        </figure>
-        <figure class="m-card m-tall reveal"><img src="assets/img/kids-cup.webp" alt="طفلة سعيدة تشرب الماء من كأس" width="900" height="1117" loading="lazy"></figure>
-        <figure class="m-card m-tall reveal"><img src="assets/img/kids-tap.webp" alt="طفل يضحك والماء يتدفق على يديه من الحنفية" width="900" height="1117" loading="lazy"></figure>
+    <!-- ===== من أرض الواقع: صور وفيديوهات حقيقية ===== -->
+    <section class="real" id="real">
+      <div class="wrap real-head">
+        <header class="sec-head reveal">
+          <p class="eyebrow">من أرض الواقع</p>
+          <h2>آبارنا <em>كما هي</em></h2>
+          <p class="sec-lede">صور ومقاطع من مشاريع نفّذناها بأيدينا، تصفّحها.</p>
+        </header>
+        <div class="reel-nav">
+          <button class="reel-btn" data-dir="prev" aria-label="السابق"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+          <button class="reel-btn" data-dir="next" aria-label="التالي"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+        </div>
+      </div>
+      <div class="reel" id="reel" data-lenis-prevent-wheel tabindex="0" aria-label="صور وفيديوهات من مشاريعنا">
+        <figure class="reel-item"><img src="assets/img/real/well-03.webp" alt="عامل يركّب أنبوب البئر" width="900" height="1200" loading="lazy"><figcaption>أثناء الحفر</figcaption></figure>
+        <figure class="reel-item"><img src="assets/img/real/well-05.webp" alt="عامل يبني قاعدة البئر" width="900" height="1200" loading="lazy"><figcaption>بناء القاعدة</figcaption></figure>
+        <figure class="reel-item"><img src="assets/img/real/well-02.webp" alt="أطفال حول بئر سطحي جديد" width="900" height="1200" loading="lazy"><figcaption>اليوم الأول للبئر</figcaption></figure>
+        <figure class="reel-item"><img src="assets/img/real/well-04.webp" alt="أطفال يملؤون الماء من بئر عميق بحنفيتين" width="900" height="1200" loading="lazy"><figcaption>بئر عميق بحنفيتين</figcaption></figure>
+        <figure class="reel-item"><img src="assets/img/real/well-01.webp" alt="أطفال وأهالي القرية عند بئر سطحي" width="900" height="1200" loading="lazy"><figcaption>القرية كلها حضرت</figcaption></figure>
+        <figure class="reel-item"><img src="assets/img/real/well-06.webp" alt="أهالي القرية حول بئر عميق جاهز" width="900" height="1200" loading="lazy"><figcaption>بئر عميق جاهز</figcaption></figure>
+        <figure class="reel-item is-wide"><video src="assets/video/artesian-wall.mp4" poster="assets/video/artesian-wall.webp" muted loop playsinline preload="none"></video><figcaption>بئر ارتوازي، بيهار، الهند</figcaption></figure>
+        <figure class="reel-item is-wide"><video src="assets/video/artesian-people.mp4" poster="assets/video/artesian-people.webp" muted loop playsinline preload="none"></video><figcaption>الأهالي عند البئر الارتوازي</figcaption></figure>
+        <figure class="reel-item is-wide"><video src="assets/video/artesian-done.mp4" poster="assets/video/artesian-done.webp" muted loop playsinline preload="none"></video><figcaption>اللمسات الأخيرة</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- ===== كيف نعمل ===== -->
+    <section class="section" id="how">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <p class="eyebrow">كيف نعمل</p>
+          <h2>تتابع مشروعك <em>خطوةً بخطوة</em></h2>
+          <p class="sec-lede">لا وسطاء. نشرف على التنفيذ بأنفسنا، وتصلك كل خطوة موثّقة.</p>
+        </header>
+
+        <ol class="steps" id="steps">
+          <svg class="steps-line" viewBox="0 0 4 1000" preserveAspectRatio="none" aria-hidden="true">
+            <line x1="2" y1="0" x2="2" y2="1000" id="stepsLine"/>
+          </svg>
+          <li class="step reveal"><span class="step-n">1</span><div><h3>عقد وسند قبض</h3><p>كل شيء مكتوب منذ البداية: نوع المشروع، والمبلغ، والمدة.</p></div></li>
+          <li class="step reveal"><span class="step-n">2</span><div><h3>فيديوهات أثناء التنفيذ</h3><p>تصلك مقاطع من موقع العمل وأنت في مكانك، منذ أول ضربة حفر.</p></div></li>
+          <li class="step reveal"><span class="step-n">3</span><div><h3>تقرير مصوّر وفيديو افتتاح</h3><p>عند اكتمال المشروع، ترى أول قطرة أو أول صلاة بعينك.</p></div></li>
+          <li class="step reveal"><span class="step-n">4</span><div><h3>موقع المشروع على الخريطة</h3><p>نرسل إليك موقع المشروع (GPS)، فتعرف أين يقع أثرك بالضبط.</p></div></li>
+          <li class="step reveal"><span class="step-n">5</span><div><h3>متابعة عند الطلب</h3><p>تودّ رؤية البئر بعد عام؟ نصوّره لك متى طلبت.</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===== أين ننفّذ ===== -->
+    <section class="section section-dark" id="where">
+      <img class="dark-leaf" src="assets/img/thabat-leaf.png" alt="" width="360" height="829">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <p class="eyebrow">أين نحفر</p>
+          <h2>من مكاتبنا… <em>إلى أبعد قرية</em></h2>
+          <p class="sec-lede">مكاتبنا في الأردن والإمارات وسلطنة عُمان، وفرقنا الميدانية في الهند والنيبال وباكستان.</p>
+        </header>
+
+        <!-- خريطة الطرق: الخطوط بترتسم مع السكرول، والقطرات بتمشي عليها -->
+        <div class="routes reveal" id="routes">
+          <svg viewBox="0 0 800 300" role="img" aria-label="خريطة: من مكاتبنا في الأردن والإمارات وعُمان إلى مواقع الحفر في الهند والنيبال وباكستان">
+            <defs>
+              <pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="rgba(255,255,255,.14)"/></pattern>
+              <linearGradient id="routeGrad" x1="0" x2="1"><stop offset="0" stop-color="#86C241"/><stop offset="1" stop-color="#9CCDD5"/></linearGradient>
+              <radialGradient id="nodeGlow"><stop offset="0" stop-color="#9CCDD5" stop-opacity=".55"/><stop offset="1" stop-color="#9CCDD5" stop-opacity="0"/></radialGradient>
+            </defs>
+            <rect width="800" height="300" fill="url(#dots)"/>
+
+            <path class="route" pathLength="1" id="r1" d="M88 102 Q 372 -6 656 169"/>
+            <path class="route" pathLength="1" id="r2" d="M311 209 Q 482 92 654 202"/>
+            <path class="route" pathLength="1" id="r3" d="M347 234 Q 520 150 692 250"/>
+            <path class="route" pathLength="1" id="r4" d="M311 209 Q 400 120 500 140"/>
+            <path class="route route-soft" d="M88 102 Q 190 190 311 209"/>
+            <path class="route route-soft" d="M311 209 Q 330 226 347 234"/>
+
+            <g class="travelers">
+              <circle r="4"><animateMotion dur="5s" repeatCount="indefinite"><mpath href="#r1"/></animateMotion></circle>
+              <circle r="4"><animateMotion dur="4.2s" begin="-1.4s" repeatCount="indefinite"><mpath href="#r2"/></animateMotion></circle>
+              <circle r="4"><animateMotion dur="4.6s" begin="-2.6s" repeatCount="indefinite"><mpath href="#r3"/></animateMotion></circle>
+              <circle r="4"><animateMotion dur="3.8s" begin="-0.8s" repeatCount="indefinite"><mpath href="#r4"/></animateMotion></circle>
+            </g>
+
+            <g class="node office"><circle class="halo" cx="88" cy="102" r="22"/><circle cx="88" cy="102" r="6"/><text x="88" y="78">الأردن</text></g>
+            <g class="node office"><circle class="halo" cx="311" cy="209" r="22"/><circle cx="311" cy="209" r="6"/><text x="300" y="186">الإمارات</text></g>
+            <g class="node office"><circle class="halo" cx="347" cy="234" r="22"/><circle cx="347" cy="234" r="6"/><text x="347" y="268">سلطنة عُمان</text></g>
+            <g class="node site"><circle class="halo" cx="500" cy="140" r="22"/><circle cx="500" cy="140" r="6"/><text x="500" y="117">باكستان</text></g>
+            <g class="node site"><circle class="halo" cx="656" cy="169" r="22"/><circle cx="656" cy="169" r="6"/><text x="656" y="146">النيبال</text></g>
+            <g class="node site"><circle class="halo" cx="654" cy="202" r="22"/><circle cx="654" cy="202" r="6"/><text x="606" y="207" text-anchor="end">بيهار، الهند</text></g>
+            <g class="node site"><circle class="halo" cx="692" cy="250" r="22"/><circle cx="692" cy="250" r="6"/><text x="650" y="286">البنغال الغربية، الهند</text></g>
+          </svg>
+          <div class="routes-key">
+            <span><i class="k-office"></i>مكاتبنا</span>
+            <span><i class="k-site"></i>مواقع الحفر</span>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -486,32 +553,6 @@
       </div>
     </section>
 
-    <!-- ===== من أرض الواقع: صور وفيديوهات حقيقية ===== -->
-    <section class="real" id="real">
-      <div class="wrap real-head">
-        <header class="sec-head reveal">
-          <p class="eyebrow">من أرض الواقع</p>
-          <h2>آبارنا <em>كما هي</em></h2>
-          <p class="sec-lede">صور ومقاطع من مشاريع نفّذناها بأيدينا، تصفّحها.</p>
-        </header>
-        <div class="reel-nav">
-          <button class="reel-btn" data-dir="prev" aria-label="السابق"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
-          <button class="reel-btn" data-dir="next" aria-label="التالي"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
-        </div>
-      </div>
-      <div class="reel" id="reel" data-lenis-prevent-wheel tabindex="0" aria-label="صور وفيديوهات من مشاريعنا">
-        <figure class="reel-item"><img src="assets/img/real/well-03.webp" alt="عامل يركّب أنبوب البئر" width="900" height="1200" loading="lazy"><figcaption>أثناء الحفر</figcaption></figure>
-        <figure class="reel-item"><img src="assets/img/real/well-05.webp" alt="عامل يبني قاعدة البئر" width="900" height="1200" loading="lazy"><figcaption>بناء القاعدة</figcaption></figure>
-        <figure class="reel-item"><img src="assets/img/real/well-02.webp" alt="أطفال حول بئر سطحي جديد" width="900" height="1200" loading="lazy"><figcaption>اليوم الأول للبئر</figcaption></figure>
-        <figure class="reel-item"><img src="assets/img/real/well-04.webp" alt="أطفال يملؤون الماء من بئر عميق بحنفيتين" width="900" height="1200" loading="lazy"><figcaption>بئر عميق بحنفيتين</figcaption></figure>
-        <figure class="reel-item"><img src="assets/img/real/well-01.webp" alt="أطفال وأهالي القرية عند بئر سطحي" width="900" height="1200" loading="lazy"><figcaption>القرية كلها حضرت</figcaption></figure>
-        <figure class="reel-item"><img src="assets/img/real/well-06.webp" alt="أهالي القرية حول بئر عميق جاهز" width="900" height="1200" loading="lazy"><figcaption>بئر عميق جاهز</figcaption></figure>
-        <figure class="reel-item is-wide"><video src="assets/video/artesian-wall.mp4" poster="assets/video/artesian-wall.webp" muted loop playsinline preload="none"></video><figcaption>بئر ارتوازي، بيهار، الهند</figcaption></figure>
-        <figure class="reel-item is-wide"><video src="assets/video/artesian-people.mp4" poster="assets/video/artesian-people.webp" muted loop playsinline preload="none"></video><figcaption>الأهالي عند البئر الارتوازي</figcaption></figure>
-        <figure class="reel-item is-wide"><video src="assets/video/artesian-done.mp4" poster="assets/video/artesian-done.webp" muted loop playsinline preload="none"></video><figcaption>اللمسات الأخيرة</figcaption></figure>
-      </div>
-    </section>
-
     <!-- ===== المساجد ===== -->
     <section class="section section-tint" id="mosques">
       <div class="wrap">
@@ -565,78 +606,6 @@
               </div>
             </div>
             <a class="btn btn-block" href="#contact" id="mosqueCta" data-pick="مسجد 60 م²">اطلب هذا المسجد</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== كيف نعمل ===== -->
-    <section class="section" id="how">
-      <div class="wrap">
-        <header class="sec-head reveal">
-          <p class="eyebrow">كيف نعمل</p>
-          <h2>تتابع مشروعك <em>خطوةً بخطوة</em></h2>
-          <p class="sec-lede">لا وسطاء. نشرف على التنفيذ بأنفسنا، وتصلك كل خطوة موثّقة.</p>
-        </header>
-
-        <ol class="steps" id="steps">
-          <svg class="steps-line" viewBox="0 0 4 1000" preserveAspectRatio="none" aria-hidden="true">
-            <line x1="2" y1="0" x2="2" y2="1000" id="stepsLine"/>
-          </svg>
-          <li class="step reveal"><span class="step-n">1</span><div><h3>عقد وسند قبض</h3><p>كل شيء مكتوب منذ البداية: نوع المشروع، والمبلغ، والمدة.</p></div></li>
-          <li class="step reveal"><span class="step-n">2</span><div><h3>فيديوهات أثناء التنفيذ</h3><p>تصلك مقاطع من موقع العمل وأنت في مكانك، منذ أول ضربة حفر.</p></div></li>
-          <li class="step reveal"><span class="step-n">3</span><div><h3>تقرير مصوّر وفيديو افتتاح</h3><p>عند اكتمال المشروع، ترى أول قطرة أو أول صلاة بعينك.</p></div></li>
-          <li class="step reveal"><span class="step-n">4</span><div><h3>موقع المشروع على الخريطة</h3><p>نرسل إليك موقع المشروع (GPS)، فتعرف أين يقع أثرك بالضبط.</p></div></li>
-          <li class="step reveal"><span class="step-n">5</span><div><h3>متابعة عند الطلب</h3><p>تودّ رؤية البئر بعد عام؟ نصوّره لك متى طلبت.</p></div></li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- ===== أين ننفّذ ===== -->
-    <section class="section section-dark" id="where">
-      <img class="dark-leaf" src="assets/img/thabat-leaf.png" alt="" width="360" height="829">
-      <div class="wrap">
-        <header class="sec-head reveal">
-          <p class="eyebrow">أين نحفر</p>
-          <h2>من مكاتبنا… <em>إلى أبعد قرية</em></h2>
-          <p class="sec-lede">مكاتبنا في الأردن والإمارات وسلطنة عُمان، وفرقنا الميدانية في الهند والنيبال وباكستان.</p>
-        </header>
-
-        <!-- خريطة الطرق: الخطوط بترتسم مع السكرول، والقطرات بتمشي عليها -->
-        <div class="routes reveal" id="routes">
-          <svg viewBox="0 0 800 300" role="img" aria-label="خريطة: من مكاتبنا في الأردن والإمارات وعُمان إلى مواقع الحفر في الهند والنيبال وباكستان">
-            <defs>
-              <pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="rgba(255,255,255,.14)"/></pattern>
-              <linearGradient id="routeGrad" x1="0" x2="1"><stop offset="0" stop-color="#86C241"/><stop offset="1" stop-color="#9CCDD5"/></linearGradient>
-              <radialGradient id="nodeGlow"><stop offset="0" stop-color="#9CCDD5" stop-opacity=".55"/><stop offset="1" stop-color="#9CCDD5" stop-opacity="0"/></radialGradient>
-            </defs>
-            <rect width="800" height="300" fill="url(#dots)"/>
-
-            <path class="route" pathLength="1" id="r1" d="M88 102 Q 372 -6 656 169"/>
-            <path class="route" pathLength="1" id="r2" d="M311 209 Q 482 92 654 202"/>
-            <path class="route" pathLength="1" id="r3" d="M347 234 Q 520 150 692 250"/>
-            <path class="route" pathLength="1" id="r4" d="M311 209 Q 400 120 500 140"/>
-            <path class="route route-soft" d="M88 102 Q 190 190 311 209"/>
-            <path class="route route-soft" d="M311 209 Q 330 226 347 234"/>
-
-            <g class="travelers">
-              <circle r="4"><animateMotion dur="5s" repeatCount="indefinite"><mpath href="#r1"/></animateMotion></circle>
-              <circle r="4"><animateMotion dur="4.2s" begin="-1.4s" repeatCount="indefinite"><mpath href="#r2"/></animateMotion></circle>
-              <circle r="4"><animateMotion dur="4.6s" begin="-2.6s" repeatCount="indefinite"><mpath href="#r3"/></animateMotion></circle>
-              <circle r="4"><animateMotion dur="3.8s" begin="-0.8s" repeatCount="indefinite"><mpath href="#r4"/></animateMotion></circle>
-            </g>
-
-            <g class="node office"><circle class="halo" cx="88" cy="102" r="22"/><circle cx="88" cy="102" r="6"/><text x="88" y="78">الأردن</text></g>
-            <g class="node office"><circle class="halo" cx="311" cy="209" r="22"/><circle cx="311" cy="209" r="6"/><text x="300" y="186">الإمارات</text></g>
-            <g class="node office"><circle class="halo" cx="347" cy="234" r="22"/><circle cx="347" cy="234" r="6"/><text x="347" y="268">سلطنة عُمان</text></g>
-            <g class="node site"><circle class="halo" cx="500" cy="140" r="22"/><circle cx="500" cy="140" r="6"/><text x="500" y="117">باكستان</text></g>
-            <g class="node site"><circle class="halo" cx="656" cy="169" r="22"/><circle cx="656" cy="169" r="6"/><text x="656" y="146">النيبال</text></g>
-            <g class="node site"><circle class="halo" cx="654" cy="202" r="22"/><circle cx="654" cy="202" r="6"/><text x="606" y="207" text-anchor="end">بيهار، الهند</text></g>
-            <g class="node site"><circle class="halo" cx="692" cy="250" r="22"/><circle cx="692" cy="250" r="6"/><text x="650" y="286">البنغال الغربية، الهند</text></g>
-          </svg>
-          <div class="routes-key">
-            <span><i class="k-office"></i>مكاتبنا</span>
-            <span><i class="k-site"></i>مواقع الحفر</span>
           </div>
         </div>
       </div>

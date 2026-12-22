@@ -41,13 +41,16 @@
   $('#bookName').addEventListener('input', function (e) { st.name = e.target.value.trim(); render(); });
   render();
 
-  /* شريط الحجز بالتلفون: بيطلع بعد الافتتاحية، وبيختفي عند قسم الحجز والتواصل */
-  var bar = $('#bookBar'), hide = { story: true };
+  /* شريط الحجز بالتلفون: بيطلع من قسم الآبار ونازل، وبيختفي عند قسم الحجز والتواصل */
+  var bar = $('#bookBar'), seen = { wells: false }, hide = {};
   if (bar && 'IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { hide[e.target.id] = e.isIntersecting; });
-      bar.classList.toggle('is-on', !hide.story && !hide.book && !hide.contact);
+      es.forEach(function (e) {
+        if (e.target.id === 'wells') seen.wells = e.isIntersecting || e.boundingClientRect.top < 0;
+        else hide[e.target.id] = e.isIntersecting;
+      });
+      bar.classList.toggle('is-on', seen.wells && !hide.book && !hide.contact);
     });
-    ['story', 'book', 'contact'].forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
+    ['wells', 'book', 'contact'].forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
   }
 })();

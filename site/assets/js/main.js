@@ -54,7 +54,7 @@
   measure();
   if (window.ResizeObserver) new ResizeObserver(() => measure()).observe(document.body);
   // الشريط اللي فوق شفاف فوق الافتتاحية، وبياخد خلفيته بعد ما تخلص
-  const navState = () => nav.classList.toggle('is-solid', scrollY > story.offsetHeight - innerHeight - 40);
+  const navState = () => nav.classList.toggle('is-solid', scrollY > story.offsetHeight - 90);
   addEventListener('scroll', navState, { passive: true });
   addEventListener('resize', () => { measure(); navState(); });
   navState();
@@ -81,6 +81,7 @@
     });
   }, { threshold: .18, rootMargin: '0px 0px -8% 0px' });
   $$('.reveal').forEach(el => io.observe(el));
+  $$('.h-nums .count').forEach(countUp);   // أرقام الافتتاحية: ظاهرة من أول لحظة
 
   // ===== خط الخطوات يرسم نفسه =====
   const steps = $('#steps');
@@ -135,21 +136,11 @@
     $$('video', reel).forEach(v => vio.observe(v));
   }
 
-  // ===== زينة السكرول: خط الماء والأوراق الطايرة =====
-  const trail = $('.trail');
-  const floaters = $$('.floater');
-  const decorate = () => {
-    trail.style.setProperty('--tp', (scrollY / L.max).toFixed(4));
-    if (reduced) return;
-    floaters.forEach(f => {
-      const sp = +f.style.getPropertyValue('--speed');
-      f.style.transform = `translateY(${(-scrollY * sp).toFixed(1)}px) rotate(${(scrollY * sp * .08).toFixed(1)}deg)`;
-    });
-  };
+  // ===== رسم الخطوات والخريطة مع السكرول =====
   let decoRaf = 0;
   const onDeco = () => {
     if (decoRaf) return;
-    decoRaf = requestAnimationFrame(() => { decoRaf = 0; drawSteps(); drawRoutes(); decorate(); });
+    decoRaf = requestAnimationFrame(() => { decoRaf = 0; drawSteps(); drawRoutes(); });
   };
   addEventListener('scroll', onDeco, { passive: true });
   addEventListener('resize', onDeco);
