@@ -190,6 +190,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;600;700;800&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/booking.css">
+  <link rel="stylesheet" href="assets/css/hero.css">
 </head>
 <body>
 
@@ -224,106 +225,45 @@
 
   <main id="top">
 
-    <!-- ===== المشهد الرئيسي: من الحفر إلى أول قطرة ===== -->
-    <section class="story" id="story" aria-label="افتتاحية ثبات">
-      <!-- data-mode: "render" = رندر البئر السطحي الأصلي مع الماء، "3d" = المجسّم، "film" = فيلم الارتوازي -->
-      <div class="stage" data-mode="film" data-frames="151" data-dir="assets/frames-surf2" data-bg="dark">
-        <!-- خلفية فخمة: ضو ماء، كلمة ثبات كبيرة، قطرات طايرة -->
-        <div class="lux" aria-hidden="true">
-          <div class="lux-glow"></div>
-          <div class="lux-caustics"></div>
-          <div class="lux-word" id="luxWord">ثبات</div>
-          <div class="lux-rings"><i></i><i></i><i></i></div>
-          <div class="lux-drops">
-            <i style="--x:8%;--d:0s;--t:14s"></i><i style="--x:17%;--d:-5s;--t:18s"></i><i style="--x:29%;--d:-9s;--t:16s"></i>
-            <i style="--x:41%;--d:-2s;--t:20s"></i><i style="--x:52%;--d:-12s;--t:15s"></i><i style="--x:63%;--d:-7s;--t:19s"></i>
-            <i style="--x:72%;--d:-3s;--t:17s"></i><i style="--x:81%;--d:-10s;--t:21s"></i><i style="--x:90%;--d:-6s;--t:16s"></i>
-            <i style="--x:24%;--d:-14s;--t:22s"></i><i style="--x:58%;--d:-16s;--t:18s"></i><i style="--x:95%;--d:-1s;--t:20s"></i>
+    <!-- ===== الافتتاحية: قطرة بتنزل، وبيطلع البئر من الماء. السكرول بيبدّل بين الآبار الثلاثة ===== -->
+    <section class="hero" id="story" aria-label="ثبات الخير">
+      <div class="h-stage" id="heroStage">
+        <canvas class="h-water" id="heroWater" aria-hidden="true"></canvas>
+        <i class="h-drop" aria-hidden="true"></i>
+        <div class="h-wells" id="heroWells">
+          <div class="h-well h-surface is-on"><img src="assets/img/hero/surface.webp" srcset="assets/img/hero/surface-m.webp 780w, assets/img/hero/surface.webp 1300w" sizes="(max-width: 760px) 92vw, 54vw" width="1300" height="805" alt="بئر سطحي بمضخة يدوية ولوحة رخامية" fetchpriority="high"></div>
+          <div class="h-well h-deep"><img src="assets/img/hero/deep.webp" srcset="assets/img/hero/deep-m.webp 780w, assets/img/hero/deep.webp 1300w" sizes="(max-width: 760px) 92vw, 54vw" width="1300" height="1160" alt="بئر عميق بحنفيتين ومضخة يدوية ومضخة كهربائية"></div>
+          <div class="h-well h-artesian"><img src="assets/img/hero/artesian.webp" srcset="assets/img/hero/artesian-m.webp 780w, assets/img/hero/artesian.webp 1300w" sizes="(max-width: 760px) 92vw, 54vw" width="1300" height="885" alt="بئر ارتوازي بخزان ماء وست حنفيات"></div>
+        </div>
+        <div class="h-caps">
+          <div class="h-cap h-main is-on" data-step="0">
+            <h1>من قطرة… <span>إلى بئر يسقي قرية</span></h1>
+            <p class="h-lede">نحفر الآبار ونبني المساجد، ونوافيك بكل خطوة بالصوت والصورة.</p>
+            <div class="h-act"><a class="btn-lime" href="#book">احجز بئرك</a><a class="h-link" href="#wells">تعرّف على آبارنا</a></div>
+          </div>
+          <div class="h-cap" data-step="1">
+            <p class="h-kicker">قريب من البيوت</p>
+            <h2>البئر السطحي</h2>
+            <dl><div><dt>العمق</dt><dd>10 إلى 15 م</dd></div><div><dt>يخدم يوميًا</dt><dd>10 إلى 15 شخصًا</dd></div></dl>
+            <p class="h-price"><b data-price="0">220</b> <span data-b="cur">دولار</span></p>
+            <a class="btn-lime" href="#book" data-book="0">احجز هذا البئر</a>
+          </div>
+          <div class="h-cap" data-step="2">
+            <p class="h-kicker">ماء أغزر بحنفيتين</p>
+            <h2>البئر العميق</h2>
+            <dl><div><dt>العمق</dt><dd>20 إلى 25 م</dd></div><div><dt>يخدم يوميًا</dt><dd>20 إلى 25 شخصًا</dd></div></dl>
+            <p class="h-price"><b data-price="1">375</b> <span data-b="cur">دولار</span></p>
+            <a class="btn-lime" href="#book" data-book="1">احجز هذا البئر</a>
+          </div>
+          <div class="h-cap" data-step="3">
+            <p class="h-kicker">عند مسجد أو مدرسة</p>
+            <h2>البئر الارتوازي</h2>
+            <dl><div><dt>العمق</dt><dd>50 إلى 60 م</dd></div><div><dt>يخدم يوميًا</dt><dd>100 إلى 120 شخصًا</dd></div></dl>
+            <p class="h-price"><b data-price="2">775</b> <span data-b="cur">دولار</span></p>
+            <a class="btn-lime" href="#book" data-book="2">احجز هذا البئر</a>
           </div>
         </div>
-
-        <!-- البئر السطحي الأصلي (الرندر متل ما هو)، وفوقه بس الماء بيتحرك مع السكرول -->
-        <div class="hw" id="hw" aria-hidden="true">
-          <svg viewBox="0 0 1080 1080">
-            <defs>
-              <linearGradient id="wGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#d6f7fa"/><stop offset="1" stop-color="#36c3d2"/>
-              </linearGradient>
-              <radialGradient id="pGrad">
-                <stop offset="0" stop-color="#7fe0ea" stop-opacity=".75"/><stop offset=".7" stop-color="#9ce8ef" stop-opacity=".35"/><stop offset="1" stop-color="#9ce8ef" stop-opacity="0"/>
-              </radialGradient>
-            </defs>
-            <image href="assets/img/surface-well-full.webp" width="1080" height="1080"/>
-            <ellipse id="hwPuddle" cx="522" cy="642" rx="20" ry="7" fill="url(#pGrad)" opacity="0"/>
-            <g class="hw-ripples" id="hwFloorRipples">
-              <ellipse cx="522" cy="640" rx="34" ry="10"/><ellipse cx="522" cy="640" rx="34" ry="10"/><ellipse cx="522" cy="640" rx="34" ry="10"/>
-            </g>
-            <path class="hw-drip" id="hwSpill1" d="M494 534 Q489 582 486 628"/>
-            <path class="hw-drip" id="hwSpill2" d="M545 534 Q550 582 554 628"/>
-            <ellipse id="hwSurface" cx="518" cy="531" rx="45" ry="7" fill="url(#wGrad)" opacity="0"/>
-            <g class="hw-ripples hw-ripples-sm" id="hwBucketRipples">
-              <ellipse cx="519" cy="530" rx="12" ry="2.5"/><ellipse cx="519" cy="530" rx="12" ry="2.5"/>
-            </g>
-            <line class="hw-stream" id="hwStream" x1="520" y1="507" x2="520" y2="530"/>
-            <g class="hw-drops" id="hwDrops">
-              <circle cx="512" cy="528" r="2.2"/><circle cx="528" cy="527" r="1.8"/><circle cx="506" cy="530" r="1.5"/><circle cx="533" cy="531" r="1.6"/>
-            </g>
-          </svg>
-        </div>
-
-        <!-- الفيلم: 226 صورة بتمشي مع السكرول، خلفيتها بيضا وبتذوب بالخلفية -->
-        <img class="film-poster" src="assets/frames-surf2/d/001.webp" alt="" aria-hidden="true">
-        <canvas class="film" id="film" aria-hidden="true"></canvas>
-        <canvas class="well3d" id="well3d" aria-hidden="true"></canvas>
-        <div class="loader" id="loader" aria-hidden="true"><i></i></div>
-
-        <!-- عدّاد العمق -->
-        <div class="gauge" id="gauge" aria-hidden="true">
-          <span class="gauge-label">العمق</span>
-          <span class="gauge-num"><b id="depthNum">0</b> م</span>
-          <span class="gauge-track"><i id="gaugeFill"></i></span>
-        </div>
-
-        <!-- العناوين على المشهد -->
-        <div class="caps">
-          <div class="cap cap-hero" data-in="0" data-out=".07">
-            <p class="eyebrow">ثبات الخير</p>
-            <h1>من قطرة…<br>إلى <em>بئر يسقي قرية</em></h1>
-            <p class="lede">نحفر الآبار ونبني المساجد، ونوافيك بكل خطوة بالصوت والصورة.</p>
-            <div class="cap-actions"><a class="btn" href="#book">احجز بئرك</a></div>
-            <span class="scroll-hint">مرّر للأسفل</span>
-          </div>
-          <div class="cap" data-in=".1" data-out=".31">
-            <p class="cap-k">قطعة قطعة</p>
-            <p class="cap-v">كل جزء في مكانه</p>
-            <p class="cap-s">مضخة يدوية متينة ودلو على قاعدة إسمنتية، ولوحة رخامية باسم صاحب البئر.</p>
-          </div>
-          <div class="cap" data-in=".35" data-out=".5">
-            <p class="cap-k">أكثر من 4,500 بئر</p>
-            <p class="cap-v">ولكل بئر حكاية</p>
-            <p class="cap-s">قرية نائية، أو مدرسة، أو مسجد… وصلها الماء ولم ينقطع.</p>
-          </div>
-          <div class="cap" data-in=".52" data-out=".65">
-            <p class="cap-k">بدون وسطاء</p>
-            <p class="cap-v">معك خطوةً بخطوة</p>
-            <p class="cap-s">يشرف فريقنا على العمل بنفسه، ويرسل إليك صورًا ومقاطع من كل مرحلة.</p>
-          </div>
-          <div class="cap" data-in=".69" data-out=".83">
-            <p class="cap-k">أول قطرة</p>
-            <p class="cap-v">لحظة لا تُنسى</p>
-            <p class="cap-s">حين يتدفق الماء تتدفق معه الضحكات، وتصلك اللحظة كما حدثت.</p>
-          </div>
-          <div class="cap cap-final" data-in=".87" data-out="1.1">
-            <h2>أثر يبقى… <em>وماء لا ينقطع</em></h2>
-            <p class="lede">أكثر من 80,000 شخص وصلهم الماء حتى اليوم 💧</p>
-            <div class="cap-actions">
-              <a class="btn" href="#book">احجز بئرك</a>
-              <a class="btn btn-ghost" href="#wells">تعرّف على آبارنا</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+        <div class="h-dots" aria-hidden="true"><i class="is-on"></i><i></i><i></i><i></i></div>
       </div>
     </section>
 
@@ -844,6 +784,7 @@
   <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
   <script src="assets/js/countries.js"></script>
   <script src="assets/js/booking.js"></script>
+  <script src="assets/js/hero.js"></script>
   <script src="assets/js/main.js"></script>
   <!-- المجسّم الـ 3D متوقّف حالياً. لترجيعه: data-mode="3d" وفعّل السطر التالي -->
   <!-- <script type="module" src="assets/js/well3d.js"></script> -->
