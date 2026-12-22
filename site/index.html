@@ -223,36 +223,57 @@
 
   <main id="top">
 
-    <!-- ===== الافتتاحية: الزبون بيكتب الاسم على الرخام فبتخضرّ القرية. بدون أسعار ===== -->
+    <!-- ===== الافتتاحية: بئر ثلاثي الأبعاد بيلف مع النزول وبيكبر على اللوحة. بدون أسعار ===== -->
     <section class="hero" id="story" aria-label="ثبات الخير">
-      <div class="d-stage">
-        <picture><source media="(max-width: 760px)" srcset="assets/img/hero/dry-m.webp"><img class="d-dry" src="assets/img/hero/dry-d.webp" width="1920" height="1080" alt="تصميم توضيحي لبئر عليه لوحة رخامية في قرية جافة تتحول إلى خضراء" fetchpriority="high"></picture>
-        <picture><source media="(max-width: 760px)" srcset="assets/img/hero/wet-m.webp"><img class="d-wet" src="assets/img/hero/wet-d.webp" width="1920" height="1080" alt=""></picture>
-        <canvas class="d-gl" aria-hidden="true"></canvas>
-        <div class="d-shade"></div>
-        <div class="d-plaque" aria-hidden="true">
-          <span class="pl pl-title" data-b="title">بئر سطحي</span>
-          <span class="pl pl-name"><span class="d-name is-empty">اسم من تحب</span></span>
-          <span class="pl pl-dua">نسأل الله أن يكتب لهم الأجر وأن يسقيهم من أنهار الجنة</span>
-          <canvas class="d-dust"></canvas>
+      <div class="t-stage">
+        <div class="t-art">
+          <canvas class="t-cv" role="img" aria-label="مجسّم توضيحي لبئر ثبات الخير: لوحة رخامية وحنفيات ومضخة، والماسورة نازلة في طبقات الأرض حتى الماء"></canvas>
+          <picture><source media="(max-width: 760px)" srcset="assets/img/turn/m/00.webp"><img class="t-poster" src="assets/img/turn/d/00.webp" alt="" width="900" height="900" fetchpriority="high"></picture>
+          <div class="d-plaque" aria-hidden="true">
+            <span class="pl pl-title">بئر عميق</span>
+            <span class="pl pl-name"><span class="d-name is-empty">اسم من تحب</span></span>
+            <span class="pl pl-dua">نسأل الله أن يكتب لهم الأجر وأن يسقيهم من أنهار الجنة</span>
+            <canvas class="d-dust"></canvas>
+          </div>
         </div>
-        <div class="d-ba" role="group" aria-label="القرية قبل البئر وبعده">
-          <button type="button" data-ba="0" aria-pressed="true">قبل</button><button type="button" data-ba="1" aria-pressed="false">بعد</button><span class="d-note">تصميم توضيحي</span>
+        <div class="t-text">
+          <div class="t-step is-on">
+            <h1>بئرٌ كامل… <b>باسم من تحب</b></h1>
+            <p>ثبات الخير شركة تحفر الآبار وتبني المساجد في الهند والنيبال وباكستان، وتوثّق لك مشروعك خطوة بخطوة.</p>
+            <div class="d-act"><a class="btn-lime" href="#book">احجز بئرك</a><a class="h-ghost" href="#real">مشاريعنا</a></div>
+            <dl class="h-nums">
+              <div><dt>شخص وصلهم الماء</dt><dd>+<span class="count" data-to="80000">80,000</span></dd></div>
+              <div><dt>بئر حفرناه</dt><dd>+<span class="count" data-to="4500">4,500</span></dd></div>
+              <div><dt>دول ننفّذ فيها</dt><dd><span class="count" data-to="3">3</span></dd></div>
+            </dl>
+          </div>
+          <div class="t-step">
+            <h2>نحفر… <b>حتى نصل إلى الماء</b></h2>
+            <dl class="t-list">
+              <div><dt>البئر السطحي</dt><dd>10 إلى 15 مترًا</dd></div>
+              <div><dt>البئر العميق</dt><dd>20 إلى 25 مترًا</dd></div>
+              <div><dt>البئر الارتوازي</dt><dd>50 إلى 60 مترًا</dd></div>
+            </dl>
+          </div>
+          <div class="t-step">
+            <h2>ونبنيه… <b>ليبقى</b></h2>
+            <dl class="t-list">
+              <div><dt>الضمان</dt><dd>5 سنوات</dd></div>
+              <div><dt>الصيانة</dt><dd>كل 6 أشهر</dd></div>
+              <div><dt>التوثيق</dt><dd>صور وفيديو وموقع</dd></div>
+            </dl>
+          </div>
+          <div class="t-step">
+            <h2>اكتب الاسم… <b>وشاهده على الرخام</b></h2>
+            <p>هذه لوحتك كما ستكون على البئر.</p>
+            <form class="d-form">
+              <input id="heroName" type="text" maxlength="60" autocomplete="off" enterkeyhint="done" aria-label="الاسم على اللوحة الرخامية" placeholder="مثال: والدي الغالي">
+              <div class="d-act"><button class="btn-lime" type="submit">احجز بئرك بهذا الاسم</button></div>
+            </form>
+          </div>
         </div>
-      </div>
-      <div class="d-in">
-        <h1>اسمُ من تحب… <b>يسقي العطشى</b></h1>
-        <p class="d-lede">ثبات الخير شركة تحفر الآبار وتبني المساجد في الهند والنيبال وباكستان، وتوثّق لك مشروعك خطوة بخطوة.</p>
-        <form class="d-form">
-          <label for="heroName">اكتب الاسم، وشاهد القرية ترتوي</label>
-          <input id="heroName" type="text" maxlength="60" autocomplete="off" enterkeyhint="done" placeholder="مثال: والدي الغالي">
-          <div class="d-act"><button class="btn-lime" type="submit">احجز بئرك بهذا الاسم</button><a class="h-ghost" href="#real">مشاريعنا</a></div>
-        </form>
-        <dl class="h-nums">
-          <div><dt>شخص وصلهم الماء</dt><dd>+<span class="count" data-to="80000">80,000</span></dd></div>
-          <div><dt>بئر حفرناه</dt><dd>+<span class="count" data-to="4500">4,500</span></dd></div>
-          <div><dt>دول ننفّذ فيها</dt><dd><span class="count" data-to="3">3</span></dd></div>
-        </dl>
+        <div class="t-hint">انزل ليدور البئر أمامك</div>
+        <p class="t-note">مجسّم توضيحي</p>
       </div>
     </section>
 
@@ -759,6 +780,7 @@
   <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
   <script src="assets/js/countries.js"></script>
   <script src="assets/js/booking.js"></script>
+  <script src="assets/js/turn.js"></script>
   <script src="assets/js/hero.js"></script>
   <script src="assets/js/main.js"></script>
   <!-- المجسّم الـ 3D متوقّف حالياً. لترجيعه: data-mode="3d" وفعّل السطر التالي -->
