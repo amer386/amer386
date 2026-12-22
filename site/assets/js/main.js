@@ -411,7 +411,8 @@
       name && `الاسم: ${name}`,
       plaque && `الاسم على اللوحة: ${plaque}`,
     ].filter(Boolean);
-    window.open(`https://wa.me/96871186862?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener');
+    const to = (window.THABAT && window.THABAT.current || { wa: '96871186862' }).wa; // رقم دولة الزبون
+    window.open(`https://wa.me/${to}?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener');
   });
 })();
 

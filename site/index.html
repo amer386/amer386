@@ -189,6 +189,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;600;700;800&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/booking.css">
 </head>
 <body>
 
@@ -215,9 +216,9 @@
       <a class="m-only" href="#offices">مواقعنا</a>
       <a class="m-only" href="#contact">تواصل معنا</a>
       <a class="m-only" href="https://wa.me/96871186862?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D9%84%D8%AF%D9%8A%20%D8%B4%D9%83%D9%88%D9%89%20%D8%A3%D9%88%20%D8%A7%D9%82%D8%AA%D8%B1%D8%A7%D8%AD%20%D8%A8%D8%AE%D8%B5%D9%88%D8%B5%20%D8%AB%D8%A8%D8%A7%D8%AA%3A" target="_blank" rel="noopener">الشكاوى والاقتراحات</a>
-      <a class="btn m-only m-cta" href="#contact">اطلب مشروعك</a>
+      <a class="btn m-only m-cta" href="#book">احجز بئرك</a>
     </nav>
-    <a class="btn btn-sm nav-cta" href="#contact">اطلب مشروعك</a>
+    <a class="btn btn-sm nav-cta" href="#book">احجز بئرك</a>
     <button class="nav-toggle" id="navToggle" aria-label="القائمة" aria-expanded="false"><span></span><span></span></button>
   </header>
 
@@ -289,6 +290,7 @@
             <p class="eyebrow">ثبات الخير</p>
             <h1>من قطرة…<br>إلى <em>بئر يسقي قرية</em></h1>
             <p class="lede">نحفر الآبار ونبني المساجد، ونوافيك بكل خطوة بالصوت والصورة.</p>
+            <div class="cap-actions"><a class="btn" href="#book">احجز بئرك</a></div>
             <span class="scroll-hint">مرّر للأسفل</span>
           </div>
           <div class="cap" data-in=".1" data-out=".31">
@@ -315,8 +317,8 @@
             <h2>أثر يبقى… <em>وماء لا ينقطع</em></h2>
             <p class="lede">أكثر من 80,000 شخص وصلهم الماء حتى اليوم 💧</p>
             <div class="cap-actions">
-              <a class="btn" href="#wells">تعرّف على آبارنا</a>
-              <a class="btn btn-ghost" href="#contact">تواصل معنا</a>
+              <a class="btn" href="#book">احجز بئرك</a>
+              <a class="btn btn-ghost" href="#wells">تعرّف على آبارنا</a>
             </div>
           </div>
         </div>
@@ -370,6 +372,18 @@
           <p class="sec-lede">السعر نفسه في كل أماكن الحفر. ولكل بئر صيانة دورية كل 6 أشهر، ولوحة رخامية باسم صاحبه.</p>
         </header>
 
+        <div class="country-row reveal">
+          <span id="cLabel1">أين تقيم؟ نعرض لك السعر بعملتك</span>
+          <div class="pills" role="group" aria-labelledby="cLabel1">
+            <button class="pill" type="button" data-country="us" aria-pressed="true">أمريكا</button>
+            <button class="pill" type="button" data-country="eu" aria-pressed="false">أوروبا</button>
+            <button class="pill" type="button" data-country="om" aria-pressed="false">عُمان</button>
+            <button class="pill" type="button" data-country="ae" aria-pressed="false">الإمارات</button>
+            <button class="pill" type="button" data-country="qa" aria-pressed="false">قطر</button>
+            <button class="pill" type="button" data-country="jo" aria-pressed="false">الأردن</button>
+          </div>
+        </div>
+
         <div class="wells">
           <article class="well-card reveal">
             <img class="wc-img" src="assets/img/surface-well.webp" alt="مجسّم البئر السطحي: مضخة يدوية على قاعدة إسمنتية ولوحة رخامية" width="800" height="502" loading="lazy">
@@ -377,7 +391,7 @@
               <h3>البئر السطحي</h3>
               <div class="depth-bar" style="--d:.25"><i></i></div>
             </div>
-            <p class="price"><span>$</span>220</p>
+            <p class="price price-local"><b data-price="0">220</b> <span data-b="cur">دولار</span></p>
             <ul class="specs">
               <li><span>العمق</span><b>10 إلى 15 م</b></li>
               <li><span>المستفيدون يوميًا</span><b>10 إلى 15</b></li>
@@ -392,7 +406,7 @@
                 <button class="gal-thumb" type="button" data-full="assets/img/real/well-03.webp" data-cap="أثناء الحفر"><img src="assets/img/real/well-03.webp" alt="أثناء الحفر" loading="lazy"></button>
               </div>
             </div>
-            <a class="btn btn-ghost btn-block" href="#contact" data-pick="البئر السطحي">اطلب هذا البئر</a>
+            <a class="btn btn-ghost btn-block" href="#book" data-pick="البئر السطحي" data-book="0">احجز هذا البئر</a>
           </article>
 
           <article class="well-card reveal">
@@ -401,7 +415,7 @@
               <h3>البئر العميق</h3>
               <div class="depth-bar" style="--d:.45"><i></i></div>
             </div>
-            <p class="price"><span>$</span>375</p>
+            <p class="price price-local"><b data-price="1">375</b> <span data-b="cur">دولار</span></p>
             <ul class="specs">
               <li><span>العمق</span><b>20 إلى 25 م</b></li>
               <li><span>المستفيدون يوميًا</span><b>20 إلى 25</b></li>
@@ -417,7 +431,7 @@
                 <button class="gal-thumb" type="button" data-full="assets/img/real/well-05.webp" data-cap="بناء القاعدة"><img src="assets/img/real/well-05.webp" alt="بناء القاعدة" loading="lazy"></button>
               </div>
             </div>
-            <a class="btn btn-ghost btn-block" href="#contact" data-pick="البئر العميق">اطلب هذا البئر</a>
+            <a class="btn btn-ghost btn-block" href="#book" data-pick="البئر العميق" data-book="1">احجز هذا البئر</a>
           </article>
 
           <article class="well-card well-featured reveal">
@@ -427,7 +441,7 @@
               <h3>البئر الارتوازي</h3>
               <div class="depth-bar" style="--d:1"><i></i></div>
             </div>
-            <p class="price"><span>$</span>775</p>
+            <p class="price price-local"><b data-price="2">775</b> <span data-b="cur">دولار</span></p>
             <ul class="specs">
               <li><span>العمق</span><b>50 إلى 60 م</b></li>
               <li><span>المستفيدون يوميًا</span><b>100 إلى 120</b></li>
@@ -444,8 +458,90 @@
                 <button class="gal-thumb" type="button" data-full="assets/video/artesian-done.webp" data-cap="اللمسات الأخيرة" data-video="assets/video/artesian-done.mp4"><img src="assets/video/artesian-done.webp" alt="اللمسات الأخيرة" loading="lazy"></button>
               </div>
             </div>
-            <a class="btn btn-block" href="#contact" data-pick="البئر الارتوازي">اطلب هذا البئر</a>
+            <a class="btn btn-block" href="#book" data-pick="البئر الارتوازي" data-book="2">احجز هذا البئر</a>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== احجز بئرك ===== -->
+    <section class="book" id="book">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <p class="eyebrow">احجز بئرك</p>
+          <h2>اكتب اسم من تحب… <em>ودع اسمه يبقى على ماءٍ يجري</em></h2>
+          <p class="sec-lede">اختر، واكتب الاسم، ويصلنا حجزك جاهزًا على واتساب.</p>
+        </header>
+
+        <div class="book-grid">
+          <div class="book-form">
+            <div class="bk">
+              <h3 id="bk1"><i>1</i>أين تقيم؟</h3>
+              <div class="pills" role="group" aria-labelledby="bk1">
+            <button class="pill" type="button" data-country="us" aria-pressed="true">أمريكا</button>
+            <button class="pill" type="button" data-country="eu" aria-pressed="false">أوروبا</button>
+            <button class="pill" type="button" data-country="om" aria-pressed="false">عُمان</button>
+            <button class="pill" type="button" data-country="ae" aria-pressed="false">الإمارات</button>
+            <button class="pill" type="button" data-country="qa" aria-pressed="false">قطر</button>
+            <button class="pill" type="button" data-country="jo" aria-pressed="false">الأردن</button>
+              </div>
+            </div>
+            <div class="bk">
+              <h3 id="bk2"><i>2</i>نوع البئر</h3>
+              <div class="pick3" role="group" aria-labelledby="bk2">
+                <button class="pick" type="button" data-well="0" aria-pressed="true"><b>السطحي</b><span><b data-price="0">220</b> <span data-b="cur">دولار</span></span></button>
+                <button class="pick" type="button" data-well="1" aria-pressed="false"><b>العميق</b><span><b data-price="1">375</b> <span data-b="cur">دولار</span></span></button>
+                <button class="pick" type="button" data-well="2" aria-pressed="false"><b>الارتوازي</b><span><b data-price="2">775</b> <span data-b="cur">دولار</span></span></button>
+              </div>
+              <p class="bk-note" id="artesianNote" hidden>يُحفر البئر الارتوازي عند مسجد أو مدرسة، ليخدم أكبر عدد من الناس.</p>
+            </div>
+            <div class="bk">
+              <h3><i>3</i><label for="bookName">الاسم على اللوحة الرخامية</label></h3>
+              <input class="book-input" id="bookName" type="text" maxlength="60" autocomplete="off" placeholder="مثال: والدتي رحمها الله">
+            </div>
+            <div class="bk">
+              <h3 id="bk4"><i>4</i>مكان التنفيذ</h3>
+              <div class="pills" role="group" aria-labelledby="bk4">
+                <button class="pill" type="button" data-site="0" aria-pressed="false">الهند</button>
+                <button class="pill" type="button" data-site="1" aria-pressed="false">النيبال</button>
+                <button class="pill" type="button" data-site="2" aria-pressed="false">باكستان</button>
+                <button class="pill" type="button" data-site="3" aria-pressed="true">اختاروا لي المكان</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="book-side">
+            <figure class="plaque">
+              <div class="plaque-in">
+                <img src="assets/img/plaque.webp" alt="لوحة ثبات الخير المعتمدة" width="1200" height="846" loading="lazy">
+                <span class="pl pl-title" data-b="title">بئر سطحي</span>
+                <span class="pl pl-name"><span id="plName" class="is-empty">اسم من تحب</span></span>
+                <span class="pl pl-dua">نسأل الله أن يكتب لهم الأجر وأن يسقيهم من أنهار الجنة</span>
+                <span class="pl pl-country" data-b="country">أمريكا</span>
+                <span class="pl pl-site" data-b="plSite"></span>
+              </div>
+              <figcaption>هكذا تظهر لوحتك. يُضاف التاريخ والرقم عند التنفيذ.</figcaption>
+            </figure>
+
+            <div class="summary" aria-live="polite">
+              <dl>
+                <div><dt>نوع البئر</dt><dd data-b="well">البئر السطحي</dd></div>
+                <div><dt>يخدم يوميًا</dt><dd data-b="serve">10 إلى 15 شخصًا</dd></div>
+                <div><dt>الاسم</dt><dd data-b="name">لم يُكتب بعد</dd></div>
+                <div><dt>مكان التنفيذ</dt><dd data-b="site">اختاروا لي المكان</dd></div>
+                <div><dt>مدة التنفيذ</dt><dd data-b="days">15 إلى 20 يومًا</dd></div>
+              </dl>
+              <p class="sum-price"><b data-b="price">220</b> <span data-b="cur">دولار</span></p>
+              <p class="sum-inc">يشمل اللوحة الرخامية، والصيانة كل 6 أشهر، وضمان 5 سنوات.</p>
+              <a class="btn-lime" id="bookWa" href="https://wa.me/17874269290" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3Z"/></svg>
+                أرسل الحجز على واتساب
+              </a>
+              <p class="sum-wa">واتساب <span data-b="country">أمريكا</span>: <span dir="ltr" data-b="wa">+1 (787) 426-9290</span></p>
+              <p class="sum-inc">لا دفع في هذه الخطوة. نؤكد معك الطلب وطريقة الدفع، ثم نرسل العقد وسند القبض.</p>
+              <a class="sum-ask" id="bookAsk" href="https://wa.me/17874269290" target="_blank" rel="noopener">لدي سؤال قبل الحجز</a>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -615,6 +711,25 @@
       </div>
     </section>
 
+    <!-- ===== تخيّل + أوراقنا ===== -->
+    <section class="imagine">
+      <div class="wrap reveal">
+        <p class="imagine-t">تخيّل طفلًا يشرب ماءً نقيًا كل يوم… <em>من بئر عليه اسم أمك.</em></p>
+        <a class="btn-lime" href="#book">احجز بئرًا باسمها</a>
+      </div>
+    </section>
+
+    <section class="papers">
+      <div class="wrap papers-grid reveal">
+        <div><h2>أوراقنا أمامك</h2><p>شركة مسجّلة رسميًا، وتتعامل معها بعقد وسند قبض.</p></div>
+        <ul>
+          <li><b>سلطنة عُمان</b><span>سجل تجاري 1547319</span></li>
+          <li><b>الأردن</b><span>اسم تجاري مسجّل 299539</span></li>
+          <li><b>قطر</b><span>شركة مسجّلة رسميًا</span></li>
+        </ul>
+      </div>
+    </section>
+
     <!-- ===== أسئلة ===== -->
     <section class="section" id="faq">
       <div class="wrap narrow">
@@ -659,6 +774,7 @@
             <li><span>🇴🇲 عُمان</span><a href="https://wa.me/96871186862" dir="ltr">+968 7118 6862</a></li>
             <li><span>🇦🇪 الإمارات</span><a href="https://wa.me/971566511795" dir="ltr">+971 56 651 1795</a></li>
             <li><span>🇯🇴 الأردن</span><a href="https://wa.me/962799727070" dir="ltr">+962 79 972 7070</a></li>
+            <li><span>🇶🇦 قطر</span><a href="https://wa.me/97471568596" dir="ltr">+974 7156 8596</a></li>
             <li><span>🇺🇸 أمريكا</span><a href="https://wa.me/17874269290" dir="ltr">+1 (787) 426-9290</a></li>
             <li><span>البريد</span><a href="mailto:thabatproject1@gmail.com" dir="ltr">thabatproject1@gmail.com</a></li>
             <li><span>إنستغرام</span><a href="https://instagram.com/thabat.elkhair" dir="ltr">@thabat.elkhair</a></li>
@@ -702,6 +818,11 @@
     </dialog>
   </main>
 
+  <div class="book-bar" id="bookBar">
+    <div><span data-b="well">البئر السطحي</span><b><span data-b="price">220</span> <small data-b="cur">دولار</small></b></div>
+    <a class="btn-lime" href="#book">احجز بئرك</a>
+  </div>
+
   <footer class="foot">
     <div class="wrap foot-grid">
       <a class="brand" href="#top">
@@ -721,6 +842,8 @@
   </footer>
 
   <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="assets/js/countries.js"></script>
+  <script src="assets/js/booking.js"></script>
   <script src="assets/js/main.js"></script>
   <!-- المجسّم الـ 3D متوقّف حالياً. لترجيعه: data-mode="3d" وفعّل السطر التالي -->
   <!-- <script type="module" src="assets/js/well3d.js"></script> -->
