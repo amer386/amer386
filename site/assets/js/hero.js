@@ -50,7 +50,7 @@
   function scroll() {
     var r = hero.getBoundingClientRect(), p = calm ? 1 : Math.max(0, Math.min(1, -r.top / (hero.offsetHeight - innerHeight)));
     aim = Math.min(1, p / END) * (N - 1);
-    var s = calm ? 3 : p < .15 ? 0 : p < .36 ? 1 : p < .62 ? 2 : p > .68 ? 3 : -2;
+    var s = calm ? 3 : p < .22 ? 0 : p < .42 ? 1 : p < .66 ? 2 : p > .71 ? 3 : -2;
     if (s !== stepNow) { stepNow = s; steps.forEach(function (e, i) { var on = i === s; e.classList.toggle('is-on', on); e.inert = !on; }); hint.classList.toggle('is-off', s !== 0); if (s === 3) shine(); }
     wake();
   }

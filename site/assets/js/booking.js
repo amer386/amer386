@@ -36,7 +36,10 @@
       e.addEventListener('click', function () { var x = e.getAttribute(attr); st[key] = num ? +x : x; render(); });
     });
   }
-  on('data-country', 'c'); on('data-well', 'w', true); on('data-site', 's', true);
+  /* الكرة الأرضية فوق والحجز تحت على نفس البلد دايماً */
+  T.set = function (c) { if (!C[c]) return; st.c = c; render(); document.dispatchEvent(new CustomEvent('thabat:country', { detail: c })); };
+  $$('[data-country]').forEach(function (e) { e.addEventListener('click', function () { T.set(e.getAttribute('data-country')); }); });
+  on('data-well', 'w', true); on('data-site', 's', true);
   $$('[data-book]').forEach(function (e) { e.addEventListener('click', function () { st.w = +e.getAttribute('data-book'); render(); }); });
   $('#bookName').addEventListener('input', function (e) { st.name = e.target.value.trim(); render(); });
   render();

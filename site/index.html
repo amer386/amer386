@@ -188,9 +188,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;600;700;800&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/img/earth-s.webp" media="(max-width: 649px)">
+  <link rel="preload" as="image" href="assets/img/earth-l.webp" media="(min-width: 1301px)">
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/booking.css">
   <link rel="stylesheet" href="assets/css/hero.css">
+  <link rel="stylesheet" href="assets/css/globe.css">
 </head>
 <body class="hero-dark">
 
@@ -223,8 +226,43 @@
 
   <main id="top">
 
-    <!-- ===== الافتتاحية: بئر ثلاثي الأبعاد بيلف مع النزول وبيكبر على اللوحة. بدون أسعار ===== -->
-    <section class="hero" id="story" aria-label="ثبات الخير">
+    <!-- ===== الافتتاحية: من بلد الزبون للقرية، على كرة أرضية حيّة. بدون أسعار ===== -->
+    <section class="globe" id="globe" aria-label="من بلدك إلى بئرك">
+      <span class="g-mark" id="where"></span>
+      <div class="g-stage">
+        <canvas class="g-cv" data-s="assets/img/earth-s.webp" data-l="assets/img/earth-l.webp" role="img" aria-label="كرة أرضية: خط ضوء من بلدك إلى مواقع الحفر في الهند والنيبال وباكستان"></canvas>
+        <div class="g-shade"></div>
+        <i class="g-fall" aria-hidden="true"></i><i class="g-drop" aria-hidden="true"></i>
+        <div class="g-tag is-main"><span>بيهار، الهند</span></div>
+        <div class="g-tag is-down"><span>البنغال الغربية<i>، الهند</i></span></div>
+        <div class="g-tag is-up"><span>النيبال</span></div>
+        <div class="g-tag"><span>باكستان</span></div>
+        <button class="g-who" type="button" aria-expanded="false" aria-controls="gMenu"><span><b>بلدك</b><small>غيّر بلدك</small></span></button>
+        <div class="g-menu" id="gMenu" role="group" aria-label="اختر بلدك" hidden>
+          <button type="button" data-c="qa">قطر</button><button type="button" data-c="ae">الإمارات</button><button type="button" data-c="om">عُمان</button><button type="button" data-c="jo">الأردن</button><button type="button" data-c="us">أمريكا</button><button type="button" data-c="eu">أوروبا</button>
+        </div>
+        <div class="g-text">
+          <div class="g-step is-on">
+            <h1><span class="g-from">من بلدك…</span> <b>إلى قرية</b> <b>تنتظر الماء</b></h1>
+            <p>ثبات الخير شركة تحفر الآبار وتبني المساجد في الهند والنيبال وباكستان، وتوثّق لك مشروعك خطوة بخطوة.</p>
+            <div class="g-act"><a class="btn-lime" href="#book">احجز بئرك</a><a class="h-ghost" href="#real">شاهد مشاريعنا</a></div>
+            <dl class="g-nums">
+              <div><dt>شخص وصلهم الماء</dt><dd>+<span class="count" data-to="80000">80,000</span></dd></div>
+              <div><dt>بئر حفرناه</dt><dd>+<span class="count" data-to="4500">4,500</span></dd></div>
+              <div><dt>سنوات ضمان</dt><dd>5</dd></div>
+            </dl>
+          </div>
+          <div class="g-step">
+            <h2>هنا نحفر</h2>
+            <p>فرقنا الميدانية في الهند والنيبال وباكستان. تختار أنت المكان أو نختاره لك، ويصلك موقع بئرك على الخريطة.</p>
+          </div>
+        </div>
+        <div class="g-hint"><span>انزل وتابع الضوء</span></div>
+      </div>
+    </section>
+
+    <!-- ===== البئر: مجسّم ثلاثي الأبعاد بيلف مع النزول وبيكبر على اللوحة ===== -->
+    <section class="hero" id="story" aria-label="البئر واللوحة">
       <div class="t-stage">
         <div class="t-art">
           <canvas class="t-cv" role="img" aria-label="مجسّم توضيحي لبئر ثبات الخير: لوحة رخامية وحنفيات ومضخة، والماسورة نازلة في طبقات الأرض حتى الماء"></canvas>
@@ -238,14 +276,8 @@
         </div>
         <div class="t-text">
           <div class="t-step is-on">
-            <h1>بئرٌ كامل… <b>باسم من تحب</b></h1>
-            <p>ثبات الخير شركة تحفر الآبار وتبني المساجد في الهند والنيبال وباكستان، وتوثّق لك مشروعك خطوة بخطوة.</p>
-            <div class="d-act"><a class="btn-lime" href="#book">احجز بئرك</a><a class="h-ghost" href="#real">مشاريعنا</a></div>
-            <dl class="h-nums">
-              <div><dt>شخص وصلهم الماء</dt><dd>+<span class="count" data-to="80000">80,000</span></dd></div>
-              <div><dt>بئر حفرناه</dt><dd>+<span class="count" data-to="4500">4,500</span></dd></div>
-              <div><dt>دول ننفّذ فيها</dt><dd><span class="count" data-to="3">3</span></dd></div>
-            </dl>
+            <h2>بئرٌ كامل… <b>باسم من تحب</b></h2>
+            <p>مضخة وحنفيات وقاعدة قوية، ولوحة رخامية تحمل الاسم الذي تختاره.</p>
           </div>
           <div class="t-step">
             <h2>نحفر… <b>حتى نصل إلى الماء</b></h2>
@@ -344,56 +376,6 @@
           <li class="step reveal"><span class="step-n">4</span><div><h3>موقع المشروع على الخريطة</h3><p>نرسل إليك موقع المشروع (GPS)، فتعرف أين يقع أثرك بالضبط.</p></div></li>
           <li class="step reveal"><span class="step-n">5</span><div><h3>متابعة عند الطلب</h3><p>تودّ رؤية البئر بعد عام؟ نصوّره لك متى طلبت.</p></div></li>
         </ol>
-      </div>
-    </section>
-
-    <!-- ===== أين ننفّذ ===== -->
-    <section class="section section-dark" id="where">
-      <img class="dark-leaf" src="assets/img/thabat-leaf.png" alt="" width="360" height="829">
-      <div class="wrap">
-        <header class="sec-head reveal">
-          <p class="eyebrow">أين نحفر</p>
-          <h2>من مكاتبنا… <em>إلى أبعد قرية</em></h2>
-          <p class="sec-lede">مكاتبنا في الأردن والإمارات وسلطنة عُمان، وفرقنا الميدانية في الهند والنيبال وباكستان.</p>
-        </header>
-
-        <!-- خريطة الطرق: الخطوط بترتسم مع السكرول، والقطرات بتمشي عليها -->
-        <div class="routes reveal" id="routes">
-          <svg viewBox="0 0 800 300" role="img" aria-label="خريطة: من مكاتبنا في الأردن والإمارات وعُمان إلى مواقع الحفر في الهند والنيبال وباكستان">
-            <defs>
-              <pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="rgba(255,255,255,.14)"/></pattern>
-              <linearGradient id="routeGrad" x1="0" x2="1"><stop offset="0" stop-color="#86C241"/><stop offset="1" stop-color="#9CCDD5"/></linearGradient>
-              <radialGradient id="nodeGlow"><stop offset="0" stop-color="#9CCDD5" stop-opacity=".55"/><stop offset="1" stop-color="#9CCDD5" stop-opacity="0"/></radialGradient>
-            </defs>
-            <rect width="800" height="300" fill="url(#dots)"/>
-
-            <path class="route" pathLength="1" id="r1" d="M88 102 Q 372 -6 656 169"/>
-            <path class="route" pathLength="1" id="r2" d="M311 209 Q 482 92 654 202"/>
-            <path class="route" pathLength="1" id="r3" d="M347 234 Q 520 150 692 250"/>
-            <path class="route" pathLength="1" id="r4" d="M311 209 Q 400 120 500 140"/>
-            <path class="route route-soft" d="M88 102 Q 190 190 311 209"/>
-            <path class="route route-soft" d="M311 209 Q 330 226 347 234"/>
-
-            <g class="travelers">
-              <circle r="4"><animateMotion dur="5s" repeatCount="indefinite"><mpath href="#r1"/></animateMotion></circle>
-              <circle r="4"><animateMotion dur="4.2s" begin="-1.4s" repeatCount="indefinite"><mpath href="#r2"/></animateMotion></circle>
-              <circle r="4"><animateMotion dur="4.6s" begin="-2.6s" repeatCount="indefinite"><mpath href="#r3"/></animateMotion></circle>
-              <circle r="4"><animateMotion dur="3.8s" begin="-0.8s" repeatCount="indefinite"><mpath href="#r4"/></animateMotion></circle>
-            </g>
-
-            <g class="node office"><circle class="halo" cx="88" cy="102" r="22"/><circle cx="88" cy="102" r="6"/><text x="88" y="78">الأردن</text></g>
-            <g class="node office"><circle class="halo" cx="311" cy="209" r="22"/><circle cx="311" cy="209" r="6"/><text x="300" y="186">الإمارات</text></g>
-            <g class="node office"><circle class="halo" cx="347" cy="234" r="22"/><circle cx="347" cy="234" r="6"/><text x="347" y="268">سلطنة عُمان</text></g>
-            <g class="node site"><circle class="halo" cx="500" cy="140" r="22"/><circle cx="500" cy="140" r="6"/><text x="500" y="117">باكستان</text></g>
-            <g class="node site"><circle class="halo" cx="656" cy="169" r="22"/><circle cx="656" cy="169" r="6"/><text x="656" y="146">النيبال</text></g>
-            <g class="node site"><circle class="halo" cx="654" cy="202" r="22"/><circle cx="654" cy="202" r="6"/><text x="606" y="207" text-anchor="end">بيهار، الهند</text></g>
-            <g class="node site"><circle class="halo" cx="692" cy="250" r="22"/><circle cx="692" cy="250" r="6"/><text x="650" y="286">البنغال الغربية، الهند</text></g>
-          </svg>
-          <div class="routes-key">
-            <span><i class="k-office"></i>مكاتبنا</span>
-            <span><i class="k-site"></i>مواقع الحفر</span>
-          </div>
-        </div>
       </div>
     </section>
 
@@ -780,6 +762,7 @@
   <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
   <script src="assets/js/countries.js"></script>
   <script src="assets/js/booking.js"></script>
+  <script src="assets/js/globe.js"></script>
   <script src="assets/js/turn.js"></script>
   <script src="assets/js/hero.js"></script>
   <script src="assets/js/main.js"></script>

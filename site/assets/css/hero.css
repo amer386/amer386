@@ -1,5 +1,5 @@
 /* الافتتاحية: بئر ثلاثي الأبعاد بيلف مع النزول، وبعدها بيكبر على اللوحة */
-.hero { position: relative; height: 520vh; background: #06282A; color: #fff; }
+.hero { position: relative; height: 570vh; background: #06282A; color: #fff; }
 .hero.is-calm { height: auto; }
 .t-stage { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden; background: radial-gradient(46% 58% at 30% 52%, #1D6F60 0, rgba(18, 82, 74, .55) 45%, transparent 100%), linear-gradient(#052224, #07302F); }
 .t-art { --s: min(104svh, 60vw); position: absolute; width: var(--s); height: var(--s); left: calc(30% - var(--s) / 2); top: calc(52% - var(--s) / 2); left: max(-40px, calc(31vw - var(--s) / 2)); }
@@ -81,7 +81,7 @@ body.hero-dark .nav:not(.is-solid) .nav-links a { color: #fff; }
   body.hero-dark .nav:not(.is-solid) .nav-links a { color: var(--ink-2); }
   body.hero-dark .nav:not(.is-solid) .nav-toggle[aria-expanded="true"] span { background: var(--ink); }
   .nav-links .m-cta, body.hero-dark .nav:not(.is-solid) .nav-links .m-cta { background: var(--lime); color: var(--deep); box-shadow: none; }
-  .hero { height: 440vh; }
+  .hero { height: 490vh; }
   .t-step h1, .t-step h2 { font-size: clamp(1.8rem, 8.6vw, 2.8rem); } .t-step b { display: inline; }
   .t-step p { margin: 6px 0 14px; font-size: 1.04rem; line-height: 1.75; }
   .d-act > * { min-height: 54px; padding-inline: 10px; font-size: 1.05rem; } .d-form { gap: 10px; } .d-form input { min-height: 58px; font-size: 1.15rem; }

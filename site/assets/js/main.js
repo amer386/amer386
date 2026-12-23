@@ -54,7 +54,7 @@
   measure();
   if (window.ResizeObserver) new ResizeObserver(() => measure()).observe(document.body);
   // الشريط اللي فوق شفاف فوق الافتتاحية، وبياخد خلفيته بعد ما تخلص
-  const navState = () => nav.classList.toggle('is-solid', scrollY > story.offsetHeight - 90);
+  const navState = () => nav.classList.toggle('is-solid', scrollY > story.offsetTop + story.offsetHeight - 90);
   addEventListener('scroll', navState, { passive: true });
   addEventListener('resize', () => { measure(); navState(); });
   navState();
@@ -81,7 +81,7 @@
     });
   }, { threshold: .18, rootMargin: '0px 0px -8% 0px' });
   $$('.reveal').forEach(el => io.observe(el));
-  $$('.h-nums .count').forEach(countUp);   // أرقام الافتتاحية: ظاهرة من أول لحظة
+  $$('.h-nums .count, .g-nums .count').forEach(countUp);   // أرقام الافتتاحية: ظاهرة من أول لحظة
 
   // ===== خط الخطوات يرسم نفسه =====
   const steps = $('#steps');
@@ -95,9 +95,10 @@
 
   // ===== الخريطة: الطرق بترتسم مع السكرول =====
   const routes = $('#routes');
-  const routePaths = $$('.route:not(.route-soft)', routes);
+  const routePaths = routes ? $$('.route:not(.route-soft)', routes) : [];
   let lastRoutes = -1;
   const drawRoutes = () => {
+    if (!routes) return;
     const t = range(innerHeight * .9 - (L.routesTop - scrollY), 0, L.routesH * .9);
     if (t === lastRoutes) return;   // الخريطة مش بالشاشة أو ما تحرّكت: ولا كتابة
     lastRoutes = t;
