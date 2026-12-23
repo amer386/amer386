@@ -7,7 +7,7 @@ export const screen = { gap: 1 / 60, full: /[?&]hq\b/.test(location.search) };
   requestAnimationFrame(function tick(t) {
     if (last) d.push(t - last); last = t;
     if (++n < 30) requestAnimationFrame(tick);
-    else { d.sort((a, b) => a - b); screen.gap = Math.min(17, Math.max(5.5, d[7])) / 1000; }
+    else { d.sort((a, b) => a - b); screen.gap = Math.min(17, Math.max(5.5, d[2])) / 1000; } /* أسرع الإطارات، لأنه أول الصفحة بيكون مشغول */
   });
 })();
 
@@ -30,9 +30,10 @@ export function cost(gl, draw, tries) {
 
 /* بيراقب الحركة وهي شغّالة: إذا نص الإطارات تأخرت عن الشاشة بينادي slow */
 export function watch(slow) {
-  let d = [], calls = 0;
+  let d = [], calls = 0, fast = 0;
   return {
     add(dt) {
+      if (dt > .0055 && dt < screen.gap * .75 && ++fast > 8) { fast = 0; screen.gap = dt; } /* الشاشة طلعت أسرع من اللي حسبناه */
       if (calls > 6 || document.hidden || screen.full) return;
       d.push(dt); if (d.length < 40) return;
       const mid = d.sort((a, b) => a - b)[20]; d = [];

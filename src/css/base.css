@@ -528,7 +528,7 @@ body.hero-dark .nav:not(.is-solid) { background: transparent; box-shadow: none; 
 }
 
 /* آيباد بالطول: روابط الشريط بسطر واحد */
-@media (min-width: 761px) and (max-width: 900px) {
+@media (min-width: 761px) and (max-width: 819px) {
   .nav, .nav-links { gap: 14px; }
   .nav-links a, .nav-cta { white-space: nowrap; font-size: .92rem; }
   .nav-cta { padding-inline: 16px; }
