@@ -1,0 +1,84 @@
+/* الافتتاحية: الكرة الأرضية */
+.globe { position: relative; z-index: 2; height: 340vh; color: #fff; pointer-events: none; }
+.globe.is-calm, .globe.no-gl { height: auto; background: #041516; }
+.g-mark { position: absolute; top: 117vh; } .is-calm .g-mark, .no-gl .g-mark { top: 0; }
+.g-stage { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden; overflow: clip; background: radial-gradient(90vh 90vh at 18% 100%, #0B4A4C 0, #062B2D 62%, transparent 86%), #041516; touch-action: pan-y; pointer-events: auto; }
+.g-cv { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .5s; }
+.g-cv.is-on { opacity: 1; }
+/* الدائرة اللي بتنفتح على البئر */
+.globe.is-open .g-stage { background: none; }
+.no-gl .g-stage { background: #041516 url(img/globe-d.webp) 0 50% / cover; }
+.no-gl .g-who, .no-gl .g-fall, .no-gl .g-hint, .no-gl .g-drop { display: none; }
+.g-shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to left, rgba(3, 20, 22, .80), rgba(3, 20, 22, .58) 32%, transparent 56%); }
+
+.g-text { position: absolute; z-index: 2; inset-block: 76px 0; inset-inline-start: max(24px, (100% - 1240px) / 2); width: min(37%, 500px); display: grid; align-items: center; pointer-events: none; }
+.g-step { grid-area: 1 / 1; opacity: 0; visibility: hidden; transform: translateY(34px); transition: opacity .4s, transform .4s ease-in, visibility 0s .4s; }
+.g-step.is-on { opacity: 1; visibility: visible; transform: none; transition: opacity .8s .1s, transform 1s .1s cubic-bezier(.16, 1, .3, 1), visibility 0s; }
+.g-step.is-on > * { pointer-events: auto; }
+.g-step h1, .g-step h2 { margin: 0; font: 700 clamp(2.9rem, 4.7vw, 4.6rem)/1.24 var(--f-display); letter-spacing: -.02em; color: #fff; }
+.g-step h2 { font-size: clamp(2.5rem, 4vw, 3.9rem); }
+.g-step h1 span, .g-step h1 b { display: block; font-weight: 700; }
+.g-step .g-from { font-weight: 300; color: #B9EE92; }
+.g-from.is-new { animation: g-new .9s cubic-bezier(.16, 1, .3, 1) both; }
+@keyframes g-new { 0% { opacity: 0; transform: translateY(18px); } }
+.g-step p { margin: 20px 0 30px; max-width: 27em; font-size: clamp(1.08rem, 1.32vw, 1.2rem); line-height: 1.85; color: #E3EFEA; text-shadow: 0 0 14px rgba(3, 20, 22, .95), 0 0 5px rgba(3, 20, 22, .8); }
+.g-act { display: flex; gap: 14px; }
+.g-act > * { min-height: 60px; padding-inline: 34px; font-size: 1.12rem; white-space: nowrap; }
+.g-nums { display: flex; gap: clamp(18px, 2.5vw, 36px); margin: 46px 0 0; }
+.g-nums div { display: flex; flex-direction: column-reverse; }
+.g-nums dd { margin: 0; font: 300 clamp(1.9rem, 2.65vw, 2.4rem)/1.15 var(--f-display); letter-spacing: -.02em; direction: ltr; text-align: right; font-variant-numeric: tabular-nums; }
+.g-nums dt { font-size: .97rem; font-weight: 600; color: #C4D8D2; white-space: nowrap; }
+
+.g-who, .g-tag, .g-hint, .g-fall, .g-drop { position: absolute; left: 0; top: 0; z-index: 2; opacity: 0; visibility: hidden; will-change: transform; }
+.g-who { border: 0; background: none; color: #fff; cursor: pointer; padding: 0; font: 600 1.2rem/1.3 var(--f-display); white-space: nowrap; text-shadow: 0 0 14px #03191b, 0 0 6px #03191b, 0 0 3px #03191b; }
+.g-who > span { display: block; transform: translate(-50%, -100%); padding: 8px 14px; text-align: center; }
+.g-who b { display: block; font-weight: 600; color: #C9F7A6; }
+.g-who small { display: inline-block; padding-bottom: 1px; border-bottom: 1px solid rgba(220, 240, 232, .65); font: 600 .95rem/1.4 Cairo, sans-serif; color: #E4F2EC; }
+.g-who:hover small { color: #fff; border-color: #fff; }
+.g-who:focus-visible { outline: none; } .g-who:focus-visible > span { outline: 3px solid var(--lime); border-radius: 12px; }
+.g-tag { pointer-events: none; white-space: nowrap; font: 600 1.15rem/1.3 var(--f-display); color: #FFD793; text-shadow: 0 0 14px #03191b, 0 0 6px #03191b, 0 0 3px #03191b; }
+.g-tag span { display: block; transform: translate(20px, 12px); }
+.g-tag i { font-style: normal; } .g-tag.is-flip span { transform: translate(calc(-100% - 14px), 10px); }
+.g-tag.is-up span { transform: translate(calc(-100% - 12px), calc(-100% - 6px)); }
+.g-tag.is-down span { transform: translate(14px, 8px); }
+.g-fall { width: 2px; height: 1px; margin-left: -1px; visibility: visible; transform-origin: 0 0; background: linear-gradient(rgba(255, 205, 120, .95), rgba(200, 235, 130, .6) 55%, rgba(176, 240, 130, .15)); pointer-events: none; }
+.g-drop { width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; background: #FFF6DC; box-shadow: 0 0 6px 2px rgba(255, 214, 140, .9), 0 0 20px 7px rgba(190, 240, 140, .45); pointer-events: none; }
+.g-hint { font-size: 1rem; font-weight: 600; color: #E7F1ED; white-space: nowrap; pointer-events: none; } .g-hint span { display: block; transform: translateX(-50%); }
+.g-menu { position: absolute; z-index: 4; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 264px; padding: 12px; border-radius: 22px; background: rgba(4, 30, 32, .94); border: 1px solid rgba(190, 230, 215, .28); box-shadow: 0 24px 50px -12px rgba(0, 0, 0, .7); }
+.g-menu[hidden] { display: none; }
+.g-menu button { min-height: 48px; border: 1.5px solid rgba(255, 255, 255, .22); border-radius: 14px; background: none; color: #fff; font: 600 1.05rem var(--f-display); cursor: pointer; }
+.g-menu button:hover { background: rgba(255, 255, 255, .1); }
+.g-menu button:focus-visible { outline: 3px solid var(--lime); outline-offset: 1px; }
+.g-menu button[aria-pressed="true"] { background: var(--lime); border-color: var(--lime); color: #06282A; }
+
+/* مشهد البئر بيستنى تحت الكرة، وبيبين لما تختفي */
+.globe:not(.is-calm):not(.no-gl) + .vil { margin-top: -166vh; z-index: 1; }
+
+body.hero-dark .nav:not(.is-solid) .nav-cta { background: rgba(3, 24, 26, .35); border: 1.5px solid rgba(255, 255, 255, .6); box-shadow: none; }
+body.hero-dark .nav:not(.is-solid) .nav-cta:hover { background: var(--lime); border-color: var(--lime); color: #06282A; }
+
+@media (max-width: 960px) and (max-aspect-ratio: 5/4) {
+  .g-shade { background: linear-gradient(to top, #041A1B 24%, rgba(4, 26, 27, .88) 41%, transparent 57%); }
+  .g-text { inset: auto 20px 0; width: auto; max-width: 600px; margin-inline: auto; padding-bottom: 22px; align-items: end; }
+  .g-step h1 { font-size: clamp(2.1rem, 10vw, 3.4rem); line-height: 1.26; } .g-step h2 { font-size: clamp(1.9rem, 8.6vw, 3rem); }
+  .g-step p { margin: 10px 0 18px; font-size: 1.03rem; line-height: 1.75; }
+  .g-act { gap: 10px; } .g-act > * { flex: 1; justify-content: center; min-height: 56px; padding-inline: 10px; font-size: 1.06rem; }
+  .g-nums { margin-top: 20px; gap: 12px; justify-content: space-between; } .g-nums dd { font-size: 1.8rem; } .g-nums dt { font-size: .88rem; }
+  .g-who { font-size: 1.05rem; } .g-who small { font-size: .9rem; } .g-tag { font-size: 1rem; } .g-tag span { transform: translate(-50%, 14px); } .g-tag.is-main span { transform: translate(calc(-100% - 9px), 7px); } .g-tag.is-up span { transform: translate(-78%, calc(-100% - 9px)); } .g-tag.is-down span { transform: translate(-24%, 13px); } .g-tag i { display: none; }
+  .g-hint { font-size: .86rem; color: #D5E6DF; }
+}
+@media (max-width: 960px) and (max-aspect-ratio: 5/4) and (max-height: 700px) { .g-step:first-child p { display: none; } .g-act { margin-top: 14px; } .g-step h1 { font-size: 2rem; } .g-nums { margin-top: 14px; } .g-nums dd { font-size: 1.5rem; }
+}
+@media (prefers-reduced-motion: reduce) { .g-step, .g-step.is-on { transition: none; }
+}
+
+/* التلفون بالعرض: الصورة جنب الكلام */
+@media (min-aspect-ratio: 5/4) and (max-height: 560px) {
+  .g-stage { min-height: 300px; }
+  .g-text { inset-block: 56px 0; width: 42%; }
+  .g-step h1, .g-step h2 { font-size: clamp(1.5rem, 9svh, 2.4rem); line-height: 1.3; }
+  .g-step p { margin: 8px 0 14px; font-size: .95rem; line-height: 1.6; } .g-nums { display: none; }
+  .g-act { gap: 8px; } .g-act > * { flex: 1; min-height: 46px; padding-inline: 8px; font-size: .95rem; justify-content: center; }
+  .g-who { font-size: .95rem; } .g-who small { font-size: .82rem; } .g-tag { font-size: .9rem; } .g-hint { font-size: .82rem; }
+  .g-menu { grid-template-columns: repeat(3, 1fr); width: 330px; } .g-menu button { min-height: 44px; font-size: .95rem; }
+}

@@ -1,0 +1,156 @@
+/* صفحة /book/ */
+@import "./fonts-book.css";
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff}
+main{display:block}
+img{max-width:100%}
+[hidden]{display:none!important}
+a{color:#017185}
+button{font-family:inherit;cursor:pointer}
+input:focus,button:focus-visible,a:focus-visible{outline:3px solid #2F8A4A;outline-offset:2px}
+.phonebar{display:none}
+.pill{min-height:46px;padding:8px 20px;border-radius:24px;font-weight:700;font-size:16px;border:2px solid #B5D0B4;background:#fff;color:#1F3A40}
+.pill[aria-pressed=true]{background:#017185;border-color:#017185;color:#fff}
+.well{position:relative;flex:1 1 205px;min-width:0;text-align:right;padding:14px;border-radius:24px;border:2px solid #DCE8D8;background:#fff;color:#1F3A40;font-size:16px;line-height:1.7;display:flex;flex-wrap:wrap;align-content:flex-start;gap:12px}
+.well[aria-pressed=true]{border-color:#2F8A4A;background:#EAF5E4}
+.pic{flex:1 1 104px;box-sizing:border-box;background:#EFF6EB;border-radius:16px;height:154px;padding:8px;display:flex;align-items:center;justify-content:center}
+.well[aria-pressed=true] .pic{background:#D6ECCB}
+.pic img{max-height:122px}
+.info{flex:3 1 170px;min-width:0;display:flex;flex-direction:column;gap:5px}
+.wn{font:800 19px/1.5 Alexandria,sans-serif;color:#06343C}
+.wt{font-size:14px;font-weight:700;color:#26753E;line-height:1.5}
+.ws{font-size:14.5px;color:#47626A;line-height:1.8}
+.ws b{color:#1F3A40}
+.num{font:800 28px/1.4 Alexandria,sans-serif;color:#017185}
+.cur{font-weight:700;font-size:15px}
+.tick{display:none;position:absolute;top:10px;left:10px;width:30px;height:30px;border-radius:50%;background:#2F8A4A;align-items:center;justify-content:center}
+.well[aria-pressed=true] .tick{display:flex}
+@media (max-width:700px){.phonebar{display:flex}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* تنسيق عناصر الصفحة بالترتيب */
+.b1.b1{container-type: inline-size; font-family: Cairo, sans-serif; color: #1F3A40; background: #ffffff; font-size: 17px; line-height: 1.7}
+.b2.b2{background: #EAF5E4}
+.b3.b3{max-width: 1160px; margin: 0 auto; padding: 18px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px}
+.b4.b4{height: 62px; width: auto}
+.b5.b5{background: #06343C; color: #ffffff; text-decoration: none; font-weight: 800; font-size: 16px; padding: 8px 26px; border-radius: 24px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center}
+.b6.b6{max-width: 1160px; margin: 0 auto; padding: 28px 24px 56px; display: flex; flex-wrap: wrap; align-items: center; gap: 40px}
+.b7.b7{flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 18px}
+.b8.b8{margin: 0; font-family: Alexandria, sans-serif; font-weight: 800; font-size: clamp(44px, 6.6cqi, 80px); line-height: 1.22; color: #06343C}
+.b9.b9{color: #017185}
+.b10.b10{margin: 0; font-size: 22px; line-height: 1.65; font-weight: 700; color: #06343C; max-width: 500px}
+.b11.b11{margin: 0; font-size: 17.5px; color: #3C5860; max-width: 500px}
+.b12.b12{display: flex; flex-wrap: wrap; gap: 20px; align-items: center; margin-top: 6px}
+.b13.b13{background: #8FD468; color: #06343C; text-decoration: none; font-weight: 800; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; font-size: 20px; padding: 14px 42px; border-radius: 32px}
+.b14.b14{line-height: 1.3}
+.b15.b15{font-size: 15px; font-weight: 600; color: #3C5860}
+.b16.b16{font-family: Alexandria, sans-serif; font-weight: 800; font-size: 28px; color: #06343C}
+.b17.b17{font-size: 17px; font-weight: 700}
+.b18.b18{flex: 1.15 1 380px; min-width: 0; position: relative}
+.b19.b19{position: absolute; left: -4%; bottom: 6%; width: 108%; height: auto}
+.b20.b20{position: relative; width: 100%; height: auto; display: block; -webkit-mask-image: linear-gradient(to left, transparent 0, #000 7%); mask-image: linear-gradient(to left, transparent 0, #000 7%)}
+.b21.b21{max-width: 1160px; margin: 0 auto; padding: 32px 24px; display: flex; flex-wrap: wrap; gap: 24px 20px}
+.b22.b22{flex: 1 1 150px; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px}
+.b23.b23{flex: none}
+.b24.b24{flex: 1 1 120px; line-height: 1.45}
+.b25.b25{font-weight: 800; font-size: 18px; color: #06343C}
+.b26.b26{font-size: 15px; color: #47626A}
+.b27.b27{max-width: 1160px; margin: 0 auto; padding: 0 24px 64px}
+.b28.b28{background: #06343C; color: #ffffff; border-radius: 32px; padding: clamp(26px, 4cqi, 48px); display: flex; flex-wrap: wrap; gap: 28px 48px; align-items: center}
+.b29.b29{flex: 1 1 260px; min-width: 0}
+.b30.b30{font-weight: 700; color: #B9E5A5; font-size: 18px}
+.b31.b31{font-family: Alexandria, sans-serif; font-weight: 800; font-size: clamp(54px, 7cqi, 88px); line-height: 1.15}
+.b32.b32{font-size: 0.42em}
+.b33.b33{font-size: 16px; color: #CFE4E6}
+.b34.b34{flex: 2 1 340px; min-width: 0}
+.b35.b35{display: flex; justify-content: space-between; gap: 12px; font-weight: 700; font-size: 18px; margin-bottom: 10px}
+.b36.b36{color: #B9E5A5}
+.b37.b37{height: 14px; border-radius: 7px; background: #1D505A; overflow: hidden}
+.b38.b38{height: 100%; width: 61%; background: #8FD468; border-radius: 7px}
+.b39.b39{margin-top: 20px; display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between}
+.b40.b40{color: #CFE4E6}
+.b41.b41{color: #ffffff}
+.b42.b42{background: #8FD468; color: #06343C; text-decoration: none; font-weight: 800; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; font-size: 17px; padding: 8px 28px; border-radius: 24px}
+.b43.b43{background: #F6FAF4; padding: 64px 0}
+.b44.b44{max-width: 1160px; margin: 0 auto; padding: 0 24px}
+.b45.b45{margin: 0; font-family: Alexandria, sans-serif; font-weight: 800; font-size: clamp(28px, 3.8cqi, 44px); line-height: 1.35; color: #06343C}
+.b46.b46{margin: 6px 0 36px; font-size: 18px; color: #47626A}
+.b47.b47{display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start}
+.b48.b48{flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 44px}
+.b49.b49{margin: 0 0 16px; font-family: Alexandria, sans-serif; font-weight: 700; font-size: 22px; color: #06343C; display: flex; align-items: center; gap: 12px}
+.b50.b50{flex: none; width: 38px; height: 38px; border-radius: 50%; background: #D6ECCB; color: #06343C; font-size: 18px; display: flex; align-items: center; justify-content: center}
+.b51.b51{display: flex; flex-wrap: wrap; gap: 10px}
+.b52.b52{display: flex; flex-wrap: wrap; gap: 14px}
+.b53.b53{margin: 14px 0 0; background: #E3F2DB; border-radius: 16px; padding: 12px 18px; font-weight: 600; color: #06343C}
+.b54.b54{display: flex; flex-wrap: wrap; gap: 22px; align-items: stretch}
+.b55.b55{flex: 1 1 250px; min-width: 0}
+.b56.b56{margin: 0 0 14px; font-size: 18px; font-weight: 600; color: #06343C}
+.b57.b57{display: block; font-weight: 700; margin-bottom: 6px}
+.b58.b58{width: 100%; box-sizing: border-box; min-height: 52px; padding: 10px 18px; font-family: inherit; font-size: 17px; color: #1F3A40; background: #ffffff; border: 2px solid #9DBFA0; border-radius: 16px}
+.b59.b59{font-weight: 700; margin: 20px 0 8px}
+.b60.b60{flex: 1.9 1 330px; min-width: 0}
+.b61.b61{font-weight: 700; margin-bottom: 6px}
+.b62.b62{position: relative; container-type: inline-size; border-radius: 8px; overflow: hidden; box-shadow: 0 6px 20px rgba(6,52,60,.16); font-family: Alexandria, Cairo, sans-serif; line-height: 1.3}
+.b63.b63{display: block; width: 100%; height: auto}
+.b64.b64{position: absolute; top: 12.500%; right: 4%; width: 28%; text-align: center; white-space: nowrap; font-size: 5cqi; color: #B70505}
+.b65.b65{position: absolute; top: 39%; left: 7%; right: 7%; height: 24%; display: flex; align-items: center; justify-content: center; text-align: center}
+.b66.b66{font-size: 8cqi; line-height: 1.25; overflow-wrap: anywhere; color: #5F706E}
+.b67.b67{position: absolute; top: 64.500%; left: 5%; right: 5%; text-align: center; font-size: 2.7cqi; color: #1F3A40}
+.b68.b68{position: absolute; top: 72.700%; right: 14%; font-size: 3.2cqi; color: #B70505}
+.b69.b69{position: absolute; top: 89.900%; right: 23.500%; font-size: 2.6cqi; color: #0B7286}
+.b70.b70{font-size: 13.5px; color: #47626A; margin-top: 8px}
+.b71.b71{flex: 1 1 320px; min-width: 0; background: #06343C; color: #ffffff; border-radius: 28px; padding: 30px; box-sizing: border-box; position: sticky; top: 20px}
+.b72.b72{margin: 0 0 16px; font-family: Alexandria, sans-serif; font-weight: 700; font-size: 22px}
+.b73.b73{display: flex; flex-direction: column; gap: 10px; font-size: 16px}
+.b74.b74{display: flex; justify-content: space-between; gap: 12px}
+.b75.b75{text-align: left; overflow-wrap: anywhere}
+.b76.b76{border-top: 1px solid #25565F; margin: 20px 0 16px}
+.b77.b77{display: flex; align-items: baseline; gap: 10px}
+.b78.b78{font-family: Alexandria, sans-serif; font-weight: 800; font-size: 46px; line-height: 1.1}
+.b79.b79{font-weight: 700; font-size: 18px; color: #CFE4E6}
+.b80.b80{font-size: 15px; color: #CFE4E6; margin: 8px 0 20px}
+.b81.b81{background: #12454E; color: #B9E5A5; border-radius: 14px; padding: 8px 14px; font-size: 15px; font-weight: 700; margin-bottom: 14px; text-align: center}
+.b82.b82{display: flex; align-items: center; justify-content: center; gap: 12px; background: #8FD468; color: #06343C; text-decoration: none; font-weight: 800; font-size: 18px; white-space: nowrap; min-height: 60px; padding: 8px 12px; border-radius: 30px}
+.b83.b83{text-align: center; margin-top: 10px; font-size: 15px; color: #CFE4E6}
+.b84.b84{margin: 16px 0 0; font-size: 14.5px; color: #CFE4E6; line-height: 1.8}
+.b85.b85{display: block; text-align: center; margin-top: 8px; padding: 10px; color: #ffffff; font-weight: 700; font-size: 15.5px}
+.b86.b86{max-width: 1160px; margin: 0 auto; padding: 72px 24px 56px}
+.b87.b87{display: flex; flex-wrap: wrap; gap: 26px 20px; margin-top: 32px}
+.b88.b88{flex: 1 1 170px; min-width: 0; display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start; align-content: flex-start}
+.b89.b89{flex: none; width: 60px; height: 60px; border-radius: 50%; background: #E3F2DB; display: flex; align-items: center; justify-content: center}
+.b90.b90{flex: 1 1 165px; min-width: 0}
+.b91.b91{font-weight: 800; font-size: 18.5px; color: #06343C}
+.b92.b92{font-size: 15.5px; color: #47626A; line-height: 1.7}
+.b93.b93{max-width: 1160px; margin: 0 auto; padding: 0 24px 72px}
+.b94.b94{margin: 6px 0 26px; font-size: 18px; color: #47626A; max-width: 720px}
+.b95.b95{border-radius: 24px; object-fit: cover; display: block; width: 100%; height: clamp(230px, 36cqi, 434px)}
+.b96.b96{flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 14px}
+.b97.b97{border-radius: 24px; object-fit: cover; display: block; width: 100%; height: 210px}
+.b98.b98{object-position: 50% 88%; border-radius: 24px; object-fit: cover; display: block; width: 100%; height: 210px}
+.b99.b99{background: #DDF0D2; padding: clamp(56px, 8cqi, 100px) 24px; text-align: center}
+.b100.b100{font-family: Alexandria, sans-serif; font-weight: 800; font-size: clamp(34px, 6cqi, 72px); line-height: 1.35; color: #06343C}
+.b101.b101{color: #017185; white-space: nowrap}
+.b102.b102{margin: 16px auto 0; max-width: 620px; font-size: 20px; color: #2B474E}
+.b103.b103{margin-top: 26px; background: #06343C; color: #ffffff; text-decoration: none; font-weight: 800; font-size: 19px; padding: 13px 40px; border-radius: 30px; min-height: 44px; display: inline-flex; align-items: center}
+.b104.b104{max-width: 1160px; margin: 0 auto; padding: 72px 24px 80px; display: flex; flex-wrap: wrap; gap: 56px}
+.b105.b105{flex: 1 1 340px; min-width: 0}
+.b106.b106{margin: 6px 0 26px; font-size: 18px; color: #47626A}
+.b107.b107{display: flex; flex-wrap: wrap; gap: 22px 20px}
+.b108.b108{flex: 1 1 170px; min-width: 0; border-top: 3px solid #8FD468; padding-top: 12px; line-height: 1.55}
+.b109.b109{font-size: 15.5px; color: #47626A}
+.b110.b110{flex: 1.3 1 380px; min-width: 0}
+.b111.b111{margin-top: 20px}
+.b112.b112{border-top: 1px solid #CFE0CB; padding: 20px 0}
+.b113.b113{font-weight: 800; font-size: 19px; color: #06343C}
+.b114.b114{color: #47626A; margin-top: 4px}
+.b115.b115{background: #06343C; color: #CFE4E6; padding: 40px 0}
+.b116.b116{max-width: 1160px; margin: 0 auto; padding: 0 24px; display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; align-items: center}
+.b117.b117{font-family: Alexandria, sans-serif; font-weight: 800; font-size: 26px; color: #ffffff}
+.b118.b118{font-size: 16px}
+.b119.b119{background: #8FD468; color: #06343C; text-decoration: none; font-weight: 800; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; font-size: 17px; padding: 10px 32px; border-radius: 26px}
+.b120.b120{position: sticky; bottom: 0; background: #ffffff; border-top: 1px solid #CFE0CB; padding: 10px 20px 14px; align-items: center; justify-content: space-between; gap: 14px}
+.b121.b121{line-height: 1.35; min-width: 0}
+.b122.b122{font-size: 14px; font-weight: 600; color: #47626A}
+.b123.b123{font-family: Alexandria, sans-serif; font-weight: 800; font-size: 21px; color: #06343C}
+.b124.b124{font-size: 14px; font-weight: 700}
+.b125.b125{background: #8FD468; color: #06343C; text-decoration: none; font-weight: 800; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; font-size: 17px; padding: 10px 34px; border-radius: 26px}

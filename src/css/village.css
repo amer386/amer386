@@ -1,0 +1,41 @@
+/* مشهد القرية */
+.vil { position: relative; height: 360vh; background: #06282A; color: #fff; }
+.vil.is-calm { height: auto; }
+.v-stage { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden; overflow: clip; background: #0A2A2A; }
+.v-cam { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; }
+.v-cam img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.v-shade { position: absolute; inset: 0; background: linear-gradient(rgba(4, 26, 27, .66), transparent 130px), linear-gradient(to left, #041B1C 0, rgba(4, 27, 28, .96) 24%, rgba(4, 27, 28, .74) 36%, rgba(4, 27, 28, .30) 45%, transparent 54%); }
+.v-gl { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; } .v-gl.is-on { opacity: 1; }
+.v-go { display: inline-flex; min-height: 60px; margin-top: 26px; padding-inline: 44px; font-size: 1.12rem; }
+
+.v-text { position: absolute; inset-block: 76px 0; inset-inline-start: max(24px, (100% - 1240px) / 2); width: min(37%, 500px); display: grid; align-items: center; pointer-events: none; }
+.v-step { grid-area: 1 / 1; opacity: 0; visibility: hidden; transform: translateY(34px); transition: opacity .4s, transform .4s ease-in, visibility 0s .4s; }
+.v-step.is-on { opacity: 1; visibility: visible; transform: none; transition: opacity .8s .1s, transform 1s .1s cubic-bezier(.16, 1, .3, 1), visibility 0s; }
+.v-step.is-on > * { pointer-events: auto; }
+.v-step h2 { margin: 0; font: 700 clamp(2.5rem, 4.1vw, 4rem)/1.26 var(--f-display); letter-spacing: -.02em; color: #fff; }
+.v-step h2 b { display: block; font-weight: 300; color: #B9EE92; }
+.v-step p { margin: 18px 0 28px; max-width: 27em; font-size: clamp(1.08rem, 1.32vw, 1.2rem); line-height: 1.85; color: #E3EFEA; }
+.v-list { margin: 26px 0 0; } .v-list div { display: flex; justify-content: space-between; gap: 20px; padding: 15px 0; border-top: 1px solid rgba(255, 255, 255, .24); }
+.v-list dt { font: 600 1.15rem var(--f-display); } .v-list dd { margin: 0; font: 600 1.15rem var(--f-display); color: #B9EE92; }
+.v-hint { position: absolute; bottom: 22px; left: 31vw; transform: translateX(-50%); padding: 9px 20px; border-radius: 99px; background: rgba(4, 26, 27, .74); font-size: 1rem; font-weight: 600; white-space: nowrap; transition: opacity .4s; } .v-hint.is-off { opacity: 0; }
+
+@media (max-width: 960px) and (max-aspect-ratio: 5/4) {
+  .vil { height: 340vh; }
+  .v-go { display: flex; justify-content: center; margin-top: 16px; min-height: 56px; }
+  .v-shade { background: linear-gradient(rgba(4, 26, 27, .70), transparent 100px), linear-gradient(to top, #06282A 40.5%, rgba(6, 40, 42, .80) 46%, transparent 57%); }
+  .v-text { inset: calc(31% + max(28svh, min(59vw, 38svh)) + 4px) 20px 0; width: auto; max-width: 600px; margin-inline: auto; align-items: start; }
+  .v-step h2 { font-size: clamp(1.8rem, 8.4vw, 2.9rem); }
+  .v-step p { margin: 8px 0 14px; font-size: 1.04rem; line-height: 1.75; }
+  .v-list { margin-top: 12px; } .v-list div { padding: 11px 0; } .v-list dt, .v-list dd { font-size: 1.05rem; }
+  .v-hint { left: 50%; bottom: 14px; padding: 7px 16px; font-size: .9rem; }
+}
+@media (max-width: 960px) and (max-aspect-ratio: 5/4) and (max-height: 700px) { .v-step p { display: none; } .v-step h2 { font-size: 1.6rem; } .v-step h2 b { display: inline; } .v-list { margin-top: 6px; } .v-list div { padding: 6px 0; } .v-list dt, .v-list dd { font-size: 1rem; } .v-go { min-height: 48px; margin-top: 8px; }
+}
+@media (min-width: 600px) and (max-width: 960px) and (max-aspect-ratio: 5/4) { .v-step h2 b { display: inline; }
+}
+@media (min-aspect-ratio: 5/4) and (max-height: 560px) {
+  .v-stage { min-height: 300px; } .v-text { inset-block: 56px 0; width: 42%; } .v-step h2 { font-size: clamp(1.4rem, 8.6svh, 2.2rem); } .v-step p { display: none; }
+  .v-list { margin-top: 8px; } .v-list div { padding: 7px 0; } .v-list dt, .v-list dd { font-size: .98rem; } .v-go { min-height: 44px; margin-top: 10px; font-size: .98rem; } .v-hint { bottom: 8px; padding: 5px 14px; font-size: .82rem; }
+}
+@media (prefers-reduced-motion: reduce) { .v-step, .v-step.is-on { transition: none; }
+}

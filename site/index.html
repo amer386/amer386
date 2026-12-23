@@ -8,9 +8,9 @@
   <meta name="description" content="ثبات لإدارة المشاريع: ننفّذ مشاريع حفر الآبار (السطحي والعميق والارتوازي) وبناء المساجد في الهند والنيبال وباكستان نيابةً عنك، بإشراف مباشر دون وسطاء وتوثيق كامل بالصور والفيديو وموقع GPS.">
   <link rel="canonical" href="https://thabatwater.com/">
   <meta name="theme-color" content="#017185">
-  <link rel="icon" type="image/png" sizes="48x48" href="/assets/img/favicon-48.png">
-  <link rel="icon" type="image/png" sizes="512x512" href="/assets/img/icon-512.png">
-  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/img/favicon-48.png?v=38630df1">
+  <link rel="icon" type="image/png" sizes="512x512" href="/assets/img/icon-512.png?v=9c29d999">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png?v=1ec0395e">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ar_AR">
   <meta property="og:site_name" content="ثبات الخير">
@@ -185,28 +185,23 @@
  ]
 }
   </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;600;700;800&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="assets/img/earth-s.webp" media="(max-width: 649px)">
-  <link rel="preload" as="image" href="assets/img/earth-l.webp" media="(min-width: 1301px)">
-  <link rel="stylesheet" href="assets/css/style.css">
-  <link rel="stylesheet" href="assets/css/booking.css">
-  <link rel="stylesheet" href="assets/css/hero.css">
-  <link rel="stylesheet" href="assets/css/globe.css">
-  <link rel="stylesheet" href="assets/css/village.css">
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/alexandria-ar.woff2?v=e8d8ca61" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/cairo-ar.woff2?v=748022f5" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/alexandria-basic.woff2?v=c1729c05" crossorigin>
+  <link rel="preload" as="image" href="assets/img/earth-s.webp?v=e45fce08" media="(max-width: 649px)">
+  <link rel="preload" as="image" href="assets/img/earth-l.webp?v=0c21daec" media="(min-width: 1301px)">
+  <link rel="stylesheet" href="assets/app.css?v=520d45e3">
+  <script src="assets/app.js?v=626c660b" defer></script>
 </head>
 <body class="hero-dark">
 
-  <!-- خلفية ثابتة: خامة ماء ناعمة + ورقة باهتة -->
-  <div class="env" aria-hidden="true">
-    <img class="env-leaf" src="assets/img/thabat-leaf.png" alt="" width="360" height="829">
-  </div>
+  <!-- خلفية ثابتة: خامة ماء ناعمة -->
+  <div class="env" aria-hidden="true"></div>
 
   <!-- شريط التنقل -->
   <header class="nav" id="nav">
     <a class="brand" href="#top">
-      <img class="brand-logo" src="assets/img/thabat-logo.png" alt="ثبات لإدارة المشاريع" width="520" height="321">
+      <img class="brand-logo" src="assets/img/thabat-logo.webp?v=6f66f46c" alt="ثبات لإدارة المشاريع" width="520" height="321">
     </a>
     <nav class="nav-links" id="navLinks">
       <a href="#real">مشاريعنا</a>
@@ -231,7 +226,7 @@
     <section class="globe" id="globe" aria-label="من بلدك إلى بئرك">
       <span class="g-mark" id="where"></span>
       <div class="g-stage">
-        <canvas class="g-cv" data-s="assets/img/earth-s.webp" data-l="assets/img/earth-l.webp" role="img" aria-label="كرة أرضية: خط ضوء من بلدك إلى مواقع الحفر في الهند والنيبال وباكستان"></canvas>
+        <canvas class="g-cv" data-s="assets/img/earth-s.webp?v=e45fce08" data-l="assets/img/earth-l.webp?v=0c21daec" role="img" aria-label="كرة أرضية: خط ضوء من بلدك إلى مواقع الحفر في الهند والنيبال وباكستان"></canvas>
         <div class="g-shade"></div>
         <i class="g-fall" aria-hidden="true"></i><i class="g-drop" aria-hidden="true"></i>
         <div class="g-tag is-main"><span>بيهار، الهند</span></div>
@@ -266,9 +261,9 @@
     <section class="vil" id="story" aria-label="البئر في القرية">
       <div class="v-stage">
         <div class="v-cam"><picture>
-          <source media="(max-width: 760px)" type="image/avif" srcset="assets/img/village/scene-m.avif"><source media="(max-width: 760px)" srcset="assets/img/village/scene-m.webp">
-          <source type="image/avif" srcset="assets/img/village/scene.avif"><img src="assets/img/village/scene.webp" alt="بئر سطحي في قرية، وحوله أطفال يشربون ويملؤون الماء" width="2880" height="1620" decoding="async"></picture></div>
-        <canvas class="v-gl" aria-hidden="true"></canvas><div class="v-shade"></div>
+          <source media="(max-width: 760px)" type="image/avif" srcset="assets/img/village/scene-m.avif?v=716599ca"><source media="(max-width: 760px)" srcset="assets/img/village/scene-m.webp?v=10abb679">
+          <source type="image/avif" srcset="assets/img/village/scene.avif?v=8f20990d"><img src="assets/img/village/scene.webp?v=d24fc476" alt="بئر سطحي في قرية، وحوله أطفال يشربون ويملؤون الماء" width="2880" height="1620" decoding="async"></picture></div>
+        <canvas class="v-gl" data-back="assets/img/village/back.webp?v=9e052e8c" data-depth="assets/img/village/depth.webp?v=bc94500d" data-mask="assets/img/village/mask.webp?v=88fe06bf" aria-hidden="true"></canvas><div class="v-shade"></div>
         <div class="v-text">
           <div class="v-step is-on">
             <h2>بئرٌ كامل… <b>باسم من تحب</b></h2>
@@ -300,14 +295,14 @@
             <div><dt>عقد وسند قبض</dt><dd>النوع والمبلغ والمدة مكتوبة قبل أن نبدأ.</dd></div>
           </dl>
         </div>
-        <figure class="reveal"><img src="assets/img/kids-cup.webp" alt="طفلة تبتسم وبيدها كأس ماء" width="900" height="1117" loading="lazy"></figure>
+        <figure class="reveal"><img src="assets/img/kids-cup.webp?v=a5dbcfb4" alt="طفلة تبتسم وبيدها كأس ماء" width="900" height="1117" loading="lazy" decoding="async"></figure>
       </div>
     </section>
 
     <div class="scenes">
-      <figure><img src="assets/img/scenes/s1.webp" alt="أطفال يضحكون حول مضخة ماء عند الغروب" width="1920" height="1080" loading="lazy"><figcaption>من قطرة إلى بئر</figcaption></figure>
-      <figure><img src="assets/img/scenes/s2.webp" alt="طفل يضحك والماء يتدفق على يديه" width="1920" height="1080" loading="lazy" style="object-position: 22% 50%"><figcaption>ماء نقي على بُعد خطوات</figcaption></figure>
-      <figure><img src="assets/img/scenes/s3.webp" alt="مسجد نفّذته ثبات الخير" width="1920" height="1080" loading="lazy"><figcaption>ومسجد يجمع أهل القرية</figcaption></figure>
+      <figure><img src="assets/img/scenes/s1.webp?v=b153fb82" alt="أطفال يضحكون حول مضخة ماء عند الغروب" width="1920" height="1080" loading="lazy" decoding="async"><figcaption>من قطرة إلى بئر</figcaption></figure>
+      <figure><img src="assets/img/scenes/s2.webp?v=a92ecb7b" alt="طفل يضحك والماء يتدفق على يديه" width="1920" height="1080" loading="lazy" decoding="async" class="is-side"><figcaption>ماء نقي على بُعد خطوات</figcaption></figure>
+      <figure><img src="assets/img/scenes/s3.webp?v=188e07c0" alt="مسجد نفّذته ثبات الخير" width="1920" height="1080" loading="lazy" decoding="async"><figcaption>ومسجد يجمع أهل القرية</figcaption></figure>
     </div>
 
     <!-- ===== من أرض الواقع: صور وفيديوهات حقيقية ===== -->
@@ -324,15 +319,15 @@
         </div>
       </div>
       <div class="reel" id="reel" data-lenis-prevent-wheel tabindex="0" aria-label="صور وفيديوهات من مشاريعنا">
-        <figure class="reel-item"><img src="assets/img/real/well-03.webp" alt="عامل يركّب أنبوب البئر" width="900" height="1200" loading="lazy"><figcaption>أثناء الحفر</figcaption></figure>
-        <figure class="reel-item"><img src="assets/img/real/well-05.webp" alt="عامل يبني قاعدة البئر" width="900" height="1200" loading="lazy"><figcaption>بناء القاعدة</figcaption></figure>
-        <figure class="reel-item"><img src="assets/img/real/well-02.webp" alt="أطفال حول بئر سطحي جديد" width="900" height="1200" loading="lazy"><figcaption>اليوم الأول للبئر</figcaption></figure>
-        <figure class="reel-item"><img src="assets/img/real/well-04.webp" alt="أطفال يملؤون الماء من بئر عميق بحنفيتين" width="900" height="1200" loading="lazy"><figcaption>بئر عميق بحنفيتين</figcaption></figure>
-        <figure class="reel-item"><img src="assets/img/real/well-01.webp" alt="أطفال وأهالي القرية عند بئر سطحي" width="900" height="1200" loading="lazy"><figcaption>القرية كلها حضرت</figcaption></figure>
-        <figure class="reel-item"><img src="assets/img/real/well-06.webp" alt="أهالي القرية حول بئر عميق جاهز" width="900" height="1200" loading="lazy"><figcaption>بئر عميق جاهز</figcaption></figure>
-        <figure class="reel-item is-wide"><video src="assets/video/artesian-wall.mp4" poster="assets/video/artesian-wall.webp" muted loop playsinline preload="none"></video><figcaption>بئر ارتوازي، بيهار، الهند</figcaption></figure>
-        <figure class="reel-item is-wide"><video src="assets/video/artesian-people.mp4" poster="assets/video/artesian-people.webp" muted loop playsinline preload="none"></video><figcaption>الأهالي عند البئر الارتوازي</figcaption></figure>
-        <figure class="reel-item is-wide"><video src="assets/video/artesian-done.mp4" poster="assets/video/artesian-done.webp" muted loop playsinline preload="none"></video><figcaption>اللمسات الأخيرة</figcaption></figure>
+        <figure class="reel-item"><img src="assets/img/real/well-03.webp?v=2cf655bc" alt="عامل يركّب أنبوب البئر" width="900" height="1200" loading="lazy" decoding="async"><figcaption>أثناء الحفر</figcaption></figure>
+        <figure class="reel-item"><img src="assets/img/real/well-05.webp?v=2d190baa" alt="عامل يبني قاعدة البئر" width="900" height="1200" loading="lazy" decoding="async"><figcaption>بناء القاعدة</figcaption></figure>
+        <figure class="reel-item"><img src="assets/img/real/well-02.webp?v=5b24a26d" alt="أطفال حول بئر سطحي جديد" width="900" height="1200" loading="lazy" decoding="async"><figcaption>اليوم الأول للبئر</figcaption></figure>
+        <figure class="reel-item"><img src="assets/img/real/well-04.webp?v=49a5e579" alt="أطفال يملؤون الماء من بئر عميق بحنفيتين" width="900" height="1200" loading="lazy" decoding="async"><figcaption>بئر عميق بحنفيتين</figcaption></figure>
+        <figure class="reel-item"><img src="assets/img/real/well-01.webp?v=097e18dd" alt="أطفال وأهالي القرية عند بئر سطحي" width="900" height="1200" loading="lazy" decoding="async"><figcaption>القرية كلها حضرت</figcaption></figure>
+        <figure class="reel-item"><img src="assets/img/real/well-06.webp?v=a24e8b79" alt="أهالي القرية حول بئر عميق جاهز" width="900" height="1200" loading="lazy" decoding="async"><figcaption>بئر عميق جاهز</figcaption></figure>
+        <figure class="reel-item is-wide"><video src="assets/video/artesian-wall.mp4?v=4eebfb23" data-poster="assets/video/artesian-wall.webp?v=762d6c99" muted loop playsinline preload="none"></video><figcaption>بئر ارتوازي، بيهار، الهند</figcaption></figure>
+        <figure class="reel-item is-wide"><video src="assets/video/artesian-people.mp4?v=c0b8a2db" data-poster="assets/video/artesian-people.webp?v=0e93b759" muted loop playsinline preload="none"></video><figcaption>الأهالي عند البئر الارتوازي</figcaption></figure>
+        <figure class="reel-item is-wide"><video src="assets/video/artesian-done.mp4?v=e18f669c" data-poster="assets/video/artesian-done.webp?v=f5ea6c53" muted loop playsinline preload="none"></video><figcaption>اللمسات الأخيرة</figcaption></figure>
       </div>
     </section>
 
@@ -381,10 +376,10 @@
 
         <div class="wells">
           <article class="well-card reveal">
-            <img class="wc-img" src="assets/img/surface-well.webp" alt="مجسّم البئر السطحي: مضخة يدوية على قاعدة إسمنتية ولوحة رخامية" width="800" height="502" loading="lazy">
+            <img class="wc-img" src="assets/img/surface-well.webp?v=afc40efc" alt="مجسّم البئر السطحي: مضخة يدوية على قاعدة إسمنتية ولوحة رخامية" width="800" height="502" loading="lazy" decoding="async">
             <div class="wc-top">
               <h3>البئر السطحي</h3>
-              <div class="depth-bar" style="--d:.25"><i></i></div>
+              <div class="depth-bar"><i></i></div>
             </div>
             <p class="price price-local"><b data-price="0">220</b> <span data-b="cur">دولار</span></p>
             <ul class="specs">
@@ -396,19 +391,19 @@
             <div class="gal" aria-label="صور من آبار سطحية نفّذناها">
               <p class="gal-title">صور من آبار سطحية نفّذناها</p>
               <div class="gal-row">
-                <button class="gal-thumb" type="button" data-full="assets/img/real/well-02.webp" data-cap="اليوم الأول للبئر"><img src="assets/img/real/well-02.webp" alt="اليوم الأول للبئر" loading="lazy"></button>
-                <button class="gal-thumb" type="button" data-full="assets/img/real/well-01.webp" data-cap="القرية كلها حضرت"><img src="assets/img/real/well-01.webp" alt="القرية كلها حضرت" loading="lazy"></button>
-                <button class="gal-thumb" type="button" data-full="assets/img/real/well-03.webp" data-cap="أثناء الحفر"><img src="assets/img/real/well-03.webp" alt="أثناء الحفر" loading="lazy"></button>
+                <button class="gal-thumb" type="button" data-full="assets/img/real/well-02.webp?v=5b24a26d" data-cap="اليوم الأول للبئر"><img src="assets/img/real/well-02.webp?v=5b24a26d" alt="اليوم الأول للبئر" loading="lazy" decoding="async"></button>
+                <button class="gal-thumb" type="button" data-full="assets/img/real/well-01.webp?v=097e18dd" data-cap="القرية كلها حضرت"><img src="assets/img/real/well-01.webp?v=097e18dd" alt="القرية كلها حضرت" loading="lazy" decoding="async"></button>
+                <button class="gal-thumb" type="button" data-full="assets/img/real/well-03.webp?v=2cf655bc" data-cap="أثناء الحفر"><img src="assets/img/real/well-03.webp?v=2cf655bc" alt="أثناء الحفر" loading="lazy" decoding="async"></button>
               </div>
             </div>
             <a class="btn btn-ghost btn-block" href="#book" data-pick="البئر السطحي" data-book="0">احجز هذا البئر</a>
           </article>
 
           <article class="well-card reveal">
-            <img class="wc-img" src="assets/img/deep-well.webp" alt="مجسّم البئر العميق: جدار بحنفيتين ومضخة يدوية ومضخة كهربائية" width="800" height="638" loading="lazy">
+            <img class="wc-img" src="assets/img/deep-well.webp?v=d8369d24" alt="مجسّم البئر العميق: جدار بحنفيتين ومضخة يدوية ومضخة كهربائية" width="800" height="638" loading="lazy" decoding="async">
             <div class="wc-top">
               <h3>البئر العميق</h3>
-              <div class="depth-bar" style="--d:.45"><i></i></div>
+              <div class="depth-bar is-deep"><i></i></div>
             </div>
             <p class="price price-local"><b data-price="1">375</b> <span data-b="cur">دولار</span></p>
             <ul class="specs">
@@ -421,9 +416,9 @@
             <div class="gal" aria-label="صور من آبار عميقة نفّذناها">
               <p class="gal-title">صور من آبار عميقة نفّذناها</p>
               <div class="gal-row">
-                <button class="gal-thumb" type="button" data-full="assets/img/real/well-04.webp" data-cap="بئر عميق بحنفيتين"><img src="assets/img/real/well-04.webp" alt="بئر عميق بحنفيتين" loading="lazy"></button>
-                <button class="gal-thumb" type="button" data-full="assets/img/real/well-06.webp" data-cap="بئر عميق جاهز"><img src="assets/img/real/well-06.webp" alt="بئر عميق جاهز" loading="lazy"></button>
-                <button class="gal-thumb" type="button" data-full="assets/img/real/well-05.webp" data-cap="بناء القاعدة"><img src="assets/img/real/well-05.webp" alt="بناء القاعدة" loading="lazy"></button>
+                <button class="gal-thumb" type="button" data-full="assets/img/real/well-04.webp?v=49a5e579" data-cap="بئر عميق بحنفيتين"><img src="assets/img/real/well-04.webp?v=49a5e579" alt="بئر عميق بحنفيتين" loading="lazy" decoding="async"></button>
+                <button class="gal-thumb" type="button" data-full="assets/img/real/well-06.webp?v=a24e8b79" data-cap="بئر عميق جاهز"><img src="assets/img/real/well-06.webp?v=a24e8b79" alt="بئر عميق جاهز" loading="lazy" decoding="async"></button>
+                <button class="gal-thumb" type="button" data-full="assets/img/real/well-05.webp?v=2d190baa" data-cap="بناء القاعدة"><img src="assets/img/real/well-05.webp?v=2d190baa" alt="بناء القاعدة" loading="lazy" decoding="async"></button>
               </div>
             </div>
             <a class="btn btn-ghost btn-block" href="#book" data-pick="البئر العميق" data-book="1">احجز هذا البئر</a>
@@ -431,10 +426,10 @@
 
           <article class="well-card well-featured reveal">
             <span class="badge">يسقي منطقة كاملة</span>
-            <img class="wc-img" src="assets/img/artesian-well.webp" alt="مجسّم البئر الارتوازي: خزان مياه وحنفيات ومقاعد إسمنتية" width="800" height="491" loading="lazy">
+            <img class="wc-img" src="assets/img/artesian-well.webp?v=392b242d" alt="مجسّم البئر الارتوازي: خزان مياه وحنفيات ومقاعد إسمنتية" width="800" height="491" loading="lazy" decoding="async">
             <div class="wc-top">
               <h3>البئر الارتوازي</h3>
-              <div class="depth-bar" style="--d:1"><i></i></div>
+              <div class="depth-bar is-full"><i></i></div>
             </div>
             <p class="price price-local"><b data-price="2">775</b> <span data-b="cur">دولار</span></p>
             <ul class="specs">
@@ -448,9 +443,9 @@
             <div class="gal" aria-label="من آبار ارتوازية نفّذناها">
               <p class="gal-title">من آبار ارتوازية نفّذناها</p>
               <div class="gal-row">
-                <button class="gal-thumb" type="button" data-full="assets/video/artesian-wall.webp" data-cap="بئر ارتوازي، بيهار، الهند" data-video="assets/video/artesian-wall.mp4"><img src="assets/video/artesian-wall.webp" alt="بئر ارتوازي، بيهار، الهند" loading="lazy"></button>
-                <button class="gal-thumb" type="button" data-full="assets/video/artesian-people.webp" data-cap="الأهالي عند البئر الارتوازي" data-video="assets/video/artesian-people.mp4"><img src="assets/video/artesian-people.webp" alt="الأهالي عند البئر الارتوازي" loading="lazy"></button>
-                <button class="gal-thumb" type="button" data-full="assets/video/artesian-done.webp" data-cap="اللمسات الأخيرة" data-video="assets/video/artesian-done.mp4"><img src="assets/video/artesian-done.webp" alt="اللمسات الأخيرة" loading="lazy"></button>
+                <button class="gal-thumb" type="button" data-full="assets/video/artesian-wall.webp?v=762d6c99" data-cap="بئر ارتوازي، بيهار، الهند" data-video="assets/video/artesian-wall.mp4?v=4eebfb23"><img src="assets/video/artesian-wall.webp?v=762d6c99" alt="بئر ارتوازي، بيهار، الهند" loading="lazy" decoding="async"></button>
+                <button class="gal-thumb" type="button" data-full="assets/video/artesian-people.webp?v=0e93b759" data-cap="الأهالي عند البئر الارتوازي" data-video="assets/video/artesian-people.mp4?v=c0b8a2db"><img src="assets/video/artesian-people.webp?v=0e93b759" alt="الأهالي عند البئر الارتوازي" loading="lazy" decoding="async"></button>
+                <button class="gal-thumb" type="button" data-full="assets/video/artesian-done.webp?v=f5ea6c53" data-cap="اللمسات الأخيرة" data-video="assets/video/artesian-done.mp4?v=e18f669c"><img src="assets/video/artesian-done.webp?v=f5ea6c53" alt="اللمسات الأخيرة" loading="lazy" decoding="async"></button>
               </div>
             </div>
             <a class="btn btn-block" href="#book" data-pick="البئر الارتوازي" data-book="2">احجز هذا البئر</a>
@@ -508,7 +503,7 @@
           <div class="book-side">
             <figure class="plaque">
               <div class="plaque-in">
-                <img src="assets/img/plaque.webp" alt="لوحة ثبات الخير المعتمدة" width="1200" height="846" loading="lazy">
+                <img src="assets/img/plaque.webp?v=1369210c" alt="لوحة ثبات الخير المعتمدة" width="1200" height="846" loading="lazy" decoding="async">
                 <span class="pl pl-title" data-b="title">بئر سطحي</span>
                 <span class="pl pl-name"><span id="plName" class="is-empty">اسم من تحب</span></span>
                 <span class="pl pl-dua">نسأل الله أن يكتب لهم الأجر وأن يسقيهم من أنهار الجنة</span>
@@ -586,11 +581,11 @@
             <div class="gal" aria-label="مساجد بنيناها">
               <p class="gal-title">مساجد بنيناها</p>
               <div class="gal-row">
-                <button class="gal-thumb" type="button" data-full="assets/img/mosques/mosque-1.webp" data-cap="مسجد جاهز للصلاة"><img src="assets/img/mosques/mosque-1.webp" alt="مسجد جاهز للصلاة" loading="lazy"></button>
-                <button class="gal-thumb" type="button" data-full="assets/img/mosques/mosque-2.webp" data-cap="مسجد بأقواسه وخزّان الماء"><img src="assets/img/mosques/mosque-2.webp" alt="مسجد بأقواسه وخزّان الماء" loading="lazy"></button>
-                <button class="gal-thumb" type="button" data-full="assets/img/mosques/mosque-3.webp" data-cap="أول صلاة في المسجد"><img src="assets/img/mosques/mosque-3.webp" alt="أول صلاة في المسجد" loading="lazy"></button>
-                <button class="gal-thumb" type="button" data-full="assets/img/mosques/mosque-4.webp" data-cap="المسجد من الداخل"><img src="assets/img/mosques/mosque-4.webp" alt="المسجد من الداخل" loading="lazy"></button>
-                <button class="gal-thumb" type="button" data-full="assets/img/mosques/mosque-5.webp" data-cap="الفرش والسجاد"><img src="assets/img/mosques/mosque-5.webp" alt="الفرش والسجاد" loading="lazy"></button>
+                <button class="gal-thumb" type="button" data-full="assets/img/mosques/mosque-1.webp?v=f3e65115" data-cap="مسجد جاهز للصلاة"><img src="assets/img/mosques/mosque-1.webp?v=f3e65115" alt="مسجد جاهز للصلاة" loading="lazy" decoding="async"></button>
+                <button class="gal-thumb" type="button" data-full="assets/img/mosques/mosque-2.webp?v=5a1319fd" data-cap="مسجد بأقواسه وخزّان الماء"><img src="assets/img/mosques/mosque-2.webp?v=5a1319fd" alt="مسجد بأقواسه وخزّان الماء" loading="lazy" decoding="async"></button>
+                <button class="gal-thumb" type="button" data-full="assets/img/mosques/mosque-3.webp?v=fecacf09" data-cap="أول صلاة في المسجد"><img src="assets/img/mosques/mosque-3.webp?v=fecacf09" alt="أول صلاة في المسجد" loading="lazy" decoding="async"></button>
+                <button class="gal-thumb" type="button" data-full="assets/img/mosques/mosque-4.webp?v=6efed848" data-cap="المسجد من الداخل"><img src="assets/img/mosques/mosque-4.webp?v=6efed848" alt="المسجد من الداخل" loading="lazy" decoding="async"></button>
+                <button class="gal-thumb" type="button" data-full="assets/img/mosques/mosque-5.webp?v=aaeb15df" data-cap="الفرش والسجاد"><img src="assets/img/mosques/mosque-5.webp?v=aaeb15df" alt="الفرش والسجاد" loading="lazy" decoding="async"></button>
               </div>
             </div>
             <a class="btn btn-block" href="#contact" id="mosqueCta" data-pick="مسجد 60 م²">اطلب هذا المسجد</a>
@@ -723,7 +718,7 @@
   <footer class="foot">
     <div class="wrap foot-grid">
       <a class="brand" href="#top">
-        <img class="brand-logo" src="assets/img/thabat-logo.png" alt="ثبات لإدارة المشاريع" width="520" height="321">
+        <img class="brand-logo" src="assets/img/thabat-logo.webp?v=6f66f46c" alt="ثبات لإدارة المشاريع" width="520" height="321">
       </a>
       <p>مكاتبنا: الأردن · الإمارات · سلطنة عُمان</p>
       <p>مواقع الحفر: بيهار والبنغال الغربية (الهند) · النيبال · باكستان</p>
@@ -737,15 +732,5 @@
     <p class="foot-small foot-links"><a href="/faq.html">الأسئلة الشائعة</a></p>
     <p class="foot-small">© <span id="year">2026</span> ثبات الخير · ثبات لإدارة المشاريع</p>
   </footer>
-
-  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
-  <script src="assets/js/countries.js"></script>
-  <script src="assets/js/booking.js"></script>
-  <script src="assets/js/globe.js"></script>
-  <script src="assets/js/depth.js"></script>
-  <script src="assets/js/village.js"></script>
-  <script src="assets/js/main.js"></script>
-  <!-- المجسّم الـ 3D متوقّف حالياً. لترجيعه: data-mode="3d" وفعّل السطر التالي -->
-  <!-- <script type="module" src="assets/js/well3d.js"></script> -->
 </body>
 </html>

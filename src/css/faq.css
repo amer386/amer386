@@ -1,0 +1,29 @@
+/* صفحة الأسئلة الشائعة */
+@import "./fonts-faq.css";
+:root{--teal:#017185;--ink:#1F3A40;--muted:#47626A;--bg:#F4F8F8;--light:#CFE4E6;--mid:#9CCDD5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Alexandria,system-ui,sans-serif;line-height:1.9}
+header{background:var(--teal);color:#fff;padding:56px 20px 48px;text-align:center}
+header h1{font-family:Cairo,sans-serif;font-weight:800;font-size:clamp(28px,5vw,44px);margin:0 0 8px}
+header p{margin:0 auto;max-width:640px;opacity:.9}
+.home{display:inline-block;margin-bottom:20px}
+.home img{height:56px;width:auto;filter:brightness(0) invert(1)}
+footer a{color:inherit}
+main{max-width:820px;margin:0 auto;padding:40px 16px 24px}
+details{background:#fff;border:1px solid var(--light);border-radius:14px;margin:0 0 14px;overflow:hidden}
+summary{cursor:pointer;list-style:none;padding:18px 22px;display:flex;justify-content:space-between;gap:16px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:26px;color:var(--teal);line-height:1}
+details[open] summary::after{content:"–"}
+summary h2{font-family:Cairo,sans-serif;font-size:19px;margin:0;font-weight:700}
+details p{margin:0;padding:0 22px 20px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;margin:8px 0 36px;font-size:15px}
+th,td{white-space:nowrap;padding:12px 14px;text-align:center;border-bottom:1px solid var(--light)}
+th{background:var(--light);font-family:Cairo,sans-serif}
+.wrap{overflow-x:auto}
+.cta{text-align:center;background:#fff;border:1px solid var(--light);border-radius:14px;padding:28px 20px;margin-top:28px}
+.cta a{display:inline-block;background:var(--teal);color:#fff;text-decoration:none;padding:12px 28px;border-radius:999px;font-family:Cairo,sans-serif;font-weight:700;margin-top:8px}
+.phones{direction:ltr;unicode-bidi:plaintext;color:var(--muted);font-size:14px;margin-top:14px}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 16px 40px}
+main>h2{font-family:Cairo,sans-serif}
+.cta strong{font-family:Cairo,sans-serif;font-size:20px}

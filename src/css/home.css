@@ -1,0 +1,7 @@
+/* ستايل الصفحة الرئيسية: الترتيب مهم، اللي تحت بيسبق اللي فوق */
+@import "./fonts-home.css";
+@import "./base.css";
+@import "./booking.css";
+@import "./about.css";
+@import "./globe.css";
+@import "./village.css";
