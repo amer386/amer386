@@ -14,9 +14,9 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600&family=Cairo:wght@700;800&display=swap" rel="stylesheet">
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/alexandria-ar.woff2?v=e8d8ca61" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/cairo-ar.woff2?v=748022f5" crossorigin>
+<link rel="stylesheet" href="/assets/faq.css?v=969e74fa">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -285,49 +285,22 @@
  ]
 }
 </script>
-<style>
-:root{--teal:#017185;--ink:#1F3A40;--muted:#47626A;--bg:#F4F8F8;--light:#CFE4E6;--mid:#9CCDD5}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:Alexandria,system-ui,sans-serif;line-height:1.9}
-header{background:var(--teal);color:#fff;padding:56px 20px 48px;text-align:center}
-header h1{font-family:Cairo,sans-serif;font-weight:800;font-size:clamp(28px,5vw,44px);margin:0 0 8px}
-header p{margin:0 auto;max-width:640px;opacity:.9}
-.home{display:inline-block;margin-bottom:20px}
-.home img{height:56px;width:auto;filter:brightness(0) invert(1)}
-footer a{color:inherit}
-main{max-width:820px;margin:0 auto;padding:40px 16px 24px}
-details{background:#fff;border:1px solid var(--light);border-radius:14px;margin:0 0 14px;overflow:hidden}
-summary{cursor:pointer;list-style:none;padding:18px 22px;display:flex;justify-content:space-between;gap:16px;align-items:center}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font-size:26px;color:var(--teal);line-height:1}
-details[open] summary::after{content:"–"}
-summary h2{font-family:Cairo,sans-serif;font-size:19px;margin:0;font-weight:700}
-details p{margin:0;padding:0 22px 20px;color:var(--muted)}
-table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;margin:8px 0 36px;font-size:15px}
-th,td{white-space:nowrap;padding:12px 14px;text-align:center;border-bottom:1px solid var(--light)}
-th{background:var(--light);font-family:Cairo,sans-serif}
-.wrap{overflow-x:auto}
-.cta{text-align:center;background:#fff;border:1px solid var(--light);border-radius:14px;padding:28px 20px;margin-top:28px}
-.cta a{display:inline-block;background:var(--teal);color:#fff;text-decoration:none;padding:12px 28px;border-radius:999px;font-family:Cairo,sans-serif;font-weight:700;margin-top:8px}
-.phones{direction:ltr;unicode-bidi:plaintext;color:var(--muted);font-size:14px;margin-top:14px}
-footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 16px 40px}
-</style>
 </head>
 <body>
 <header>
-  <a class="home" href="/"><img src="/assets/img/thabat-logo.png" alt="ثبات الخير — الصفحة الرئيسية" width="520" height="321"></a>
+  <a class="home" href="/"><img src="/assets/img/thabat-logo.webp?v=6f66f46c" alt="ثبات الخير — الصفحة الرئيسية" width="520" height="321"></a>
   <h1>الأسئلة الشائعة</h1>
   <p>كل ما تحتاج معرفته عن حفر بئر أو بناء مسجد مع ثبات الخير: الأسعار، وأماكن التنفيذ، وكيف نوثّق مشروعك خطوة بخطوة.</p>
 </header>
 <main>
-  <h2 style="font-family:Cairo,sans-serif">أسعار الآبار ومواصفاتها</h2>
+  <h2>أسعار الآبار ومواصفاتها</h2>
   <div class="wrap"><table>
     <tr><th>البئر</th><th>السعر</th><th>العمق</th><th>المستفيدون يومياً</th><th>العمر الافتراضي</th><th>مدة التنفيذ</th></tr>
     <tr><td>السطحي</td><td>220$ / 800 درهم</td><td>10–15 م</td><td>10–15</td><td>15–20 سنة</td><td>15–20 يوماً</td></tr>
     <tr><td>العميق</td><td>375$ / 1,400 درهم</td><td>20–25 م</td><td>20–25</td><td>15–20 سنة</td><td>20–25 يوماً</td></tr>
     <tr><td>الارتوازي</td><td>775$ / 3,000 درهم</td><td>50–60 م</td><td>100–120</td><td>25–40 سنة</td><td>20–25 يوماً</td></tr>
   </table></div>
-  <h2 style="font-family:Cairo,sans-serif">أسعار المساجد</h2>
+  <h2>أسعار المساجد</h2>
   <div class="wrap"><table>
     <tr><th>المساحة</th><th>الدرهم</th><th>الدولار</th></tr>
     <tr><td>60 م²</td><td>50,000</td><td>13,615$</td></tr>
@@ -386,7 +359,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 16px 40p
     </details>
 
   <div class="cta">
-    <strong style="font-family:Cairo,sans-serif;font-size:20px">جاهز تبدأ صدقتك الجارية؟</strong><br>
+    <strong>جاهز تبدأ صدقتك الجارية؟</strong><br>
     <a href="https://wa.me/96871186862">اطلب على واتساب</a>
     <div class="phones">عُمان +968 7118 6862 · الإمارات +971 56 651 1795 · الأردن +962 79 972 7070 · أمريكا +1 (787) 426-9290</div>
   </div>
