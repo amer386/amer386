@@ -5,15 +5,7 @@
 
 /* من نحن */
 .about { padding: 130px 0 110px; background: #fff; position: relative; z-index: 3; }
-.about-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: clamp(36px, 6vw, 90px); align-items: center; }
 .about h2 { font-size: clamp(2.2rem, 4.5vw, 4.1rem); font-weight: 800; line-height: 1.3; color: var(--deep); text-wrap: balance; }
-.about-p { margin: 22px 0 38px; font-size: 1.22rem; line-height: 1.95; color: #2B474E; max-width: 32em; }
-.about dl { margin: 0; }
-.about dl div { display: grid; grid-template-columns: 10em 1fr; gap: 20px; padding: 18px 0; border-top: 1px solid #D5E3D0; }
-.about dt { font: 700 1.12rem var(--f-display); color: var(--deep); }
-.about dd { margin: 0; color: #2B474E; }
-.about figure { margin: 0; border-radius: 30px; overflow: hidden; aspect-ratio: 4 / 5; }
-.about figure img { width: 100%; height: 100%; object-fit: cover; }
 
 /* مشاهد */
 .scenes { display: flex; gap: 12px; padding: 0 12px 110px; background: #fff; position: relative; z-index: 3; }
@@ -27,13 +19,10 @@
 body.hero-dark .nav:not(.is-solid) .nav-links a { color: #fff; }
 .nav { padding-inline: max(20px, (100% - 1240px) / 2); }
 
-@media (max-width: 960px) {
-  .about-grid { grid-template-columns: 1fr; }
-}
 @media (max-width: 760px) {
   body.hero-dark .nav:not(.is-solid) .nav-links a { color: var(--ink-2); }
   body.hero-dark .nav:not(.is-solid) .nav-toggle[aria-expanded="true"] span { background: var(--ink); }
   .nav-links .m-cta, body.hero-dark .nav:not(.is-solid) .nav-links .m-cta { background: var(--lime); color: var(--deep); box-shadow: none; }
-  .about { padding: 76px 0 64px; } .about dl div { grid-template-columns: 1fr; gap: 2px; }
+  .about { padding: 76px 0 64px; }
   .scenes { flex-direction: column; padding-bottom: 64px; } .scenes figure, .scenes figure:first-child, .scenes:hover figure { flex: none; height: 62vw; }
 }

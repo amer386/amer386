@@ -38,7 +38,6 @@ p { margin: 0; }
 em { font-style: normal; color: var(--teal); }
 
 .wrap { width: min(1160px, 100% - 32px); margin-inline: auto; }
-.narrow { width: min(820px, 100% - 32px); }
 
 /* خلفية ثابتة: خامة ماء */
 .env {
@@ -164,7 +163,7 @@ em { font-style: normal; color: var(--teal); }
   transform: scaleY(0); transform-origin: top; transition: transform 1.4s var(--ease) .3s;
 }
 .depth-bar { --d: .25; } .depth-bar.is-deep { --d: .45; } .depth-bar.is-full { --d: 1; }
-.well-card.is-in .depth-bar i { transform: scaleY(1); }
+.wells.is-in .depth-bar i { transform: scaleY(1); }
 .price { font: 800 2.8rem var(--f-display); color: var(--ink); margin: 14px 0 18px; direction: ltr; text-align: right; }
 .price span { font-size: 1.4rem; vertical-align: super; margin-left: 2px; color: var(--teal); }
 .specs { list-style: none; padding: 0; margin: 0 0 18px; }
@@ -225,19 +224,8 @@ em { font-style: normal; color: var(--teal); }
 .step h3 { font-size: 1.3rem; margin-top: 12px; }
 .step p { color: var(--ink-2); margin-top: 4px; }
 
-/* زينة السكرول: خط ماء وقطرة */
 main { position: relative; }
 
-/* الحديث */
-.quote { padding: 120px 0; text-align: center; }
-.quote .drop {
-  display: block; width: 22px; height: 30px; margin: 0 auto 26px; background: var(--teal);
-  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; clip-path: polygon(50% 0, 100% 62%, 92% 85%, 72% 100%, 28% 100%, 8% 85%, 0 62%);
-  animation: fall 2.6s var(--ease) infinite;
-}
-@keyframes fall { 0% { transform: translateY(-14px); opacity: 0; } 30% { opacity: 1; } 80% { transform: translateY(8px); opacity: 1; } 100% { transform: translateY(14px); opacity: 0; } }
-.quote blockquote { margin: 0; font: 800 clamp(2rem, 5vw, 3.8rem) var(--f-display); color: var(--ink); text-shadow: 0 0 40px rgba(169, 216, 222, .9); }
-.quote-src { margin-top: 14px; color: var(--teal); font-weight: 600; }
 
 /* أسئلة */
 .faq { display: grid; gap: 12px; }
@@ -264,16 +252,6 @@ main { position: relative; }
 .contact-list span { width: 80px; color: var(--ink-2); font-size: .95rem; }
 .contact-list a { font: 600 1.08rem var(--f-display); text-decoration: none; color: var(--teal); }
 .contact-list a:hover { text-decoration: underline; }
-.order { background: var(--card); border-radius: 22px; padding: 32px; box-shadow: var(--shadow); border: 1px solid var(--line); display: grid; gap: 16px; }
-.field { display: grid; gap: 6px; }
-.field span { font-weight: 600; font-size: .95rem; }
-.field input, .field select {
-  font: 400 1rem var(--f-body); color: var(--ink); background: var(--bg);
-  border: 1.5px solid var(--line); border-radius: 12px; padding: 12px 14px; transition: border-color .3s, box-shadow .3s;
-}
-.field input:focus, .field select:focus { outline: none; border-color: var(--teal); box-shadow: 0 0 0 4px rgba(1, 113, 133, .12); }
-.btn-wa { margin-top: 6px; }
-.form-note { font-size: .85rem; color: var(--ink-2); text-align: center; }
 
 /* التذييل */
 .foot { padding: 40px 0 28px; border-top: 1px solid var(--line); }
@@ -283,8 +261,6 @@ main { position: relative; }
 /* ===== ظهور العناصر ===== */
 .reveal { opacity: 0; transform: translateY(28px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
 .reveal.is-in { opacity: 1; transform: none; }
-.wells .reveal:nth-child(2) { transition-delay: .12s; }
-.wells .reveal:nth-child(3) { transition-delay: .24s; }
 
 /* ===== الجوال ===== */
 @media (max-width: 960px) {
@@ -315,9 +291,8 @@ main { position: relative; }
   .real-head { display: block; }
   .reel-nav { display: none; }
   .reel-item { height: 360px; }
-  .section, .quote, .cta { padding: 84px 0; }
+  .section, .cta { padding: 84px 0; }
   .sec-head { margin-bottom: 36px; }
-  .order { padding: 22px; }
   .checks { grid-template-columns: 1fr; }
 }
 
@@ -338,8 +313,6 @@ body.hero-dark .nav:not(.is-solid) .nav-toggle span { background: #fff; }
 
 @media (max-width: 760px) { body.hero-dark .nav:not(.is-solid) .nav-links a { color: var(--ink-2); }
 }
-
-/* البئر يندمج بضو الغروب: دفا خفيف، ظل عميق، وهالة ذهبية تحته */
 
 :root {
   --gold: #C99A55;
@@ -395,17 +368,12 @@ body::after {
 .step.is-in .step-n { background: linear-gradient(180deg, #0a8196, var(--teal)); box-shadow: 0 10px 22px -12px rgba(1, 113, 133, .8); }
 .step-n { border-color: rgba(201, 154, 85, .55); }
 
-.quote blockquote { text-shadow: none; letter-spacing: -.5px; }
-.quote .drop { background: linear-gradient(180deg, var(--gold-2), var(--teal)); }
-.quote-src { color: var(--gold); letter-spacing: 1px; }
 
 .faq details { border-radius: 18px; border-color: rgba(1, 113, 133, .08); transition: box-shadow .4s, border-color .4s; }
 .faq details[open] { border-color: rgba(201, 154, 85, .4); box-shadow: var(--shadow-soft); }
 .faq summary::after { color: var(--gold); font-weight: 300; }
 
 .cta { background: radial-gradient(60% 60% at 85% 20%, rgba(235, 198, 138, .16), transparent 70%), linear-gradient(180deg, transparent, #DCEDEE); }
-.order { border-radius: 28px; box-shadow: var(--shadow-soft); border-color: rgba(1, 113, 133, .08); }
-.field input, .field select { border-radius: 14px; background: #f7fafa; }
 .contact-list a { color: var(--teal); }
 
 .nav.is-solid { background: rgba(247, 250, 250, .78); box-shadow: 0 1px 0 rgba(1, 113, 133, .08), 0 10px 30px -20px rgba(31, 58, 64, .35); }
@@ -414,7 +382,6 @@ body::after {
 /* ===== إيقاع المسافات: أقسام أقرب لبعض وأرتب ===== */
 .section { padding: 96px 0; }
 .real { padding: 24px 0 72px; }
-.quote { padding: 88px 0; }
 .cta { padding: 96px 0; }
 .sec-head { margin-bottom: 44px; }
 .real-head .sec-head { margin-bottom: 26px; }
@@ -422,14 +389,14 @@ body::after {
 @media (max-width: 760px) {
   .section { padding: 72px 0; }
   .real { padding: 16px 0 56px; }
-  .quote, .cta { padding: 64px 0; }
+  .cta { padding: 64px 0; }
 }
 
 /* ===== خلفية الموقع: ضوء الغروب =====
    أبيض دافئ مع توهّج ذهبي خفيف بأطراف الأقسام، كأن ضو صورة الافتتاحية لسا واصل.
    ألوان الهوية (التركواز والذهبي والأخضر) ما بتتغيّر، بس الخلفيات والأسطح. */
 body { --bg: #FAF7F2; --line: rgba(150, 110, 60, .13); background: #FAF7F2; }
-.section, .cta, .quote, .real {
+.section, .cta, .real {
   background:
     radial-gradient(60% 50% at 100% 0%, rgba(235, 198, 138, .22), transparent 70%),
     radial-gradient(50% 40% at 0% 100%, rgba(201, 154, 85, .12), transparent 70%),
@@ -437,10 +404,8 @@ body { --bg: #FAF7F2; --line: rgba(150, 110, 60, .13); background: #FAF7F2; }
 }
 .nav { background: rgba(250, 247, 242, .85); }
 
-/* الفوتر والفورم بنفس الدفء */
+/* الفوتر بنفس الدفء */
 .foot { background: linear-gradient(180deg, transparent, rgba(235, 198, 138, .16)); border-top: 1px solid rgba(201, 154, 85, .22); }
-.order { background: #FFFDF9; border-color: rgba(201, 154, 85, .2); }
-.field input, .field select { background: #FAF6EF; border-color: rgba(150, 110, 60, .16); }
 .size { background: rgba(255, 253, 249, .7); }
 
 /* نعومة الافتتاحية: التلوين والظل صاروا جوّا صور الفيلم نفسها، فما في فلتر بيتعاد حسابه على كامل الشاشة مع كل فريم */
