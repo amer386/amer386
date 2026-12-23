@@ -10,13 +10,13 @@ if (/[?&]fps\b/.test(location.search)) {
   requestAnimationFrame(function tick(t) {
     if (last) {
       const d = t - last; n++;
-      if (performance.now() > 5000) { all++; worst = Math.max(worst, d); if (d > screen.gap * 1500) late++; }
+      if (performance.now() > 5000) { all++; worst = Math.max(worst, d); if (d > screen.real * 1600) late++; }
     } else start = t;
     last = t;
     if (t - start > 1000) {
       const fps = Math.round(n * 1000 / (t - start)), g = window.__globe && window.__globe.info(), v = window.__village;
       if (performance.now() > 6000) low = Math.min(low, fps);
-      box.textContent = `${fps} fps   screen ${Math.round(1 / screen.gap)}\nlowest ${low === 1e3 ? '-' : low}   late ${all ? (late / all * 100).toFixed(1) : 0}%   worst ${Math.round(worst)}ms\nglobe ${g ? Math.round(g.q * 100) : '-'}%   village ${v && v.deep ? Math.round(v.q * 100) + '%' : 'photo'}`;
+      box.textContent = `${fps} fps   screen ${Math.round(1 / screen.real)}${screen.real > .028 ? ' (power saving)' : ''}\nlowest ${low === 1e3 ? '-' : low}   late ${all ? (late / all * 100).toFixed(1) : 0}%   worst ${Math.round(worst)}ms\nglobe ${g ? Math.round(g.q * 100) : '-'}%   village ${v && v.deep ? Math.round(v.q * 100) + '%' : 'photo'}`;
       n = 0; start = t;
     }
     requestAnimationFrame(tick);
