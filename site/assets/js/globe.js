@@ -124,7 +124,7 @@
   var W = 0, H = 0, textX = 1e5, textY = 0, tagW = 90, hintW = 60, whoW = 50, whoH = 60, secT = 0, secH = 1, mob = false, Px = 1, q = 1, SD = SITES.map(function (s) { return dir(s[0], s[1]); }), P4 = [].concat.apply([], SD);
   if ((navigator.deviceMemory && navigator.deviceMemory <= 2) || navigator.hardwareConcurrency <= 2) q = .75;
   function basis(la, lo) { var f = dir(la, lo), x = [Math.cos(lo * RAD), 0, -Math.sin(lo * RAD)], y = [f[1] * x[2] - f[2] * x[1], f[2] * x[0] - f[0] * x[2], f[0] * x[1] - f[1] * x[0]]; return [x, y, f]; }
-  function hero(k) { var l = LOOK[k][mob ? 'm' : 'd']; return [l[0], l[1], Math.log(l[2] * (mob ? Math.min(W, H * .5) : H)), l[3] * W, l[4] * H]; }
+  function hero(k) { var l = LOOK[k][mob ? 'm' : 'd']; var R = l[2] * (mob ? Math.min(W, H * .5) : Math.min(H, W * .6)); return [l[0], l[1], Math.log(R), l[3] * W, mob ? l[4] * H : (l[4] - l[2]) * H + R]; }
   function size() {
     if (!stage.clientWidth) return;
     W = stage.clientWidth; H = stage.clientHeight; mob = W < 961 && W / H < 1.25;
@@ -204,10 +204,13 @@
     var so = 1 - ss(.74, .82, p); if (shade._f !== so) { shade._f = so; shade.style.opacity = so; }
     if (well && !calm) { var z = lerp(.36, 1, 1 - Math.pow(1 - cl((p - .78) / .22, 0, 1), 2.6)); if (well._z !== z) { well._z = z; well.style.transform = z >= .9995 ? '' : 'scale(' + z.toFixed(4) + ')'; } }
   }
-  /* مقياس السرعة: إذا الجهاز تعب بننزّل الدقة درجة، بدون ما يحس الزبون */
+  /* مقياس السرعة: إذا الإطارات طوّلت بنقيس وقت كرت الشاشة نفسه، وبس إذا هو التعبان بننزّل الدقة درجة */
+  var probes = 0, dotpx = new Uint8Array(4);
   function gauge(dt) {
-    if (clock < 1 || document.hidden) return; frames.push(dt); if (frames.length < 45) return;
-    var s = frames.slice().sort(function (a, b) { return a - b; })[22]; frames = []; if (s > .023 && s < .099 && q > .5) { q = Math.max(.5, q * (s > .034 ? .66 : .8)); size(); }
+    if (clock < 1.5 || probes > 8 || document.hidden) return; frames.push(dt); if (frames.length < 40) return;
+    var s = frames.slice().sort(function (a, b) { return a - b; })[20]; frames = []; if (s < .021) return; probes++;
+    var best = 1e3; for (var i = 0; i < 2; i++) { var t = performance.now(); draw(); g.readPixels(0, 0, 1, 1, g.RGBA, g.UNSIGNED_BYTE, dotpx); best = Math.min(best, performance.now() - t); }
+    if (best > 11 && q > .5) { q = Math.max(.5, q * (best > 20 ? .66 : .8)); size(); }
   }
   function wake() { if (raf || !g) return; if (performance.now() - last > 400) last = performance.now() - 16; raf = requestAnimationFrame(frame); }
 
