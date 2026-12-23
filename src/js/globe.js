@@ -159,7 +159,7 @@ import { screen, quality, cost, watch } from './screen.js';
   }
   function frame(now) {
     raf = 0; var dt = Math.min(.1, (now - last) / 1000 || .016); last = now;
-    if (idle > 15 && screen.gap < .012 && (skip = !skip)) { acc = dt; if (vis) wake(); return; } /* شاشة 120 وبعد ربع دقيقة هدوء: 60 بتكفي وبتوفر بطارية */
+    if (idle > 15 && screen.real < .012 && (skip = !skip)) { acc = dt; if (vis) wake(); return; } /* شاشة 120 وبعد ربع دقيقة هدوء: 60 بتكفي وبتوفر بطارية */
     if (clock > 1.5) eye.add(dt); if (clock > again) { again = 1e9; if (q < 1) tune(); } dt += acc; acc = 0; clock += dt; idle += dt;
     cur += (aim - cur) * (1 - Math.exp(-dt * 16)); if (Math.abs(aim - cur) < .0004) cur = aim;
     mxs += (mx - mxs) * Math.min(1, dt * 3); mys += (my - mys) * Math.min(1, dt * 3);
@@ -210,7 +210,7 @@ import { screen, quality, cost, watch } from './screen.js';
     if (!calm && window.__village) window.__village.arrive(cl((p - .78) / .215, 0, 1));
   }
   /* الدقة: بنقيس كرت الشاشة قبل ما تبلّش الحركة، ومرة ثانية بعد ما يحمى، وكل ما الحركة تثقل */
-  function tune() { var n = quality(cost(g, draw, 3) / (q * q)); if (Math.abs(n - q) > .06) { q = n; size(); } }
+  function tune() { var n = quality(cost(g, draw, 3) / (q * q)); if (Math.abs(n - q) <= .06) return false; q = n; size(); return true; }
   var eye = watch(tune);
   function wake() { if (raf || !g) return; if (performance.now() - last > 400) last = performance.now() - 16; raf = requestAnimationFrame(frame); }
 
@@ -246,5 +246,5 @@ import { screen, quality, cost, watch } from './screen.js';
   build(); var im = new Image(); im.decoding = 'async'; im.onload = function () { start(true); }; im.onerror = function () { sec.classList.add('no-gl'); };
   im.src = cv.getAttribute(W * Math.min(devicePixelRatio || 1, 2) > 1300 ? 'data-l' : 'data-s');
   /* للفحص: نوقف الوقت على لحظة معيّنة */
-  window.__globe = { seek: function (t, p) { cancelAnimationFrame(raf); raf = 1; clock = t; cur = aim = p == null ? cur : p; draw(); }, set: to, info: function () { return { q: q, px: Px, w: cv.width, h: cv.height, ready: ready, hz: Math.round(1 / screen.gap) }; } };
+  window.__globe = { seek: function (t, p) { cancelAnimationFrame(raf); raf = 1; clock = t; cur = aim = p == null ? cur : p; draw(); }, set: to, info: function () { return { q: q, px: Px, w: cv.width, h: cv.height, ready: ready, hz: Math.round(1 / screen.real) }; } };
 })();

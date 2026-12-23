@@ -1,13 +1,22 @@
 /* سرعة شاشة الزبون (60 أو 120 أو 144)، ودقة الرسم المناسبة لكرت الشاشة تبعه.
    الهدف: الحركة على أعلى فريمات بتعطيها الشاشة. إذا الجهاز ضعيف بتخف الدقة شوي بدل ما يعلّق. */
-export const screen = { gap: 1 / 60, full: /[?&]hq\b/.test(location.search) };
 
+/* real: السرعة اللي عم نشوفها فعلاً. gap: نفسها بس مش أبطأ من 60، عليها بنحسب قديش مسموح للرسم ياخد وقت */
+export const screen = { real: 1 / 60, gap: 1 / 60, full: /[?&]hq\b/.test(location.search) };
+
+/* أحسن معدّل لـ 20 إطار ورا بعض. إطار لحاله ما بيكفي: الآيفون بوضع توفير الطاقة بيوقف عند 30، وإطاراته مش منتظمة */
+let sum = 0, count = 0, seen = false;
+function rate(dt) {
+  if (dt <= 0 || dt > .09) { sum = count = 0; return; }
+  sum += dt; if (++count < 20) return;
+  const mean = sum / count; sum = count = 0;
+  if (!seen || mean < screen.real) { seen = true; screen.real = mean; screen.gap = Math.min(.017, Math.max(.0055, mean)); }
+}
 (function () {
-  let n = 0, last = 0; const d = [];
+  let n = 0, last = 0;
   requestAnimationFrame(function tick(t) {
-    if (last) d.push(t - last); last = t;
-    if (++n < 30) requestAnimationFrame(tick);
-    else { d.sort((a, b) => a - b); screen.gap = Math.min(17, Math.max(5.5, d[2])) / 1000; } /* أسرع الإطارات، لأنه أول الصفحة بيكون مشغول */
+    if (last) rate((t - last) / 1000); last = t;
+    if (++n < 42) requestAnimationFrame(tick);
   });
 })();
 
@@ -28,17 +37,17 @@ export function cost(gl, draw, tries) {
   return best;
 }
 
-/* بيراقب الحركة وهي شغّالة: إذا نص الإطارات تأخرت عن الشاشة بينادي slow */
+/* بيراقب الحركة وهي شغّالة: إذا نص الإطارات تأخرت بينادي slow. وإذا طلع كرت الشاشة مش السبب بنبطّل نفحص */
 export function watch(slow) {
-  let d = [], calls = 0, fast = 0;
+  let d = [], calls = 0;
   return {
     add(dt) {
-      if (dt > .0055 && dt < screen.gap * .75 && ++fast > 8) { fast = 0; screen.gap = dt; } /* الشاشة طلعت أسرع من اللي حسبناه */
+      rate(dt);
       if (calls > 6 || document.hidden || screen.full) return;
       d.push(dt); if (d.length < 40) return;
       const mid = d.sort((a, b) => a - b)[20]; d = [];
-      if (mid > screen.gap * 1.3) { calls++; slow(); }
+      if (mid > Math.min(screen.real * 1.3, .0215)) calls += slow() ? 1 : 4;
     },
-    reset() { d = []; }
+    reset() { d = []; sum = count = 0; }
   };
 }

@@ -29,8 +29,8 @@ import { depth } from './depth.js';
   }
   /* الدقة على قد كرت الشاشة. وإذا حتى أقل دقة ثقيلة عليه بنرجع للصورة العادية، بتضل ناعمة */
   function tune() {
-    if (!D3 || !D3.on) return; var ms = cost(D3.gl, paint, 3), n = quality(ms / (q * q)); if (n <= .42 && q <= .42 && ms > 15) { D3.off(); D3 = null; paint(); return; }
-    if (Math.abs(n - q) > .06) { q = n; paint(); }
+    if (!D3 || !D3.on) return false; var ms = cost(D3.gl, paint, 3), n = quality(ms / (q * q)); if (n <= .42 && q <= .42 && ms > 15) { D3.off(); D3 = null; paint(); return true; }
+    if (Math.abs(n - q) <= .06) return false; q = n; paint(); return true;
   }
   var eye = watch(tune);
   function frame(now) {
