@@ -31,7 +31,7 @@
   /* ===== شيدر الكرة ===== */
   var FS = `#version 300 es
   precision highp float;
-  uniform vec2 C,Z;uniform float R,D0,LM,T,In,Px,Sp;uniform mat3 M;uniform sampler2D E;uniform vec3 S,Q,P[4];uniform vec4 Rg,Lv,Ir;uniform float Go,Rr,Fl,Tp;out vec4 O;
+  uniform vec2 C,Z;uniform float R,D0,LM,T,In,Px,Sp;uniform mat3 M;uniform sampler2D E;uniform vec3 S,Q,P[4];uniform vec4 Rg,Lv,Ir;uniform float Go,Rr,Fl,Tp,Wt;out vec4 O;
   float h1(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
   float dots(float la,float lo,float Dt,float z,float day,out vec3 k,out float rnd){
     float row=floor(la/Dt+.5),lc=row*Dt,cl=cos(lc),ct=max(1.,floor(6.2831853*cl/Dt)),sh=mod(row,2.)*.5,ci=floor(lo/6.2831853*ct+sh+.5),lk=(ci-sh)/ct*6.2831853;
@@ -41,7 +41,9 @@
     return dc*a*(.36+.50*rnd*tw+.55*clamp(k.b*1.5,0.,1.)+day*.55)*(.45+.55*z)*1.15+vec3(1.,.80,.50)*k.g*a*.9;}
   float rg(float a,float r,float w){float x=(a-r)/w;return exp(-x*x);}
   void main(){
-    vec2 px=vec2(gl_FragCoord.x,Z.y-gl_FragCoord.y),p=vec2(px.x-C.x,C.y-px.y)/R;float r=length(p);
+    vec2 px=vec2(gl_FragCoord.x,Z.y-gl_FragCoord.y),dv=px-Ir.xy;float di=length(dv),wx=0.,ws=0.;
+    if(Ir.z>0.){dv/=max(di,1.);wx=(di-Ir.z)/Ir.w;float en=exp(-abs(wx)*(wx>0.?.62:1.5));ws=-en*sin(wx*6.2832);px+=dv*ws*Ir.w*.34*Fl;}
+    vec2 p=vec2(px.x-C.x,C.y-px.y)/R;float r=length(p);
     vec2 sd=normalize(S.xy);float sw=.5+.5*dot(p/max(r,1e-4),sd);
     vec3 c=mix(vec3(.008,.040,.046),vec3(.004,.016,.021),smoothstep(0.,1.,px.y/Z.y));
     if(r<1.){
@@ -70,9 +72,11 @@
       float o=r-1.,l=exp(-o*95.),h=exp(-o*19.),v=exp(-o*5.5);c+=(mix(vec3(.10,.60,.62),vec3(.80,1.,.96),pow(sw,3.))*l*.75+mix(vec3(.03,.32,.38),vec3(.30,.86,.86),pow(sw,2.))*h*.50+vec3(.01,.15,.19)*v*.26)*(.16+1.15*pow(sw,4.));c+=vec3(1.,.76,.44)*h*pow(sw,20.)*.95;
     }
     float ds=length(p-sd*1.002),fl=.55+.45*In;c+=(vec3(1.,.93,.78)*.0115/(ds+.008)*smoothstep(.55,.0,ds)+vec3(1.,.60,.28)*exp(-ds*7.5)*.34)*fl*(1.+.05*sin(T*.7));
-    float al=1.,di=length(px-Ir.xy);c+=vec3(1.,.90,.62)*Fl*(exp(-di*di/(Px*Px*900.))*2.2+exp(-di*di/(Px*Px*12000.))*.55);
+    float al=1.;c+=vec3(.78,1.,.95)*Wt*(exp(-di*di/(Px*Px*420.))*1.7+exp(-di*di/(Px*Px*9000.))*.35);
     c*=mix(Tp,1.,smoothstep(20.*Px,(R/Px>1100.?210.:150.)*Px,px.y));c=1.-exp(-c*1.32*smoothstep(0.,1.,In));
-    if(Ir.z>0.){float e2=Ir.w;al=smoothstep(Ir.z-e2,Ir.z,di);c*=al;float dr=di-Ir.z+e2*.25;c+=(vec3(1.,.93,.76)*exp(-pow(dr/(3.*Px+e2*.07),2.))*.95+vec3(1.,.80,.46)*exp(-abs(dr)/(8.*Px+e2*.22))*.42)*Fl;}
+    if(Ir.z>0.){ /* مي: جهة الضو بتلمع والجهة الثانية بتعتم، والمشهد بيبين من تحتها */
+      float li=dot(dv,vec2(-.51,-.86)),sp=ws*li;c*=1.-.38*clamp(-sp,0.,1.)*Fl;al=smoothstep(-.42,.16,wx);c*=al;
+      float g=clamp(sp,0.,1.);c+=(vec3(.86,.98,1.)*pow(g,3.)*.95+vec3(.45,.86,.92)*g*g*.30+vec3(.75,.95,1.)*exp(-pow((wx-.02)/.085,2.))*(.16+.20*max(li,0.)))*Fl;}
     c+=(h1(px+fract(T)*61.)-.5)/255.;O=vec4(c,al);}`;
   /* خطوط الضو */
   var VL = `#version 300 es
@@ -177,7 +181,7 @@
       g.uniformMatrix3fv(UG.M, false, [B[0][0], B[0][1], B[0][2], B[1][0], B[1][1], B[1][2], B[2][0], B[2][1], B[2][2]]);
       g.uniform3f(UG.S, sun[0] / sl, sun[1] / sl, sun[2] / sl); g.uniform3fv(UG.Q, A3); g.uniform3fv(UG.P, P4); g.uniform4fv(UG.Rg, Rg); g.uniform4fv(UG.Lv, Lv); g.uniform1f(UG.Go, go); g.uniform1f(UG.Rr, lerp(mob ? 58 : 84, mob ? 40 : 58, ss(.2, .5, p)));
       var vx = v.cx + v.R * dot(SD[0], B[0]), vy = v.cy - v.R * dot(SD[0], B[1]), ik = cl((p - .79) / .185, 0, 1), ir = ik > 0 ? Math.pow(ik, 1.8) * (Math.hypot(Math.max(vx, W - vx), Math.max(vy, H - vy)) + 190) + 4 : 0;
-      g.uniform4f(UG.Ir, vx * Px, vy * Px, ir * Px, Math.min(120, 10 + ir * .30) * Px); g.uniform1f(UG.Tp, lerp(.55, .22, ss(.1, .4, p))); g.uniform1f(UG.Fl, ss(.69, .80, p) * (1 - ss(.86, .97, p)));
+      g.uniform4f(UG.Ir, vx * Px, vy * Px, ir * Px, (18 + Math.min(ir, 620) * .13) * Px); g.uniform1f(UG.Wt, ss(.70, .785, p) * (1 - ss(.80, .845, p))); g.uniform1f(UG.Tp, lerp(.55, .22, ss(.1, .4, p))); g.uniform1f(UG.Fl, 1 - ss(.90, .985, p));
       if (sec._o !== (ir > 0)) { sec._o = ir > 0; sec.classList.toggle('is-open', ir > 0); }
       g.drawArrays(g.TRIANGLES, 0, 3);
       if (out > .01) {
