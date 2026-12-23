@@ -2,21 +2,22 @@
 (function () {
   var sec = document.getElementById('story'); if (!sec || !sec.classList.contains('vil')) return;
   var $ = function (q) { return sec.querySelector(q); }, $$ = function (q) { return [].slice.call(sec.querySelectorAll(q)); };
-  var stage = $('.v-stage'), cam = $('.v-cam'), dark = $('.v-dark'), pl = $('.v-plq'), nm = $('.v-name'), nm2 = $('.v-name2'), inp = $('#heroName'), steps = $$('.v-step'), hint = $('.v-hint'), shade = $('.v-shade');
+  var stage = $('.v-stage'), cam = $('.v-cam'), dark = $('.v-dark'), pl = $('.v-plq'), nm = $('.v-name'), nm2 = $('.v-name2'), inp = $('#heroName'), steps = $$('.v-step'), hint = $('.v-hint'), ink = $('.v-ink'), mar = $('.v-mar'), img = $('.v-cam img'), crop = 1;
   var calm = matchMedia('(prefers-reduced-motion: reduce)').matches; if (calm) sec.classList.add('is-calm');
-  var IW = 16 / 9, W = 0, H = 0, mob = false, secT = 0, secH = 1, cur = 0, aim = 0, last = 0, raf = 0, arrive = 1, stepNow = -1;
+  var IW = 16 / 9, W = 0, H = 0, mob = false, textX = 1e5, secT = 0, secH = 1, cur = 0, aim = 0, last = 0, raf = 0, arrive = 1, stepNow = -1;
   /* زوايا اللوحة بالصورة (نسبة من عرض الصورة وارتفاعها): فوق يسار، فوق يمين، تحت يمين، تحت يسار */
   var QUAD = [.5352, .5944, .6227, .5556, .6223, .7507, .5357, .8160], PW = 600, PH = 423;
   var cl = function (v) { return v < 0 ? 0 : v > 1 ? 1 : v; }, lerp = function (a, b, t) { return a + (b - a) * t; }, ss = function (a, b, v) { v = cl((v - a) / (b - a)); return v * v * v * (v * (v * 6 - 15) + 10); };
 
   function size() {
-    W = stage.clientWidth; H = stage.clientHeight; mob = W < 961 && W / H < 1.25; secT = sec.offsetTop; secH = Math.max(1, sec.offsetHeight - H); cam.style.width = '1000px'; cam.style.height = 1000 / IW + 'px'; paint();
+    W = stage.clientWidth; H = stage.clientHeight; mob = W < 961 && W / H < 1.25; secT = sec.offsetTop; textX = mob ? 1e5 : $('.v-text').offsetLeft; secH = Math.max(1, sec.offsetHeight - H); crop = /scene-m/.test(img.currentSrc) ? .78125 : 1; cam.style.width = 1000 * crop + 'px'; cam.style.height = 1000 / IW + 'px'; paint();
   }
   /* نقطة من الصورة (u,v) على نقطة من الشاشة (x,y) وعرض الصورة w */
   function keys() {
     var c = Math.max(H * IW, W);
     if (mob) { var h = Math.max(H * .56, W * 1.18), w = h * IW, y = H * .31; return [[.40, .53, W * .5, y, w], [.44, .57, W * .5, y, w * 1.22], [.577, .68, W * .5, y, w * 1.75]]; }
-    var x = W * .31, w0 = Math.max(H * IW * 1.02, (W - x) / .625); return [[.375, .50, x, H * .5, w0], [.44, .56, x, H * .5, w0 * 1.24], [.577, .68, x, H * .5, w0 * 1.9]];
+    var x = W * .31, w0 = Math.max(H * IW * 1.02, (W - x) / .625); /* طرف اللوحة ما بيلمس الكلام */ var free = function (u, w) { return Math.min(x, textX - 34 - (.6227 - u) * w); };
+    return [[.375, .50, free(.375, w0), H * .5, w0], [.44, .56, free(.44, w0 * 1.24), H * .5, w0 * 1.24], [.577, .68, x, H * .5, w0 * 1.9]];
   }
   function mix(a, b, t) { return a.map(function (v, i) { return i === 4 ? v * Math.pow(b[4] / v, t) : lerp(v, b[i], t); }); }
   function quad(q) {
@@ -31,7 +32,7 @@
     /* اللوحة: من مكانها بالصورة لقدّام الزبون */
     var f = ss(.54, .82, p), fw = mob ? Math.min(W - 36, 560, (H * .5 - 70) * PW / PH) : Math.min(W * .50, (H - 190) * PW / PH, 900), fh = fw * PH / PW, fx = v[2] - fw / 2, fy = (mob ? H * .315 : H * .52) - fh / 2, F = [fx, fy, fx + fw, fy, fx + fw, fy + fh, fx, fy + fh];
     var q = QUAD.map(function (z, i) { return i % 2 ? y + z * h : x + z * w; }), Q = q.map(function (z, i) { return lerp(z, F[i], f); });
-    pl.style.transform = quad(Q); pl.style.opacity = f > .002 || p > .3 ? 1 : 0; pl.classList.toggle('is-out', f > .35);
+    pl.style.transform = ink.style.transform = quad(Q); var on = ss(.18, .30, p), fly = cl(f * 5); ink.style.opacity = (on * (1 - fly)).toFixed(3); mar.style.opacity = fly.toFixed(3); pl.style.opacity = on.toFixed(3); pl.classList.toggle('is-out', f > .35);
     dark.style.opacity = (ss(.54, .80, p) * .80).toFixed(3);
     var s = p < .24 ? 0 : p > .29 && p < .55 ? 1 : p > .70 ? 2 : -2; if (calm) s = 2;
     if (s !== stepNow) { stepNow = s; steps.forEach(function (e, i) { e.classList.toggle('is-on', i === s); e.inert = i !== s; }); hint.classList.toggle('is-off', s !== 0); if (s === 2) shine(); }
@@ -55,6 +56,7 @@
 
   /* الكرة الأرضية بتنادي هون وهي بتفتح الدايرة */
   window.__village = { arrive: function (z) { if (arrive === z) return; arrive = z; paint(); }, seek: function (p) { cancelAnimationFrame(raf); raf = 0; cur = aim = p; paint(); }, show: show };
+  if (!img.complete) img.addEventListener('load', size);
   size(); scroll(); start(900); cur = aim; paint();
   addEventListener('scroll', scroll, { passive: true }); addEventListener('resize', function () { size(); scroll(); }); if (window.ResizeObserver) new ResizeObserver(function () { size(); scroll(); }).observe(document.body);
 })();

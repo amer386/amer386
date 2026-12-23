@@ -4,9 +4,11 @@
 .v-stage { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden; background: #0A2A2A; }
 .v-cam { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; }
 .v-cam img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.v-shade { position: absolute; inset: 0; background: linear-gradient(rgba(4, 26, 27, .66), transparent 130px), linear-gradient(to left, rgba(4, 27, 28, .97) 0, rgba(4, 27, 28, .90) 26%, rgba(4, 27, 28, .52) 40%, transparent 54%); }
+.v-shade { position: absolute; inset: 0; background: linear-gradient(rgba(4, 26, 27, .66), transparent 130px), linear-gradient(to left, #041B1C 0, rgba(4, 27, 28, .96) 24%, rgba(4, 27, 28, .74) 36%, rgba(4, 27, 28, .30) 45%, transparent 54%); }
 .v-dark { position: absolute; inset: 0; background: #04201F; opacity: 0; }
-.v-plq { position: absolute; left: 0; top: 0; width: 600px; height: 423px; transform-origin: 0 0; opacity: 0; will-change: transform; background: #F1F0EC url(../img/village/plaque.webp) 50% 50% / 100% 100%; font-family: var(--f-display); color: #2B2F31; line-height: 1.25; }
+.v-plq { position: absolute; left: 0; top: 0; width: 600px; height: 423px; transform-origin: 0 0; opacity: 0; will-change: transform; font-family: var(--f-display); color: #2B2F31; line-height: 1.25; }
+.v-mar { position: absolute; inset: 0; opacity: 0; background: #F1F0EC url(../img/village/plaque.webp) 50% 50% / 100% 100%; }
+.v-ink { position: absolute; left: 0; top: 0; width: 600px; height: 423px; transform-origin: 0 0; opacity: 0; will-change: transform; mix-blend-mode: multiply; background: url(../img/village/ink.webp) 50% 50% / 100% 100%; pointer-events: none; }
 .v-plq::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 3px; box-shadow: 0 30px 60px 6px rgba(0, 0, 0, .55); opacity: 0; transition: opacity .5s; }
 .v-plq.is-out::before { opacity: 1; }
 .v-plq span { position: absolute; text-align: center; white-space: nowrap; text-shadow: 0 1px 0 rgba(255, 255, 255, .95), 0 -.6px .6px rgba(0, 0, 0, .55); }
@@ -39,7 +41,7 @@
   .vil { height: 420vh; }
   .v-shade { background: linear-gradient(rgba(4, 26, 27, .70), transparent 100px), linear-gradient(to top, #06282A 40.5%, rgba(6, 40, 42, .80) 46%, transparent 57%); }
   .v-text { inset: calc(31% + max(28svh, 59vw) + 4px) 20px 0; width: auto; max-width: 600px; margin-inline: auto; align-items: start; }
-  .v-step h2 { font-size: clamp(1.8rem, 8.4vw, 2.9rem); } .v-step h2 b { display: inline; }
+  .v-step h2 { font-size: clamp(1.8rem, 8.4vw, 2.9rem); }
   .v-step p { margin: 8px 0 14px; font-size: 1.04rem; line-height: 1.75; }
   .v-list { margin-top: 12px; } .v-list div { padding: 11px 0; } .v-list dt, .v-list dd { font-size: 1.05rem; }
   .v-form { gap: 10px; } .v-form input { min-height: 58px; font-size: 1.15rem; } .v-form button { min-height: 56px; }
