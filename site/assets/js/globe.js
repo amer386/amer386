@@ -4,7 +4,7 @@
   var sec = document.getElementById('globe'); if (!sec) return;
   var $ = function (q) { return sec.querySelector(q); }, TH = window.THABAT, RAD = Math.PI / 180;
   var stage = $('.g-stage'), cv = $('.g-cv'), fall = $('.g-fall'), shade = $('.g-shade'), hint = $('.g-hint'), drop = $('.g-drop'), who = $('.g-who'), whoName = $('.g-who b'), menu = $('.g-menu'), h1 = $('.g-from'), steps = [].slice.call(sec.querySelectorAll('.g-step')), tags = [].slice.call(sec.querySelectorAll('.g-tag'));
-  var calm = matchMedia('(prefers-reduced-motion: reduce)').matches, well = document.querySelector('#story .t-art');
+  var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (calm) sec.classList.add('is-calm');
 
   /* ===== الأماكن ===== */
@@ -202,7 +202,7 @@
     var s = p < .13 ? 0 : p > .30 && p < .68 ? 1 : -2; if (s !== stepNow) { stepNow = s; steps.forEach(function (e, i) { e.classList.toggle('is-on', i === s); e.inert = i !== s; }); if (s !== 0) close(); }
     var gone = p > .985; if (stage._f !== gone) { stage._f = gone; stage.style.visibility = gone ? 'hidden' : 'visible'; }
     var so = 1 - ss(.74, .82, p); if (shade._f !== so) { shade._f = so; shade.style.opacity = so; }
-    if (well && !calm) { var z = lerp(.36, 1, 1 - Math.pow(1 - cl((p - .78) / .22, 0, 1), 2.6)); if (well._z !== z) { well._z = z; well.style.transform = z >= .9995 ? '' : 'scale(' + z.toFixed(4) + ')'; } }
+    if (!calm && window.__village) window.__village.arrive(cl((p - .78) / .215, 0, 1));
   }
   /* مقياس السرعة: إذا الإطارات طوّلت بنقيس وقت كرت الشاشة نفسه، وبس إذا هو التعبان بننزّل الدقة درجة */
   var probes = 0, dotpx = new Uint8Array(4);

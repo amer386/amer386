@@ -194,6 +194,7 @@
   <link rel="stylesheet" href="assets/css/booking.css">
   <link rel="stylesheet" href="assets/css/hero.css">
   <link rel="stylesheet" href="assets/css/globe.css">
+  <link rel="stylesheet" href="assets/css/village.css">
 </head>
 <body class="hero-dark">
 
@@ -261,51 +262,36 @@
       </div>
     </section>
 
-    <!-- ===== البئر: مجسّم ثلاثي الأبعاد بيلف مع النزول وبيكبر على اللوحة ===== -->
-    <section class="hero" id="story" aria-label="البئر واللوحة">
-      <div class="t-stage">
-        <div class="t-art">
-          <canvas class="t-cv" role="img" aria-label="مجسّم توضيحي لبئر ثبات الخير: لوحة رخامية وحنفيات ومضخة، والماسورة نازلة في طبقات الأرض حتى الماء"></canvas>
-          <picture><source media="(max-width: 760px)" srcset="assets/img/turn/m/00.webp"><img class="t-poster" src="assets/img/turn/d/00.webp" alt="" width="900" height="900" fetchpriority="high"></picture>
-          <div class="d-plaque" aria-hidden="true">
-            <span class="pl pl-title">بئر عميق</span>
-            <span class="pl pl-name"><span class="d-name is-empty">اسم من تحب</span></span>
-            <span class="pl pl-dua">نسأل الله أن يكتب لهم الأجر وأن يسقيهم من أنهار الجنة</span>
-            <canvas class="d-dust"></canvas>
-          </div>
-        </div>
-        <div class="t-text">
-          <div class="t-step is-on">
+    <!-- ===== البئر السطحي بالقرية: الكاميرا بتقرّب، واللوحة بتطلع للزبون يكتب عليها الاسم ===== -->
+    <section class="vil" id="story" aria-label="البئر واللوحة">
+      <div class="v-stage">
+        <div class="v-cam"><picture><source media="(max-width: 760px)" srcset="assets/img/village/scene-m.webp"><img src="assets/img/village/scene.webp" alt="تصميم توضيحي: بئر سطحي من ثبات الخير في قرية، وحوله أطفال يشربون ويملؤون الماء" width="2560" height="1440"></picture></div>
+        <div class="v-shade"></div><div class="v-dark"></div>
+        <div class="v-plq is-empty" aria-hidden="true"><span class="v-ttl">بئر سطحي</span><div class="v-nbox"><span class="v-name">اسم من تحب</span><span class="v-name2"></span></div><span class="v-ctry" data-b="country">قطر</span><span class="v-dua">نسأل الله أن يكتب لهم الأجر وأن يسقيهم من أنهار الجنة</span></div>
+        <div class="v-text">
+          <div class="v-step is-on">
             <h2>بئرٌ كامل… <b>باسم من تحب</b></h2>
-            <p>مضخة وحنفيات وقاعدة قوية، ولوحة رخامية تحمل الاسم الذي تختاره.</p>
+            <p>مضخة وقاعدة إسمنتية قوية، ولوحة رخامية تحمل الاسم الذي تختاره.</p>
           </div>
-          <div class="t-step">
-            <h2>نحفر… <b>حتى نصل إلى الماء</b></h2>
-            <dl class="t-list">
-              <div><dt>البئر السطحي</dt><dd>10 إلى 15 مترًا</dd></div>
-              <div><dt>البئر العميق</dt><dd>20 إلى 25 مترًا</dd></div>
-              <div><dt>البئر الارتوازي</dt><dd>50 إلى 60 مترًا</dd></div>
-            </dl>
-          </div>
-          <div class="t-step">
-            <h2>ونبنيه… <b>ليبقى</b></h2>
-            <dl class="t-list">
+          <div class="v-step">
+            <h2>نبنيه… <b>ليبقى</b></h2>
+            <dl class="v-list">
               <div><dt>الضمان</dt><dd>5 سنوات</dd></div>
               <div><dt>الصيانة</dt><dd>كل 6 أشهر</dd></div>
               <div><dt>التوثيق</dt><dd>صور وفيديو وموقع</dd></div>
             </dl>
           </div>
-          <div class="t-step">
+          <div class="v-step">
             <h2>اكتب الاسم… <b>وشاهده على الرخام</b></h2>
             <p>هذه لوحتك كما ستكون على البئر.</p>
-            <form class="d-form">
+            <form class="v-form">
               <input id="heroName" type="text" maxlength="60" autocomplete="off" enterkeyhint="done" aria-label="الاسم على اللوحة الرخامية" placeholder="مثال: والدي الغالي">
-              <div class="d-act"><button class="btn-lime" type="submit">احجز بئرك بهذا الاسم</button></div>
+              <button class="btn-lime" type="submit">احجز بئرك بهذا الاسم</button>
             </form>
           </div>
         </div>
-        <div class="t-hint">انزل ليدور البئر أمامك</div>
-        <p class="t-note">مجسّم توضيحي</p>
+        <div class="v-hint">انزل واقترب من البئر</div>
+        <p class="v-note">تصميم توضيحي</p>
       </div>
     </section>
 
@@ -763,8 +749,7 @@
   <script src="assets/js/countries.js"></script>
   <script src="assets/js/booking.js"></script>
   <script src="assets/js/globe.js"></script>
-  <script src="assets/js/turn.js"></script>
-  <script src="assets/js/hero.js"></script>
+  <script src="assets/js/village.js"></script>
   <script src="assets/js/main.js"></script>
   <!-- المجسّم الـ 3D متوقّف حالياً. لترجيعه: data-mode="3d" وفعّل السطر التالي -->
   <!-- <script type="module" src="assets/js/well3d.js"></script> -->

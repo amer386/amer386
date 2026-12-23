@@ -52,7 +52,7 @@
 .g-menu button[aria-pressed="true"] { background: var(--lime); border-color: var(--lime); color: #06282A; }
 
 /* مشهد البئر بيستنى تحت الكرة، وبيبين لما تختفي */
-.globe:not(.is-calm):not(.no-gl) + .hero { margin-top: -166vh; z-index: 1; }
+.globe:not(.is-calm):not(.no-gl) + .vil { margin-top: -166vh; z-index: 1; }
 
 body.hero-dark .nav:not(.is-solid) .nav-cta { background: rgba(3, 24, 26, .35); border: 1.5px solid rgba(255, 255, 255, .6); box-shadow: none; }
 body.hero-dark .nav:not(.is-solid) .nav-cta:hover { background: var(--lime); border-color: var(--lime); color: #06282A; }
