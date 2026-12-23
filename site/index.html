@@ -190,8 +190,8 @@
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/alexandria-basic.woff2?v=c1729c05" crossorigin>
   <link rel="preload" as="image" href="assets/img/earth-s.webp?v=e45fce08" media="(max-width: 649px)">
   <link rel="preload" as="image" href="assets/img/earth-l.webp?v=0c21daec" media="(min-width: 1301px)">
-  <link rel="stylesheet" href="assets/app.css?v=951bebb5">
-  <script src="assets/app.js?v=8a4b997d" defer></script>
+  <link rel="stylesheet" href="assets/app.css?v=648e5fda">
+  <script src="assets/app.js?v=26327cb5" defer></script>
 </head>
 <body class="hero-dark">
 
@@ -285,25 +285,16 @@
 
     <!-- ===== من نحن ===== -->
     <section class="about" id="about">
-      <div class="wrap about-grid">
-        <div class="reveal">
-          <h2>أنت تختار الأثر، ونحن نبنيه على الأرض</h2>
-          <p class="about-p">نحن من يحفر ويبني ويصوّر. لا وسيط بينك وبين مشروعك، وتراه يكبر أمامك وأنت في بيتك.</p>
-          <dl>
-            <div><dt>ضمان 5 سنوات</dt><dd>وصيانة دورية للبئر كل 6 أشهر.</dd></div>
-            <div><dt>توثيق كامل</dt><dd>صور وفيديو من الموقع، وموقع المشروع على الخريطة.</dd></div>
-            <div><dt>عقد وسند قبض</dt><dd>النوع والمبلغ والمدة مكتوبة قبل أن نبدأ.</dd></div>
-          </dl>
-        </div>
-        <figure class="reveal"><img src="assets/img/kids-cup.webp?v=a5dbcfb4" alt="طفلة تبتسم وبيدها كأس ماء" width="900" height="1117" loading="lazy" decoding="async"></figure>
+      <div class="wrap about-top reveal">
+        <h2>أنت تختار الأثر، ونحن نبنيه على الأرض</h2>
+        <p>نحن من يحفر ويبني ويصوّر. لا وسيط بينك وبين مشروعك، وتراه يكبر أمامك وأنت في بيتك.</p>
+      </div>
+      <div class="scenes">
+        <figure><img src="assets/img/scenes/s1.webp?v=b153fb82" alt="أطفال يضحكون حول مضخة ماء عند الغروب" width="1920" height="1080" loading="lazy" decoding="async"><figcaption>من قطرة إلى بئر</figcaption></figure>
+        <figure><img src="assets/img/scenes/s2.webp?v=a92ecb7b" alt="طفل يضحك والماء يتدفق على يديه" width="1920" height="1080" loading="lazy" decoding="async" class="is-side"><figcaption>ماء نقي على بُعد خطوات</figcaption></figure>
+        <figure><img src="assets/img/scenes/s3.webp?v=188e07c0" alt="مسجد نفّذته ثبات الخير" width="1920" height="1080" loading="lazy" decoding="async"><figcaption>ومسجد يجمع أهل القرية</figcaption></figure>
       </div>
     </section>
-
-    <div class="scenes">
-      <figure><img src="assets/img/scenes/s1.webp?v=b153fb82" alt="أطفال يضحكون حول مضخة ماء عند الغروب" width="1920" height="1080" loading="lazy" decoding="async"><figcaption>من قطرة إلى بئر</figcaption></figure>
-      <figure><img src="assets/img/scenes/s2.webp?v=a92ecb7b" alt="طفل يضحك والماء يتدفق على يديه" width="1920" height="1080" loading="lazy" decoding="async" class="is-side"><figcaption>ماء نقي على بُعد خطوات</figcaption></figure>
-      <figure><img src="assets/img/scenes/s3.webp?v=188e07c0" alt="مسجد نفّذته ثبات الخير" width="1920" height="1080" loading="lazy" decoding="async"><figcaption>ومسجد يجمع أهل القرية</figcaption></figure>
-    </div>
 
     <!-- ===== من أرض الواقع: صور وفيديوهات حقيقية ===== -->
     <section class="real" id="real">
@@ -337,7 +328,6 @@
         <header class="sec-head reveal">
           <p class="eyebrow">كيف نعمل</p>
           <h2>تتابع مشروعك <em>خطوةً بخطوة</em></h2>
-          <p class="sec-lede">لا وسطاء. نشرف على التنفيذ بأنفسنا، وتصلك كل خطوة موثّقة.</p>
         </header>
 
         <ol class="steps" id="steps">
@@ -362,20 +352,11 @@
           <p class="sec-lede">السعر نفسه في كل أماكن الحفر. ولكل بئر صيانة دورية كل 6 أشهر، ولوحة رخامية باسم صاحبه.</p>
         </header>
 
-        <div class="country-row reveal">
-          <span id="cLabel1">أين تقيم؟ نعرض لك السعر بعملتك</span>
-          <div class="pills" role="group" aria-labelledby="cLabel1">
-            <button class="pill" type="button" data-country="us" aria-pressed="true">أمريكا</button>
-            <button class="pill" type="button" data-country="eu" aria-pressed="false">أوروبا</button>
-            <button class="pill" type="button" data-country="om" aria-pressed="false">عُمان</button>
-            <button class="pill" type="button" data-country="ae" aria-pressed="false">الإمارات</button>
-            <button class="pill" type="button" data-country="qa" aria-pressed="false">قطر</button>
-            <button class="pill" type="button" data-country="jo" aria-pressed="false">الأردن</button>
-          </div>
-        </div>
+        <p class="price-for reveal"><label for="wellsCountry">الأسعار حسب بلدك</label>
+          <select id="wellsCountry" data-country-list><option value="qa">قطر</option><option value="ae">الإمارات</option><option value="om">عُمان</option><option value="jo">الأردن</option><option value="us">أمريكا</option><option value="eu">أوروبا</option></select></p>
 
-        <div class="wells">
-          <article class="well-card reveal">
+        <div class="wells reveal" role="group" aria-label="أنواع الآبار">
+          <article class="well-card">
             <img class="wc-img" src="assets/img/surface-well.webp?v=afc40efc" alt="مجسّم البئر السطحي: مضخة يدوية على قاعدة إسمنتية ولوحة رخامية" width="800" height="502" loading="lazy" decoding="async">
             <div class="wc-top">
               <h3>البئر السطحي</h3>
@@ -388,6 +369,7 @@
               <li><span>العمر الافتراضي</span><b>15 إلى 20 سنة</b></li>
               <li><span>مدة التنفيذ</span><b>15 إلى 20 يومًا</b></li>
             </ul>
+            <p class="includes">مضخة يدوية، قاعدة إسمنتية قوية، لوحة رخامية، صيانة دورية.</p>
             <div class="gal" aria-label="صور من آبار سطحية نفّذناها">
               <p class="gal-title">صور من آبار سطحية نفّذناها</p>
               <div class="gal-row">
@@ -396,10 +378,10 @@
                 <button class="gal-thumb" type="button" data-full="assets/img/real/well-03.webp?v=2cf655bc" data-cap="أثناء الحفر"><img src="assets/img/real/well-03.webp?v=2cf655bc" alt="أثناء الحفر" loading="lazy" decoding="async"></button>
               </div>
             </div>
-            <a class="btn btn-ghost btn-block" href="#book" data-pick="البئر السطحي" data-book="0">احجز هذا البئر</a>
+            <a class="btn btn-ghost btn-block" href="#book" data-book="0">احجز هذا البئر</a>
           </article>
 
-          <article class="well-card reveal">
+          <article class="well-card">
             <img class="wc-img" src="assets/img/deep-well.webp?v=d8369d24" alt="مجسّم البئر العميق: جدار بحنفيتين ومضخة يدوية ومضخة كهربائية" width="800" height="638" loading="lazy" decoding="async">
             <div class="wc-top">
               <h3>البئر العميق</h3>
@@ -421,10 +403,10 @@
                 <button class="gal-thumb" type="button" data-full="assets/img/real/well-05.webp?v=2d190baa" data-cap="بناء القاعدة"><img src="assets/img/real/well-05.webp?v=2d190baa" alt="بناء القاعدة" loading="lazy" decoding="async"></button>
               </div>
             </div>
-            <a class="btn btn-ghost btn-block" href="#book" data-pick="البئر العميق" data-book="1">احجز هذا البئر</a>
+            <a class="btn btn-ghost btn-block" href="#book" data-book="1">احجز هذا البئر</a>
           </article>
 
-          <article class="well-card well-featured reveal">
+          <article class="well-card well-featured">
             <span class="badge">يسقي منطقة كاملة</span>
             <img class="wc-img" src="assets/img/artesian-well.webp?v=392b242d" alt="مجسّم البئر الارتوازي: خزان مياه وحنفيات ومقاعد إسمنتية" width="800" height="491" loading="lazy" decoding="async">
             <div class="wc-top">
@@ -448,7 +430,7 @@
                 <button class="gal-thumb" type="button" data-full="assets/video/artesian-done.webp?v=f5ea6c53" data-cap="اللمسات الأخيرة" data-video="assets/video/artesian-done.mp4?v=e18f669c"><img src="assets/video/artesian-done.webp?v=f5ea6c53" alt="اللمسات الأخيرة" loading="lazy" decoding="async"></button>
               </div>
             </div>
-            <a class="btn btn-block" href="#book" data-pick="البئر الارتوازي" data-book="2">احجز هذا البئر</a>
+            <a class="btn btn-block" href="#book" data-book="2">احجز هذا البئر</a>
           </article>
         </div>
       </div>
@@ -514,20 +496,17 @@
             </figure>
 
             <div class="summary" aria-live="polite">
-              <dl>
-                <div><dt>نوع البئر</dt><dd data-b="well">البئر السطحي</dd></div>
-                <div><dt>يخدم يوميًا</dt><dd data-b="serve">10 إلى 15 شخصًا</dd></div>
-                <div><dt>الاسم</dt><dd data-b="name">لم يُكتب بعد</dd></div>
-                <div><dt>مكان التنفيذ</dt><dd data-b="site">اختاروا لي المكان</dd></div>
-                <div><dt>مدة التنفيذ</dt><dd data-b="days">15 إلى 20 يومًا</dd></div>
-              </dl>
-              <p class="sum-price"><b data-b="price">220</b> <span data-b="cur">دولار</span></p>
-              <p class="sum-inc">يشمل اللوحة الرخامية، والصيانة كل 6 أشهر، وضمان 5 سنوات.</p>
+              <div class="sum-top">
+                <b class="sum-well" data-b="well">البئر السطحي</b>
+                <p class="sum-price"><b data-b="price">220</b> <span data-b="cur">دولار</span></p>
+              </div>
+              <p class="sum-meta">يخدم <span data-b="serve">10 إلى 15 شخصًا</span> يوميًا، وجاهز خلال <span data-b="days">15 إلى 20 يومًا</span></p>
               <a class="btn-lime" id="bookWa" href="https://wa.me/17874269290" target="_blank" rel="noopener">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3Z"/></svg>
                 أرسل الحجز على واتساب
               </a>
               <p class="sum-wa">واتساب <span data-b="country">أمريكا</span>: <span dir="ltr" data-b="wa">+1 (787) 426-9290</span></p>
+              <p class="sum-inc">يشمل اللوحة الرخامية، والصيانة كل 6 أشهر، وضمان 5 سنوات.</p>
               <p class="sum-inc">لا دفع في هذه الخطوة. نؤكد معك الطلب وطريقة الدفع، ثم نرسل العقد وسند القبض.</p>
               <a class="sum-ask" id="bookAsk" href="https://wa.me/17874269290" target="_blank" rel="noopener">لدي سؤال قبل الحجز</a>
             </div>
@@ -588,24 +567,16 @@
                 <button class="gal-thumb" type="button" data-full="assets/img/mosques/mosque-5.webp?v=aaeb15df" data-cap="الفرش والسجاد"><img src="assets/img/mosques/mosque-5.webp?v=aaeb15df" alt="الفرش والسجاد" loading="lazy" decoding="async"></button>
               </div>
             </div>
-            <a class="btn btn-block" href="#contact" id="mosqueCta" data-pick="مسجد 60 م²">اطلب هذا المسجد</a>
+            <a class="btn btn-block" href="https://wa.me/96871186862" id="mosqueCta" target="_blank" rel="noopener">اطلب هذا المسجد على واتساب</a>
           </div>
         </div>
-      </div>
-    </section>
-
-    <!-- ===== حديث ===== -->
-    <section class="quote">
-      <div class="wrap reveal">
-        <span class="drop" aria-hidden="true"></span>
-        <blockquote>«أفضل الصدقة سقي الماء»</blockquote>
-        <p class="quote-src">حديث شريف</p>
       </div>
     </section>
 
     <!-- ===== تخيّل + أوراقنا ===== -->
     <section class="imagine">
       <div class="wrap reveal">
+        <p class="imagine-q">«أفضل الصدقة سقي الماء» <span>حديث شريف</span></p>
         <p class="imagine-t">تخيّل طفلًا يشرب ماءً نقيًا كل يوم… <em>من بئر عليه اسم أمك.</em></p>
         <a class="btn-lime" href="#book">احجز بئرًا باسمها</a>
       </div>
@@ -624,10 +595,11 @@
 
     <!-- ===== أسئلة ===== -->
     <section class="section" id="faq">
-      <div class="wrap narrow">
+      <div class="wrap faq-grid">
         <header class="sec-head reveal">
           <p class="eyebrow">أسئلة</p>
           <h2>قبل أن تطلب</h2>
+          <p class="faq-more"><a href="/faq.html">كل الأسئلة الشائعة عن حفر الآبار وبناء المساجد ←</a></p>
         </header>
         <div class="faq">
           <details class="reveal">
@@ -651,55 +623,24 @@
             <p>نحن. جميع الآبار تخضع لصيانة دورية كل 6 أشهر.</p>
           </details>
         </div>
-        <p class="faq-more reveal"><a href="/faq.html">كل الأسئلة الشائعة عن حفر الآبار وبناء المساجد ←</a></p>
       </div>
     </section>
 
     <!-- ===== التواصل ===== -->
     <section class="cta" id="contact">
-      <div class="wrap cta-grid">
-        <div class="cta-copy reveal">
-          <p class="eyebrow">اطلب مشروعك</p>
+      <div class="wrap cta-grid reveal">
+        <div><p class="eyebrow">تواصل معنا</p>
           <h2>كن سببًا <em>بقطرة أمل</em></h2>
-          <p class="sec-lede">اختر المشروع وراسلنا عبر واتساب، وسنتواصل معك لترتيب العقد والتفاصيل.</p>
-          <ul class="contact-list">
-            <li><span>🇴🇲 عُمان</span><a href="https://wa.me/96871186862" dir="ltr">+968 7118 6862</a></li>
-            <li><span>🇦🇪 الإمارات</span><a href="https://wa.me/971566511795" dir="ltr">+971 56 651 1795</a></li>
-            <li><span>🇯🇴 الأردن</span><a href="https://wa.me/962799727070" dir="ltr">+962 79 972 7070</a></li>
-            <li><span>🇶🇦 قطر</span><a href="https://wa.me/97471568596" dir="ltr">+974 7156 8596</a></li>
-            <li><span>🇺🇸 أمريكا</span><a href="https://wa.me/17874269290" dir="ltr">+1 (787) 426-9290</a></li>
-            <li><span>البريد</span><a href="mailto:thabatproject1@gmail.com" dir="ltr">thabatproject1@gmail.com</a></li>
-            <li><span>إنستغرام</span><a href="https://instagram.com/thabat.elkhair" dir="ltr">@thabat.elkhair</a></li>
-          </ul>
-        </div>
-
-        <form class="order reveal" id="orderForm" novalidate>
-          <label class="field">
-            <span>المشروع</span>
-            <select id="fProject" name="project">
-              <option>البئر السطحي</option>
-              <option>البئر العميق</option>
-              <option selected>البئر الارتوازي</option>
-              <option>مسجد 60 م²</option>
-              <option>مسجد 80 م²</option>
-              <option>مسجد 100 م²</option>
-              <option>مسجد 120 م²</option>
-            </select>
-          </label>
-          <label class="field">
-            <span>الاسم</span>
-            <input id="fName" name="name" type="text" autocomplete="name" placeholder="اسمك الكريم">
-          </label>
-          <label class="field">
-            <span>الاسم على اللوحة (اختياري)</span>
-            <input id="fPlaque" name="plaque" type="text" placeholder="مثلًا: صدقة عن الوالدين">
-          </label>
-          <button class="btn btn-block btn-wa" type="submit">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3Z"/></svg>
-            أرسل الطلب على واتساب
-          </button>
-          <p class="form-note">يفتح الزر واتساب برسالة جاهزة تتضمن طلبك، ولا يُحفظ أي شيء على الموقع.</p>
-        </form>
+          <p class="sec-lede">راسل واتساب بلدك، ونرتب معك العقد والتفاصيل.</p></div>
+        <ul class="contact-list">
+          <li><a href="https://wa.me/97471568596"><span>🇶🇦 قطر</span><b dir="ltr">+974 7156 8596</b></a></li>
+          <li><a href="https://wa.me/971566511795"><span>🇦🇪 الإمارات</span><b dir="ltr">+971 56 651 1795</b></a></li>
+          <li><a href="https://wa.me/96871186862"><span>🇴🇲 عُمان</span><b dir="ltr">+968 7118 6862</b></a></li>
+          <li><a href="https://wa.me/962799727070"><span>🇯🇴 الأردن</span><b dir="ltr">+962 79 972 7070</b></a></li>
+          <li><a href="https://wa.me/17874269290"><span>🇺🇸 أمريكا وأوروبا</span><b dir="ltr">+1 (787) 426-9290</b></a></li>
+          <li><a href="https://instagram.com/thabat.elkhair"><span>إنستغرام</span><b dir="ltr">@thabat.elkhair</b></a></li>
+          <li class="is-mail"><a href="mailto:thabatproject1@gmail.com"><span>البريد</span><b dir="ltr">thabatproject1@gmail.com</b></a></li>
+        </ul>
       </div>
     </section>
     <dialog class="lightbox" id="lightbox" aria-label="عرض الصورة">

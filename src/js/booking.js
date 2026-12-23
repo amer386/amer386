@@ -29,7 +29,8 @@
     $('#bookWa').href = link(c.wa, 'السلام عليكم، أرغب في حجز ' + w.name + '\nالاسم على اللوحة: ' + (st.name || 'أحدده معكم') +
       '\nمكان التنفيذ: ' + S[st.s] + '\nبلدي: ' + c.label + '\nالسعر: ' + price + ' ' + c.cur);
     $('#bookAsk').href = link(c.wa, 'السلام عليكم، لدي سؤال عن حفر بئر');
-    T.current = c; /* فورم "اطلب مشروعك" بيبعت على نفس الرقم */
+    $$('[data-country-list]').forEach(function (e) { e.value = st.c; });
+    T.current = c; /* زر المسجد بيبعت على نفس الرقم */
   }
   function on(attr, key, num) {
     $$('[' + attr + ']').forEach(function (e) {
@@ -39,10 +40,21 @@
   /* الكرة الأرضية فوق والحجز تحت على نفس البلد دايماً */
   T.set = function (c) { if (!C[c]) return; st.c = c; render(); document.dispatchEvent(new CustomEvent('thabat:country', { detail: c })); };
   $$('[data-country]').forEach(function (e) { e.addEventListener('click', function () { T.set(e.getAttribute('data-country')); }); });
+  $$('[data-country-list]').forEach(function (e) { e.addEventListener('change', function () { T.set(e.value); }); });
   on('data-well', 'w', true); on('data-site', 's', true);
   $$('[data-book]').forEach(function (e) { e.addEventListener('click', function () { st.w = +e.getAttribute('data-book'); render(); }); });
   $('#bookName').addEventListener('input', function (e) { st.name = e.target.value.trim(); render(); });
   render();
+
+  /* على التلفون: البئر اللي الزبون بيسحب عليه بيصير هو المختار، فبيطلع سعره بالشريط وبالحجز */
+  var row = $('.wells'), cards = $$('.well-card'), pulled = false;
+  if (row && 'IntersectionObserver' in window) {
+    row.addEventListener('scroll', function () { pulled = true; }, { passive: true });
+    var front = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (pulled && e.isIntersecting && row.scrollWidth > row.clientWidth + 40) { st.w = cards.indexOf(e.target); render(); } });
+    }, { root: row, threshold: .75 });
+    cards.forEach(function (c) { front.observe(c); });
+  }
 
   /* شريط الحجز بالتلفون: بيطلع من قسم الآبار ونازل، وبيختفي عند قسم الحجز والتواصل */
   var bar = $('#bookBar'), seen = { wells: false }, hide = {};

@@ -1,5 +1,5 @@
 /* مشهد القرية */
-.vil { position: relative; height: 360vh; background: #06282A; color: #fff; }
+.vil { position: relative; height: 240vh; background: #06282A; color: #fff; }
 .vil.is-calm { height: auto; }
 .v-stage { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden; overflow: clip; background: #0A2A2A; }
 .v-cam { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; }
@@ -20,7 +20,6 @@
 .v-hint { position: absolute; bottom: 22px; left: 31vw; transform: translateX(-50%); padding: 9px 20px; border-radius: 99px; background: rgba(4, 26, 27, .74); font-size: 1rem; font-weight: 600; white-space: nowrap; transition: opacity .4s; } .v-hint.is-off { opacity: 0; }
 
 @media (max-width: 960px) and (max-aspect-ratio: 5/4) {
-  .vil { height: 340vh; }
   .v-go { display: flex; justify-content: center; margin-top: 16px; min-height: 56px; }
   .v-shade { background: linear-gradient(rgba(4, 26, 27, .70), transparent 100px), linear-gradient(to top, #06282A 40.5%, rgba(6, 40, 42, .80) 46%, transparent 57%); }
   .v-text { inset: calc(31% + max(28svh, min(59vw, 38svh)) + 4px) 20px 0; width: auto; max-width: 600px; margin-inline: auto; align-items: start; }

@@ -3,14 +3,12 @@
 
 /* خلفيات الأقسام: أبيض مع لمسة خضرا خفيفة بدل البيج. الافتتاحية بتضل مثل ما هي */
 body { --bg: #FBFDFA; --line: rgba(38, 117, 62, .14); background: #FBFDFA; }
-.section, .cta, .quote, .real {
+.section, .cta, .real {
   background: radial-gradient(60% 50% at 100% 0%, rgba(143, 212, 104, .16), transparent 70%), radial-gradient(50% 40% at 0% 100%, rgba(156, 205, 213, .18), transparent 70%), #FBFDFA;
 }
 .nav.is-solid { background: rgba(251, 253, 250, .97); }
 .foot { background: linear-gradient(180deg, transparent, var(--mint)); border-top-color: rgba(38, 117, 62, .18); }
 .foot-offices { border-top-color: rgba(38, 117, 62, .18); }
-.order { background: #fff; border-color: rgba(38, 117, 62, .16); }
-.field input, .field select { background: #F6FAF4; border-color: rgba(38, 117, 62, .22); }
 .size { background: #fff; }
 .gal-title { color: var(--leaf); }
 .gal-thumb { background: var(--mint); }
@@ -23,7 +21,6 @@ body { --bg: #FBFDFA; --line: rgba(38, 117, 62, .14); background: #FBFDFA; }
 .pill[aria-pressed="true"] { background: var(--teal); border-color: var(--teal); color: #fff; }
 .btn-lime:focus-visible, .pill:focus-visible, .pick:focus-visible, .book-input:focus { outline: 3px solid #2F8A4A; outline-offset: 2px; }
 
-.country-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin: -8px 0 30px; font-weight: 700; }
 .price-local { direction: rtl; display: flex; align-items: baseline; gap: 8px; }
 .price-local b { font-weight: 800; }
 .price-local span { font-size: 1.05rem; color: var(--leaf); vertical-align: baseline; margin: 0; letter-spacing: 0; }
@@ -58,10 +55,6 @@ body { --bg: #FBFDFA; --line: rgba(38, 117, 62, .14); background: #FBFDFA; }
 .pl-site { top: 89.9%; right: 23.5%; font-size: 2.6cqi; color: #0B7286; }
 
 .summary { background: var(--deep); color: #fff; border-radius: 28px; padding: 28px; }
-.summary dl { margin: 0; display: grid; gap: 8px; }
-.summary dl div { display: flex; justify-content: space-between; gap: 14px; }
-.summary dt { color: #CFE4E6; }
-.summary dd { margin: 0; font-weight: 700; text-align: left; overflow-wrap: anywhere; }
 .sum-price { margin: 18px 0 6px; padding-top: 16px; border-top: 1px solid #25565F; display: flex; align-items: baseline; gap: 10px; font-weight: 700; color: #CFE4E6; }
 .sum-price b { font: 800 2.9rem/1.1 var(--f-display); color: #fff; }
 .sum-inc { font-size: .95rem; color: #CFE4E6; }

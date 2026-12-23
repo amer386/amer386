@@ -1,4 +1,4 @@
-/* الحركة والتفاعل بباقي الصفحة: السكرول الناعم، الشريط اللي فوق، المعرض، المساجد، النموذج، وعارض الصور */
+/* الحركة والتفاعل بباقي الصفحة: السكرول الناعم، الشريط اللي فوق، المعرض، المساجد، وعارض الصور */
 import Lenis from 'lenis';
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -127,25 +127,20 @@ if (!calm) {
   $$('video', reel).forEach(v => play.observe(v));
 }
 
-/* ===== المساجد: اختيار المساحة ===== */
+/* ===== المساجد: اختيار المساحة، والزر بيفتح واتساب بلد الزبون والطلب مكتوب ===== */
 const mSize = $('#mSize'), mUsd = $('#mUsd'), mAed = $('#mAed'), mCta = $('#mosqueCta');
+const mosqueLink = () => {
+  const c = window.THABAT.current;
+  mCta.href = `https://wa.me/${c.wa}?text=${encodeURIComponent(`السلام عليكم، أرغب في بناء مسجد مع ثبات\nالمساحة: ${mSize.textContent} م²\nبلدي: ${c.label}`)}`;
+};
 $$('.size').forEach(btn => btn.addEventListener('click', () => {
   $$('.size').forEach(b => { b.classList.toggle('is-on', b === btn); b.setAttribute('aria-selected', b === btn); });
   [mSize, mUsd, mAed].forEach(el => { el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); });
   mSize.textContent = btn.dataset.m2; mUsd.textContent = btn.dataset.usd; mAed.textContent = btn.dataset.aed;
-  mCta.dataset.pick = `مسجد ${btn.dataset.m2} م²`;
+  mosqueLink();
 }));
-
-/* ===== أزرار "اطلب" بتختار المشروع بالنموذج، والنموذج بيفتح واتساب برسالة جاهزة ===== */
-const fProject = $('#fProject');
-document.addEventListener('click', e => { const a = e.target.closest('[data-pick]'); if (a) fProject.value = a.dataset.pick; });
-$('#orderForm').addEventListener('submit', e => {
-  e.preventDefault();
-  const name = $('#fName').value.trim(), plaque = $('#fPlaque').value.trim();
-  const lines = ['السلام عليكم، أرغب في طلب مشروع مع ثبات:', `المشروع: ${fProject.value}`, name && `الاسم: ${name}`, plaque && `الاسم على اللوحة: ${plaque}`].filter(Boolean);
-  const to = (window.THABAT.current || { wa: '96871186862' }).wa; /* رقم دولة الزبون */
-  window.open(`https://wa.me/${to}?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener');
-});
+document.addEventListener('thabat:country', mosqueLink);
+mosqueLink();
 
 /* ===== عارض الصور: ضغطة على صورة بتفتحها كبيرة، مع التالي والسابق ===== */
 const lb = $('#lightbox');

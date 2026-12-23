@@ -1,0 +1,138 @@
+/* صفحة أقصر: نفس الشكل، بس الزبون بينزل أقل. هاد الملف آخر واحد، فبيسبق اللي قبله */
+
+.section, .cta, .book, .imagine { padding: 72px 0; }
+.real { padding: 60px 0 44px; }
+.papers { padding: 44px 0; }
+.sec-head { max-width: 760px; margin-bottom: 30px; }
+.sec-head h2 { text-wrap: balance; }
+.reel { scroll-padding-inline: max(16px, (100% - 1160px) / 2); }
+.real-head .sec-head, .reel-nav { margin-bottom: 20px; }
+.eyebrow { margin-bottom: 8px; }
+.sec-lede { margin-top: 10px; }
+.foot { padding-top: 32px; }
+
+/* من نحن، والمشاهد تحته بصف واحد */
+.about { padding: 84px 0 0; }
+.about-top { display: grid; grid-template-columns: 1.1fr 1fr; gap: 14px 60px; align-items: end; margin-bottom: 34px; }
+.about h2 { font-size: clamp(2rem, 3.3vw, 3rem); }
+.about-top p { font-size: 1.18rem; line-height: 1.9; color: #2B474E; }
+.scenes { padding-bottom: 64px; }
+.scenes figure { height: min(50vh, 400px); }
+
+/* الآبار: مواصفات بمربعين بدل أربع أسطر */
+.price-for { display: flex; align-items: center; gap: 12px; margin: -8px 0 24px; font-weight: 700; }
+.price-for select { -webkit-appearance: none; appearance: none; min-height: 48px; padding: 6px 22px 6px 46px; border: 2px solid #B5D0B4; border-radius: 99px; font: 700 1rem var(--f-body); color: var(--ink); cursor: pointer; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='%2326753E' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") left 16px center / 20px no-repeat; }
+.price-for select:focus-visible { outline: 3px solid #2F8A4A; outline-offset: 2px; }
+.wells { align-items: stretch; }
+.well-card { display: flex; flex-direction: column; padding: 22px; }
+.well-card .wc-img { height: 160px; width: 100%; margin: 0 0 12px; }
+.well-card .depth-bar { height: 44px; }
+.well-card .price { margin: 2px 0 14px; font-size: 2.4rem; }
+.specs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px; }
+.specs li { display: grid; gap: 0; padding: 0; border: 0; font-size: .92rem; line-height: 1.6; }
+.specs li b { font-size: 1.02rem; }
+.well-card .includes { margin-bottom: 12px; }
+.well-card .note { align-self: flex-start; margin-bottom: 14px; }
+.well-card .gal { margin-top: auto; }
+
+/* الحجز: ملخص قصير، النوع والسعر جنب بعض */
+.book-form { gap: 26px; }
+.bk h3 { margin-bottom: 12px; }
+.sum-top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 16px; }
+.sum-well { font: 700 1.3rem/1.5 var(--f-display); color: #fff; }
+.sum-meta { color: #CFE4E6; }
+.sum-price { margin: 0; padding: 0; border: 0; white-space: nowrap; }
+.sum-price b { font-size: 2.5rem; }
+.sum-inc + .sum-inc { margin-top: 6px; }
+
+/* المسجد */
+.mosque-card { padding: 28px; }
+
+/* تخيّل، والحديث فوقها */
+.imagine-q { margin-bottom: 14px; font: 600 1.2rem/1.7 var(--f-display); color: var(--leaf); }
+.imagine-q span { font: 600 .95rem var(--f-body); color: #3C5860; margin-inline-start: 6px; }
+.imagine-t { font-size: clamp(1.7rem, 3.4vw, 2.7rem); margin-bottom: 22px; }
+
+/* الأسئلة: العنوان جنبها */
+.faq-grid { display: grid; grid-template-columns: 1fr 1.9fr; gap: 20px 60px; align-items: start; }
+.faq { gap: 8px; }
+.faq summary { padding: 15px 0; }
+.faq-more { margin-top: 14px; text-align: start; }
+
+/* التواصل: كل بلد ورقمه */
+.cta-grid { grid-template-columns: 1fr 1.7fr; gap: 24px 60px; }
+.cta h2 { font-size: clamp(2rem, 3.6vw, 3rem); }
+.contact-list { margin: 0; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.contact-list li { display: block; }
+.contact-list a { display: grid; padding: 12px 18px; border: 1px solid rgba(38, 117, 62, .16); border-radius: 18px; background: #fff; transition: border-color .3s; }
+.contact-list a:hover { border-color: #2F8A4A; text-decoration: none; }
+.contact-list a:focus-visible { outline: 3px solid #2F8A4A; outline-offset: 2px; }
+.contact-list span { width: auto; font: 600 .95rem/1.6 var(--f-body); }
+.contact-list b { font: 600 1.05rem/1.6 var(--f-display); text-align: right; }
+.is-mail { grid-column: 1 / -1; }
+
+/* كيف نعمل: صف واحد على الكمبيوتر */
+@media (min-width: 961px) {
+  .steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 26px; max-width: none; }
+  .steps::before { content: ""; position: absolute; top: 25px; right: 26px; left: calc(20% - 47px); height: 2px; background: var(--gold); opacity: .4; }
+  .steps-line { display: none; }
+  .step { display: block; padding: 0; }
+  .step-n { width: 52px; height: 52px; }
+  .step h3 { font-size: 1.14rem; margin-top: 16px; }
+  .step p { font-size: .98rem; }
+}
+
+@media (max-width: 960px) {
+  .about-top, .faq-grid, .cta-grid { grid-template-columns: 1fr; }
+  .contact-list { grid-template-columns: 1fr 1fr; }
+  .step { gap: 16px; padding: 8px 0; }
+  .step-n { width: 44px; height: 44px; font-size: 1.05rem; }
+  .steps-line { right: 20px; top: 22px; bottom: 22px; height: calc(100% - 44px); }
+  .step h3 { font-size: 1.14rem; margin-top: 6px; }
+  .step p { margin-top: 0; font-size: .97rem; line-height: 1.65; }
+  /* الآبار بتنسحب يمين ويسار، وطرف البئر الثاني بضل مبيّن */
+  .wells { display: flex; gap: 12px; max-width: none; margin-inline: -16px; padding: 16px 16px 26px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .wells::-webkit-scrollbar { display: none; }
+  .well-card { flex: 0 0 min(84%, 380px); scroll-snap-align: center; }
+  .well-card:hover { transform: none; }
+}
+
+@media (max-width: 760px) {
+  .section, .cta, .book, .imagine { padding: 48px 0; }
+  .real { padding: 40px 0 28px; }
+  .papers { padding: 34px 0; }
+  .sec-head { margin-bottom: 22px; }
+  .sec-head h2 { font-size: 1.8rem; }
+  .about { padding: 56px 0 0; }
+  .about-top { margin-bottom: 20px; }
+  .about h2 { font-size: 1.9rem; }
+  .about-top p { font-size: 1.08rem; line-height: 1.8; }
+  /* المشاهد بتنسحب يمين ويسار */
+  .scenes { flex-direction: row; gap: 10px; padding: 0 16px 40px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .scenes::-webkit-scrollbar { display: none; }
+  .scenes figure, .scenes figure:first-child, .scenes:hover figure { flex: 0 0 82%; height: 52vw; scroll-snap-align: center; border-radius: 22px; }
+  .scenes figcaption { padding: 60px 20px 16px; font-size: 1.25rem; }
+  .reel-item { height: 330px; }
+  .well-card { padding: 18px; }
+  .well-card .wc-img { height: 140px; }
+  .well-card .gal-thumb { aspect-ratio: 4 / 3; }
+  .book-grid { gap: 26px; }
+  .summary { padding: 22px 18px; }
+  .sum-price b { font-size: 2.1rem; }
+  .mosque-card { gap: 14px; padding: 20px; }
+  .mosque-art { display: none; }
+  .mosque-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 14px; }
+  .mosque-price .price { margin: 0; font-size: 2.3rem; }
+  .checks { grid-template-columns: 1fr 1fr; gap: 8px 10px; }
+  .checks li { font-size: .92rem; line-height: 1.5; }
+  .mosque-card .gal { min-width: 0; }
+  .mosque-card .gal-row { display: flex; margin-inline: -20px; padding-inline: 20px; overflow-x: auto; scrollbar-width: none; }
+  .mosque-card .gal-row::-webkit-scrollbar { display: none; }
+  .mosque-card .gal-thumb, .mosque-card .gal-thumb:nth-child(n+4) { flex: 0 0 108px; aspect-ratio: 4 / 3; }
+  .papers-grid { gap: 18px; }
+  .papers ul { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .papers li b { font-size: 1rem; }
+  .papers li span { font-size: .88rem; line-height: 1.6; }
+  .contact-list a { padding: 10px 12px; }
+  .contact-list b { font-size: .95rem; }
+}
