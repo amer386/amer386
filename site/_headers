@@ -1,11 +1,12 @@
 # حماية الموقع. المتصفح بيطبّق هاي القواعد عند كل زائر:
 # - تشفير إجباري (https)
 # - بس ملفات الموقع نفسه بتشتغل. أي كود أو ستايل من برّا، أو مكتوب جوّا الصفحة، بينمنع
+#   الاستثناء الوحيد: بيكسل ميتا بصفحة الحجز (connect.facebook.net و www.facebook.com)، وكوده بملف assets/pixel.js
 # - ما حدا بيقدر يعرض الموقع جوّا موقع ثاني، ولا يستعمل صوره مباشرة من عندنا
 # - الكاميرا والمايك وموقع الزائر والدفع مسكّرين، الموقع ما بيحتاجهم
 /*
   Strict-Transport-Security: max-age=31536000
-  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; require-trusted-types-for 'script'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'none'; script-src 'self' https://connect.facebook.net; style-src 'self'; img-src 'self' data: https://www.facebook.com; font-src 'self'; media-src 'self'; connect-src 'self' https://www.facebook.com https://connect.facebook.net; manifest-src 'self'; base-uri 'none'; form-action https://www.facebook.com; frame-ancestors 'none'; upgrade-insecure-requests
   X-Frame-Options: DENY
   X-Content-Type-Options: nosniff
   Cross-Origin-Resource-Policy: same-origin
