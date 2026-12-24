@@ -9,6 +9,8 @@
   t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
   document,'script','https://connect.facebook.net/en_US/fbevents.js');
 
+  // بدون هالسطر ميتا بتبعت لحالها نص رسالة الواتساب مع كل كبسة، وفيها الاسم اللي كتبه الزبون للوحة
+  fbq("set", "autoConfig", false, PIXEL_ID);
   fbq("init", PIXEL_ID);
   fbq("track", "PageView");
 
